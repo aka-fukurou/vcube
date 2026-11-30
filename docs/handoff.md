@@ -58,7 +58,7 @@ On a feature branch, in this order. Values are in [sync-2026-11-30.json](sync-20
 - **Foundations page sections:** Token architecture (with the primary-button trace through all four combinations), Color, Typography, Spacing & shape.
 - **Foundations QA page:** specimens in all four brand × appearance combinations, plus a verification-results section.
 - **Custom test brand switched from magenta to forest green** at Tony's request. The magenta ramp stays in Primitives, unused.
-- **Not done in Figma:** no components, the library isn't published, and tabular figures still need turning on by hand in the `Data/*` text styles (the API can't set them).
+- **Not done in Figma:** no components, the library isn't published. Tabular figures are on in the three `Data/*` text styles (set by Tony on 30 Nov, verified through the API: `TNUM` is on for all layers using them).
 
 Node IDs and collection IDs are in [figma-sync.md](figma-sync.md).
 
@@ -102,8 +102,7 @@ Node IDs and collection IDs are in [figma-sync.md](figma-sync.md).
 4. **Info status color:** it uses the blue primitive ramp, the same hue family as the VCube brand, although it doesn't alias the brand slot. Decide whether it needs a distinct hue so it isn't confused with actions.
 5. **Radius:** 6px controls and 8px containers.
 6. **Shortfall token:** whether to add an inventory token for demand at risk, separate from plain demand.
-7. **Tabular figures** in the Figma `Data/*` styles: a manual toggle.
-8. **License and ownership** of the design system with the founder (copyright holder named in LICENSE: Aka-fukurou).
+7. **License and ownership** of the design system with the founder (copyright holder named in LICENSE: Aka-fukurou).
 
 ## Open product rules (they affect components, not tokens)
 

@@ -59,5 +59,5 @@ If they differ, export the variables (names, modes, values, aliases) and diff th
 ## Figma gotchas found while building
 
 - **Focus ring:** Focus/Ring is two drop shadows with spread. Spread only renders when the element has **Clip content** on. The surface-colored gap must be the later effect in the list, because later effects draw on top.
-- **Tabular figures:** the Plugin API can read OpenType features but can't set them. Turn on Tabular numbers by hand on the `Data/*` text styles (Type details → Numbers → Tabular). Code already sets `tabular-nums`.
+- **Tabular figures:** the Plugin API can read OpenType features but can't set them, so this was done by hand on the `Data/*` text styles: Edit style → Type settings → Details → Numbers → Style → **Monospace uppercase/lining** (Figma's name for `tnum`). Verified 30 Nov: `TNUM` is on for every layer using the three styles. Code sets `tabular-nums`.
 - **Theme modes:** a frame needs both modes set, Brand and Semantic. A frame with Dark set will also render its text labels in Dark, so put the mode on a swatch wrapper rather than on a cell that holds documentation text.
