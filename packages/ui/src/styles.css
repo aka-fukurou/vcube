@@ -1,0 +1,31 @@
+/*
+ * VCube library stylesheet. Import once in an app's main CSS:
+ *   @import "@vcube/ui/styles.css";
+ * It brings Tailwind, the Inter typeface, the --vc-* token properties and the
+ * token-backed utilities, and tells Tailwind to scan the library's components.
+ */
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+@import "./generated/tokens.css";
+@import "./generated/tailwind.css";
+
+@source "./";
+
+@layer base {
+  html {
+    font-family: var(--vc-font-family-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* The default theme scope is the document root; ThemeScope sets both attributes on any subtree. */
+  body {
+    background-color: var(--vc-color-canvas-default);
+  }
+  /*
+   * Every theme scope resets the inherited text color. Without this, text inside a nested
+   * scope would inherit the parent scope's already-resolved color (e.g. dark text in a Dark panel).
+   */
+  :root,
+  [data-vc-brand][data-vc-appearance] {
+    color: var(--vc-color-text-primary);
+  }
+}

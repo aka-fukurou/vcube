@@ -1,0 +1,183 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { cx, type Theme, BRAND_LABEL, APPEARANCE_LABEL } from '@vcube/ui';
+import { byPath, comboKey, intendedPair, valueIn } from './lib/tokens';
+import { contrast, toHex } from './lib/color';
+
+/* ---------- Theme context */
+export const ThemeContext = createContext<Theme>({ brand: 'vcube', appearance: 'light' });
+export const useActiveTheme = () => useContext(ThemeContext);
+export const comboLabel = (t: Theme) => `${BRAND_LABEL[t.brand]} · ${APPEARANCE_LABEL[t.appearance]}`;
+
+/* ---------- Layout primitives */
+export function PageHeader({ title, intro }: { title: string; intro?: ReactNode }) {
+  return (
+    <header className="mb-8 flex flex-col gap-2">
+      <h1 className="type-title-page-compact @min-[64rem]:type-title-page">{title}</h1>
+      {intro && <p className="type-body-reading max-w-[72ch] text-secondary">{intro}</p>}
+    </header>
+  );
+}
+
+export function Section({ title, intro, children, id }: { title: string; intro?: ReactNode; children: ReactNode; id?: string }) {
+  return (
+    <section id={id} className="mb-12 flex flex-col gap-4">
+      <div className="flex flex-col gap-1">
+        <h2 className="type-heading-section">{title}</h2>
+        {intro && <p className="type-body-compact max-w-[80ch] text-secondary">{intro}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+export function Card({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cx('rounded-container border border-subtle bg-surface p-4', className)}>{children}</div>;
+}
+
+export function Code({ children }: { children: string }) {
+  return (
+    <pre className="overflow-x-auto rounded-control border border-subtle bg-surface-subtle p-4 type-data-value">
+      <code>{children}</code>
+    </pre>
+  );
+}
+
+export function Provisional() {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-pill border border-status-warning bg-status-warning px-2 py-0.5 type-label-status text-status-warning">
+      <span aria-hidden className="inline-block size-1.5 rounded-pill bg-[var(--vc-color-status-warning-icon)]" />
+      Provisional: pending Figma review
+    </span>
+  );
+}
+
+/* ---------- Segmented control (native radios, so arrow keys and Tab work) */
+export function Segmented<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void }) {
+  return (
+    <fieldset className="flex items-center gap-2">
+      <legend className="sr-only">{label}</legend>
+      <span aria-hidden className="type-meta-default text-secondary">{label}</span>
+      <div className="flex rounded-control border border-default bg-surface p-0.5">
+        {options.map((o) => (
+          <label key={o.value} className={cx('relative cursor-pointer rounded-small px-3 py-1 type-label-control has-[:focus-visible]:focus-ring', value === o.value ? 'bg-action-primary text-on-action' : 'text-secondary hover:text-primary')}>
+            <input className="sr-only" type="radio" name={label} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} />
+            {o.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/* ---------- Inspector */
+interface Selection { path: string; el: HTMLElement | null; property: 'background-color' | 'color' | 'border-top-color' | 'outline-color' }
+const InspectorCtx = createContext<{ select: (s: Selection) => void; selected: string | null }>({ select: () => {}, selected: null });
+export const useInspector = () => useContext(InspectorCtx);
+
+export function InspectorProvider({ children }: { children: ReactNode }) {
+  const [sel, setSel] = useState<Selection | null>(null);
+  return (
+    <InspectorCtx.Provider value={{ select: setSel, selected: sel?.path ?? null }}>
+      <div className="grid grid-cols-1 gap-6 @min-[60rem]:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0">{children}</div>
+        {/* Wide: sticky column. Narrow: a panel pinned to the bottom of the viewport once a swatch is selected. */}
+        <aside
+          aria-label="Token inspector"
+          className={cx(
+            'self-start @min-[60rem]:sticky @min-[60rem]:top-24 @min-[60rem]:block',
+            sel ? 'fixed inset-x-3 bottom-3 z-30 max-h-[55vh] overflow-y-auto rounded-container shadow-modal @min-[60rem]:static @min-[60rem]:max-h-none @min-[60rem]:shadow-none' : 'hidden',
+          )}
+        >
+          <Inspector sel={sel} onClose={() => setSel(null)} />
+        </aside>
+      </div>
+    </InspectorCtx.Provider>
+  );
+}
+
+function Inspector({ sel, onClose }: { sel: Selection | null; onClose: () => void }) {
+  const theme = useActiveTheme();
+  const [computed, setComputed] = useState<string | null>(null);
+  useEffect(() => {
+    if (!sel?.el) { setComputed(null); return; }
+    const id = requestAnimationFrame(() => setComputed(toHex(getComputedStyle(sel.el!).getPropertyValue(sel.property))));
+    return () => cancelAnimationFrame(id);
+  }, [sel, theme]);
+  if (!sel) {
+    return (
+      <Card className="flex flex-col gap-2">
+        <h2 className="type-heading-group">Token inspector</h2>
+        <p className="type-body-compact text-secondary">Select any swatch to see its Figma name, CSS variable, Tailwind utility, alias chain in the active theme, resolved value and contrast.</p>
+      </Card>
+    );
+  }
+  const tok = byPath.get(sel.path)!;
+  const r = tok.resolved[comboKey(theme)];
+  const expected = String(r.value).toUpperCase();
+  const pair = intendedPair(sel.path);
+  const pairValue = pair ? valueIn(pair.against, theme) : null;
+  const ratio = pair && pairValue ? contrast(expected, pairValue) : null;
+  const match = computed ? computed === expected : null;
+  const Row = ({ k, children }: { k: string; children: ReactNode }) => (
+    <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-2 border-t border-subtle py-2">
+      <dt className="type-meta-default text-secondary">{k}</dt>
+      <dd className="type-data-value break-words">{children}</dd>
+    </div>
+  );
+  return (
+    <Card className="flex flex-col gap-3">
+      <div className="flex items-center gap-3">
+        <span className="size-10 shrink-0 rounded-control border border-subtle" style={{ background: `var(${tok.cssVar})` }} />
+        <div className="min-w-0">
+          <h2 className="type-heading-group wrap-anywhere">{tok.figma}</h2>
+          <p className="type-meta-default text-secondary">{tok.tier} tier · {comboLabel(theme)}</p>
+        </div>
+        <button type="button" onClick={onClose} className="ml-auto cursor-pointer rounded-small px-2 py-1 type-label-control text-link focus-visible:focus-ring">Close</button>
+      </div>
+      <dl>
+        <Row k="Figma name">{tok.figma}</Row>
+        <Row k="CSS variable"><code>{tok.cssVar}</code></Row>
+        <Row k="Tailwind">{tok.utilities.length ? tok.utilities.join(', ') : <span className="text-secondary">none (not bound directly)</span>}</Row>
+        <Row k="Alias chain">
+          <ol className="flex flex-col gap-0.5">
+            {r.chain.map((p, i) => <li key={p}>{i > 0 && '→ '}{p.replace(/\./g, '/')}</li>)}
+          </ol>
+        </Row>
+        <Row k="Token value">{expected}</Row>
+        <Row k="Browser applies">
+          {computed ?? '…'}{' '}
+          {match !== null && <span className={match ? 'text-feedback-success' : 'text-feedback-error'}>{match ? '✓ matches' : '✗ differs'}</span>}
+        </Row>
+        {pair && (
+          <Row k="Contrast">
+            {ratio?.toFixed(2)}:1 against {pair.against.replace(/\./g, '/')}{' '}
+            {pair.min > 0 ? (
+              <span className={ratio! >= pair.min ? 'text-feedback-success' : 'text-feedback-error'}>
+                {ratio! >= pair.min ? `✓ meets ${pair.min}:1` : `✗ below ${pair.min}:1`} ({pair.kind})
+              </span>
+            ) : <span className="text-secondary">({pair.note})</span>}
+          </Row>
+        )}
+      </dl>
+    </Card>
+  );
+}
+
+/** A clickable swatch bound to a token's CSS variable. */
+export function Swatch({ path, label, sub, size = 'md' }: { path: string; label?: ReactNode; sub?: ReactNode; size?: 'sm' | 'md' }) {
+  const { select, selected } = useInspector();
+  const tok = byPath.get(path);
+  if (!tok) return null;
+  return (
+    <button
+      type="button"
+      onClick={(e) => select({ path, el: e.currentTarget.querySelector('[data-swatch]'), property: 'background-color' })}
+      aria-pressed={selected === path}
+      className={cx('flex cursor-pointer flex-col items-stretch gap-1 rounded-control p-1 text-left focus-visible:focus-ring', selected === path && 'bg-surface-selected')}
+    >
+      <span data-swatch data-token={path} className={cx('block w-full rounded-small border border-subtle', size === 'sm' ? 'h-8' : 'h-12')} style={{ backgroundColor: `var(${tok.cssVar})` }} />
+      {label && <span className="type-meta-default wrap-anywhere text-primary">{label}</span>}
+      {sub && <span className="type-meta-default wrap-anywhere text-secondary">{sub}</span>}
+    </button>
+  );
+}

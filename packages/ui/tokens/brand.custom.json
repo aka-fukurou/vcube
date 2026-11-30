@@ -1,0 +1,60 @@
+{
+  "$description": "Brand slot (part of tier 1), mode Custom: brand.* -> color.forest.* (test brand)",
+  "$extensions": {
+    "vcube": {
+      "tier": "brand",
+      "figmaCollection": "Brand",
+      "modes": [
+        "VCube",
+        "Custom"
+      ],
+      "mode": "Custom"
+    }
+  },
+  "brand": {
+    "50": {
+      "$type": "color",
+      "$value": "{color.forest.50}"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "{color.forest.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{color.forest.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{color.forest.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{color.forest.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{color.forest.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{color.forest.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{color.forest.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{color.forest.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{color.forest.900}"
+    },
+    "950": {
+      "$type": "color",
+      "$value": "{color.forest.950}"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+@import "@vcube/ui/styles.css";
+/* Tailwind scans this app automatically; the library is scanned via @source in its stylesheet. */
+@source "./";

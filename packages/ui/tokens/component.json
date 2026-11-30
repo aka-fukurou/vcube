@@ -1,0 +1,41 @@
+{
+  "$description": "Tier 3. Aliases semantic tokens only. Example set: button.primary.*",
+  "$extensions": {
+    "vcube": {
+      "tier": "component",
+      "figmaCollection": "Component",
+      "modes": [
+        "Value"
+      ],
+      "mode": "Value"
+    }
+  },
+  "button": {
+    "primary": {
+      "background": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.action.primary.background}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.action.primary.background-hover}"
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": "{color.action.primary.background-pressed}"
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.action.primary.text}"
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control}"
+      }
+    }
+  }
+}

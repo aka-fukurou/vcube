@@ -1,0 +1,231 @@
+{
+  "$description": "Semantic typography roles mirrored from the Figma text styles. Composite tokens alias primitives only.",
+  "$extensions": {
+    "vcube": {
+      "tier": "semantic",
+      "figmaSource": "Text styles",
+      "modes": [
+        "Value"
+      ],
+      "mode": "Value"
+    }
+  },
+  "type": {
+    "title": {
+      "page": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.24}",
+          "lineHeight": "{font.line-height.32}",
+          "fontWeight": "{font.weight.600}",
+          "letterSpacing": "0px"
+        },
+        "$description": "Page title on layouts 1024px wide and up. One per page.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Title/Page",
+            "tabularNumbers": false
+          }
+        }
+      },
+      "page-compact": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.20}",
+          "lineHeight": "{font.line-height.28}",
+          "fontWeight": "{font.weight.600}",
+          "letterSpacing": "0px"
+        },
+        "$description": "Page title below 1024px content width.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Title/Page compact",
+            "tabularNumbers": false
+          }
+        }
+      }
+    },
+    "heading": {
+      "section": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.18}",
+          "lineHeight": "{font.line-height.24}",
+          "fontWeight": "{font.weight.600}",
+          "letterSpacing": "0px"
+        },
+        "$description": "Section or card heading.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Heading/Section",
+            "tabularNumbers": false
+          }
+        }
+      },
+      "group": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.20}",
+          "fontWeight": "{font.weight.600}",
+          "letterSpacing": "0px"
+        },
+        "$description": "Group label, table header text, panel sub-heading.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Heading/Group",
+            "tabularNumbers": false
+          }
+        }
+      }
+    },
+    "body": {
+      "reading": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.16}",
+          "lineHeight": "{font.line-height.24}",
+          "fontWeight": "{font.weight.400}",
+          "letterSpacing": "0px"
+        },
+        "$description": "Explanatory paragraphs, empty states.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Body/Reading",
+            "tabularNumbers": false
+          }
+        }
+      },
+      "compact": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.20}",
+          "fontWeight": "{font.weight.400}",
+          "letterSpacing": "0px"
+        },
+        "$description": "Dense UI text: table text, form help.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Body/Compact",
+            "tabularNumbers": false
+          }
+        }
+      }
+    },
+    "label": {
+      "control": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.20}",
+          "fontWeight": "{font.weight.500}",
+          "letterSpacing": "0px"
+        },
+        "$description": "Buttons, tabs, inputs, menu items.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Label/Control",
+            "tabularNumbers": false
+          }
+        }
+      },
+      "status": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.16}",
+          "fontWeight": "{font.weight.500}",
+          "letterSpacing": "0px"
+        },
+        "$description": "Status and inventory labels. Minimum size for meaning-bearing labels.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Label/Status",
+            "tabularNumbers": false
+          }
+        }
+      }
+    },
+    "data": {
+      "value": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.20}",
+          "fontWeight": "{font.weight.400}",
+          "letterSpacing": "0px"
+        },
+        "$description": "Comparable values in tables and key-value lists.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Data/Value",
+            "tabularNumbers": true
+          }
+        }
+      },
+      "value-strong": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.20}",
+          "fontWeight": "{font.weight.600}",
+          "letterSpacing": "0px"
+        },
+        "$description": "The value a decision depends on.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Data/Value strong",
+            "tabularNumbers": true
+          }
+        }
+      },
+      "metric": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.20}",
+          "lineHeight": "{font.line-height.28}",
+          "fontWeight": "{font.weight.600}",
+          "letterSpacing": "0px"
+        },
+        "$description": "Headline quantity in a summary card.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Data/Metric",
+            "tabularNumbers": true
+          }
+        }
+      }
+    },
+    "meta": {
+      "default": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.16}",
+          "fontWeight": "{font.weight.400}",
+          "letterSpacing": "0px"
+        },
+        "$description": "Timestamps and secondary metadata.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Meta/Default",
+            "tabularNumbers": false
+          }
+        }
+      }
+    }
+  }
+}
