@@ -1,5 +1,7 @@
 # vcube
 
+> Status, approvals and next step: [docs/handoff.md](docs/handoff.md). Working rules for AI agents: [CLAUDE.md](CLAUDE.md). Token values are **provisional** pending design review.
+
 VCube Design System V2: a React + TypeScript component library styled with Tailwind CSS, three-tier design tokens, and the VCube Design System Manual (DSM), a browsable documentation site with live components.
 
 > **Status:** foundations milestone. Token values mirror the [VCube Design System V2 Figma file](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=3-107) exactly and are **provisional** until the Figma typography, color ramps and themes are approved. One component (Button) proves the pipeline.
