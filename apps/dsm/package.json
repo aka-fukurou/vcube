@@ -2,6 +2,7 @@
   "name": "@vcube/dsm",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "VCube Design System Manual: browsable documentation with live components from @vcube/ui.",
   "scripts": {

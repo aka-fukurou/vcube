@@ -1,6 +1,7 @@
 {
   "name": "vcube",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "VCube Design System V2: React + TypeScript component library, Tailwind CSS, three-tier design tokens and the Design System Manual (DSM).",
   "workspaces": [

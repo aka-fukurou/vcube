@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "VCube V2 component library and design tokens. Consumed as source by the DSM and, later, the VantageCube dashboard.",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "exports": {
     ".": "./src/index.ts",
     "./styles.css": "./src/styles.css",
