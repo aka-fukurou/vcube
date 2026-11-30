@@ -25,7 +25,7 @@ The Cover, Buttons, Forms and Navigations pages existed before V2 work. Buttons,
 
 | Collection | ID | Modes (id) | Count |
 | --- | --- | --- | --- |
-| Primitives | `VariableCollectionId:7:45` | Value (`7:0`) | 135 (includes the unused `color/magenta/*` ramp, kept on purpose as an alternative test brand) |
+| Primitives | `VariableCollectionId:7:45` | Value (`7:0`) | 138 as of 30 Nov (135 in code until synced; includes the unused `color/magenta/*` ramp, kept on purpose as an alternative test brand) |
 | Brand | `VariableCollectionId:7:170` | VCube (`7:1`), Custom (`7:2`) | 11 |
 | Semantic | `VariableCollectionId:7:182` | Light (`7:3`), Dark (`7:4`) | 76 |
 | Component | `VariableCollectionId:7:259` | Value (`7:5`) | 5 |
@@ -36,7 +36,7 @@ Every variable carries web code syntax `var(--vc-…)`. Color primitives and the
 
 ## Parity check
 
-1. In code, run `npm run figma:checksum`. The committed JSON gives `{"count":227,"fnv":"0x26c0979f"}`. **Figma has been `0xe86b0e7d` since the 30 Nov palette revision**, which is still waiting for Tony's review. Until the JSON is synced (see handoff.md), a mismatch is expected. The two values should be equal again after the sync.
+1. In code, run `npm run figma:checksum`. The committed JSON gives `{"count":227,"fnv":"0x26c0979f"}`. **Figma has been 230 variables, `0x7701c773`, since the approved 30 Nov revision.** Until the JSON is synced (see handoff.md), a mismatch is expected. The two values must be equal after the sync.
 2. In Figma, run this read-only snippet through the Plugin API (Figma MCP `use_figma`). The two results must match.
 
 ```js

@@ -1,0 +1,125 @@
+{
+  "$description": "Sync spec for the 30 Nov 2026 Figma revision, approved by Tony. Apply to packages/ui/tokens/*.json, then run npm run tokens, npm test and npm run figma:checksum. Expected: count 230, fnv 0x7701c773 (verified on a scratch copy). Delete this file once synced.",
+  "primitiveColors": {
+    "color.neutral.50": "#F2F7FE",
+    "color.neutral.100": "#E5EDF7",
+    "color.neutral.200": "#CDD9E8",
+    "color.neutral.300": "#B7C6D9",
+    "color.neutral.400": "#93A7C0",
+    "color.neutral.500": "#7189A7",
+    "color.neutral.600": "#576980",
+    "color.neutral.700": "#46576C",
+    "color.neutral.800": "#2E3C4E",
+    "color.neutral.900": "#1D2A3A",
+    "color.neutral.950": "#0D1825",
+    "color.blue.50": "#F2F7FF",
+    "color.blue.100": "#DCE9FF",
+    "color.blue.200": "#BDD7FF",
+    "color.blue.300": "#9BC2FF",
+    "color.blue.400": "#609DFF",
+    "color.blue.500": "#1574FE",
+    "color.blue.600": "#0258D5",
+    "color.blue.700": "#0047AC",
+    "color.blue.800": "#003784",
+    "color.blue.900": "#00255B",
+    "color.blue.950": "#00153A",
+    "color.green.50": "#F2F9F1",
+    "color.green.100": "#CFE8D0",
+    "color.green.200": "#A1CEA6",
+    "color.green.300": "#6DB27B",
+    "color.green.400": "#0D813E",
+    "color.green.500": "#006D31",
+    "color.green.600": "#005A28",
+    "color.green.700": "#004A20",
+    "color.green.800": "#003B18",
+    "color.green.900": "#002B0F",
+    "color.green.950": "#001E09",
+    "color.amber.50": "#FFF6E4",
+    "color.amber.100": "#FFEECC",
+    "color.amber.200": "#FFE2A9",
+    "color.amber.300": "#FFD680",
+    "color.amber.400": "#FBC02D",
+    "color.amber.500": "#D29807",
+    "color.amber.600": "#AC7600",
+    "color.amber.700": "#8A5A00",
+    "color.amber.800": "#684000",
+    "color.amber.900": "#432500",
+    "color.amber.950": "#261100",
+    "color.red.50": "#FFF4F1",
+    "color.red.100": "#FFE5DD",
+    "color.red.200": "#FDD0C3",
+    "color.red.300": "#F7BAA9",
+    "color.red.400": "#EB9580",
+    "color.red.500": "#DC7059",
+    "color.red.600": "#CD4C36",
+    "color.red.700": "#BE230F",
+    "color.red.800": "#900E00",
+    "color.red.900": "#5B0500",
+    "color.red.950": "#340100"
+  },
+  "aliasChanges": [
+    {
+      "file": "semantic.dark.json",
+      "path": "color.status.success.border",
+      "from": "{color.green.400}",
+      "to": "{color.green.300}"
+    },
+    {
+      "file": "semantic.dark.json",
+      "path": "color.feedback.success.border",
+      "from": "{color.green.400}",
+      "to": "{color.green.300}"
+    }
+  ],
+  "textStyles": {
+    "color.ramps.note": "neutral = Tony's grey, amber = Tony's yellow; names unchanged",
+    "Title/Page": {
+      "size": 36,
+      "lineHeight": 47,
+      "weight": 700,
+      "family": "Inter",
+      "use": "Main page heading with room for a prominent title"
+    },
+    "Title/Page Compact": {
+      "size": 24,
+      "lineHeight": 32,
+      "weight": 600,
+      "family": "Inter",
+      "use": "Dense workspaces and layouts with less room",
+      "replaces": "old Title/Page 24/32"
+    },
+    "retired": "Title/Page compact 20/28 (deleted in Figma)"
+  },
+  "testChanges": [
+    "build-tokens.test.mjs: VCube Dark primary button background #7DB3FF -> #9BC2FF (blue/300)",
+    "Contrast test must still pass: 37 pairings x 4 themes (Figma-side check covered 95)"
+  ],
+  "dsmChanges": [
+    "Typography page: show Title/Page Bold 36/47 and Title/Page Compact Semi Bold 24/32; remove the old 20/28 compact. Check the 'type-page-title' utilities and any component using them.",
+    "Colors page: swatch labels and anchor markers (grey 500, blue 600 plus exact 500/900, green 400, yellow 400, red 700).",
+    "Bold 700 is now allowed for Title/Page only; font.weight.700 is added above. Update Typography page copy that says 'No Bold 700' and the breakpoint rule (Title/Page >= 1024px, compact below), which the new descriptions replace."
+  ],
+  "expected": {
+    "count": 230,
+    "fnv": "0x7701c773"
+  },
+  "newPrimitives": {
+    "font.size.36": {
+      "$type": "dimension",
+      "$value": "36px"
+    },
+    "font.line-height.47": {
+      "$type": "dimension",
+      "$value": "47px"
+    },
+    "font.weight.700": {
+      "$type": "fontWeight",
+      "$value": 700
+    },
+    "note": "Added to Figma collection Primitives as font/size/36, font/line-height/47, font/weight/700 (scopes FONT_SIZE, LINE_HEIGHT, FONT_WEIGHT; web syntax var(--vc-font-size-36) etc.). Add them in tokens/primitives.json under font.size, font.line-height and font.weight."
+  },
+  "typographyJson": {
+    "type.title.page": "fontSize {font.size.36}, lineHeight {font.line-height.47}, fontWeight {font.weight.700}, figmaTextStyle 'Title/Page'",
+    "type.title.page-compact": "fontSize {font.size.24}, lineHeight {font.line-height.32}, fontWeight {font.weight.600}, figmaTextStyle 'Title/Page Compact'; update its $description to 'Page title in dense workspaces and layouts with less room'. The old $description for page ('layouts 1024px wide and up') no longer applies: the choice is density, not breakpoint."
+  }
+}
