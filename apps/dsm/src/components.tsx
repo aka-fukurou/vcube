@@ -12,7 +12,7 @@ export const comboLabel = (t: Theme) => `${BRAND_LABEL[t.brand]} · ${APPEARANCE
 export function PageHeader({ title, intro }: { title: string; intro?: ReactNode }) {
   return (
     <header className="mb-8 flex flex-col gap-2">
-      <h1 className="type-title-page">{title}</h1>
+      <h1 className="type-title-page-compact md:type-title-page">{title}</h1>
       {intro && <p className="type-body-reading max-w-[72ch] text-secondary">{intro}</p>}
     </header>
   );
@@ -46,7 +46,7 @@ export function Provisional() {
   return (
     <span className="inline-flex items-center gap-1 rounded-pill border border-status-warning bg-status-warning px-2 py-0.5 type-label-status text-status-warning">
       <span aria-hidden className="inline-block size-1.5 rounded-pill bg-[var(--vc-color-status-warning-icon)]" />
-      Provisional: pending Figma review
+      Provisional: pending DSM review
     </span>
   );
 }
@@ -54,12 +54,12 @@ export function Provisional() {
 /* ---------- Segmented control (native radios, so arrow keys and Tab work) */
 export function Segmented<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void }) {
   return (
-    <fieldset className="flex items-center gap-2">
+    <fieldset className="flex min-w-0 items-center gap-2">
       <legend className="sr-only">{label}</legend>
-      <span aria-hidden className="type-meta-default text-secondary">{label}</span>
+      <span aria-hidden className="hidden type-meta-default text-secondary sm:inline">{label}</span>
       <div className="flex rounded-control border border-default bg-surface p-0.5">
         {options.map((o) => (
-          <label key={o.value} className={cx('relative cursor-pointer rounded-small px-3 py-1 type-label-control has-[:focus-visible]:focus-ring', value === o.value ? 'bg-action-primary text-on-action' : 'text-secondary hover:text-primary')}>
+          <label key={o.value} className={cx('relative flex min-h-9 cursor-pointer items-center rounded-small px-2.5 type-label-control sm:px-3 has-[:focus-visible]:focus-ring', value === o.value ? 'bg-action-primary text-on-action' : 'text-secondary hover:text-primary')}>
             <input className="sr-only" type="radio" name={label} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} />
             {o.label}
           </label>

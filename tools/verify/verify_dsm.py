@@ -125,7 +125,7 @@ with sync_playwright() as p:
     page.get_by_label('Disabled').uncheck()
 
     # 5. Layout: narrow and wide, no page-level horizontal overflow
-    for w in [375, 768, 1440]:
+    for w in [320, 375, 390, 768, 1024, 1440]:
         page.set_viewport_size({'width': w, 'height': 900})
         for route in ['overview', 'foundations/colors', 'foundations/typography', 'foundations/spacing-shape', 'foundations/themes', 'components/button']:
             page.goto(BASE + '#/' + route); page.wait_for_timeout(200)
@@ -137,14 +137,54 @@ with sync_playwright() as p:
     for util, exp in [('type-title-page', ['36px', '47px', '700']), ('type-title-page-compact', ['24px', '32px', '600'])]:
         got = page.eval_on_selector(f'[data-specimen="{util}"]', cs)
         check(f'{util} compare specimen is {exp[0]} / {exp[1]} / {exp[2]}', got == exp, str(got))
-    frames = page.evaluate("() => [...document.querySelectorAll('h1')].filter(h => h.textContent === 'Internal transfers').map(h => { const s = getComputedStyle(h); return [s.fontSize, s.lineHeight, s.fontWeight]; })")
+    frames = page.evaluate("() => [...document.querySelectorAll('[data-specimen=in-context-title]')].map(h => { const s = getComputedStyle(h); return [s.fontSize, s.lineHeight, s.fontWeight]; })")
     check('in-context titles: Title/Page 36/47/700 in roomy frame, Compact 24/32/600 in dense frame', frames == [['36px', '47px', '700'], ['24px', '32px', '600']], str(frames))
-    hdr = page.eval_on_selector('header h1', cs)
+    check('Typography page has exactly one h1', page.locator('h1').count() == 1, str(page.locator('h1').count()))
+    hdr = page.eval_on_selector('main h1', cs)
     check('DSM page header uses Title/Page', hdr == ['36px', '47px', '700'], str(hdr))
     qty = page.evaluate("() => [...document.querySelectorAll('span')].filter(s => s.textContent === '313 lb needed').map(s => [getComputedStyle(s).fontSize, getComputedStyle(s).fontVariantNumeric, getComputedStyle(s).fontWeight])")
     check('"313 lb needed" is 14px, tabular, 600 in both frames', all(q == ['14px', 'tabular-nums', '600'] for q in qty) and len(qty) >= 2, str(qty))
     fam = page.evaluate("() => getComputedStyle(document.body).fontFamily")
     check('Inter is the active family', 'Inter' in fam, fam)
+
+    # 6. Responsive navigation, direct links, theme controls and keyboard on phone, tablet and desktop
+    ring = "() => { const s = getComputedStyle(document.activeElement); return [s.outlineStyle, s.outlineWidth]; }"
+    h1 = lambda: page.locator('main h1').first.inner_text()
+    for w in [320, 390, 768]:
+        page.set_viewport_size({'width': w, 'height': 844}); page.goto(BASE + '#/foundations/colors'); page.reload(); page.wait_for_load_state('networkidle'); page.wait_for_timeout(300)  # fresh load: keyboard focus starts at the top
+        menu = page.get_by_role('button', name='Menu', exact=True)
+        check(f'{w}px: section nav is hidden until Menu is opened', not page.locator('#manual-nav').is_visible() and menu.is_visible())
+        check(f'{w}px: Menu exposes aria-expanded=false and aria-controls', menu.get_attribute('aria-expanded') == 'false' and menu.get_attribute('aria-controls') == 'manual-nav')
+        for _ in range(6):  # Tab from the page start to the Menu button: the keyboard reaches it and a focus ring shows
+            page.keyboard.press('Tab')
+            if page.evaluate("document.activeElement.textContent.trim()") == 'Menu': break
+        check(f'{w}px: Menu is keyboard reachable with a visible focus ring', page.evaluate(ring) == ['solid', '2px'], str(page.evaluate(ring)))
+        page.keyboard.press('Enter'); page.wait_for_timeout(150)
+        check(f'{w}px: Enter opens the menu, nav visible, focus moves into it', menu.get_attribute('aria-expanded') == 'true' and page.locator('#manual-nav').is_visible() and page.evaluate("document.activeElement.textContent.trim()") == 'Close menu', str([menu.get_attribute('aria-expanded'), page.locator('#manual-nav').is_visible(), page.evaluate("document.activeElement.textContent.trim().slice(0, 40)")]))
+        page.keyboard.press('Escape'); page.wait_for_timeout(150)
+        check(f'{w}px: Escape closes the menu and returns focus to Menu', not page.locator('#manual-nav').is_visible() and page.evaluate("document.activeElement.textContent.trim()") == 'Menu', str([page.locator('#manual-nav').is_visible(), page.evaluate("document.activeElement.textContent.trim().slice(0, 40)")]))
+        menu.click(); page.get_by_role('navigation', name='Manual').get_by_role('link', name='Typography').click(); page.wait_for_timeout(200)
+        check(f'{w}px: choosing a section navigates and closes the menu', page.url.endswith('#/foundations/typography') and not page.locator('#manual-nav').is_visible() and h1() == 'Typography', page.url)
+        page.reload(); page.wait_for_load_state('networkidle'); page.wait_for_timeout(200)
+        check(f'{w}px: refreshing a section URL keeps the section', h1() == 'Typography' and page.url.endswith('#/foundations/typography'), page.url)
+        # Brand and Appearance are reachable without opening the menu
+        set_theme(page, 'custom', 'dark')
+        check(f'{w}px: Brand and Appearance switch without the menu', page.evaluate("[document.documentElement.dataset.vcBrand, document.documentElement.dataset.vcAppearance]") == ['custom', 'dark'])
+        set_theme(page, 'vcube', 'light')
+        t = page.eval_on_selector('main h1', "(e) => { const s = getComputedStyle(e); return [s.fontSize, s.lineHeight, s.fontWeight]; }")
+        exp_t = ['36px', '47px', '700'] if w >= 768 else ['24px', '32px', '600']
+        check(f'{w}px: page title uses {"Title/Page" if w >= 768 else "Title/Page Compact"}', t == exp_t, str(t))
+    # first real component on a phone: open the Button page through the menu and activate the library Button
+    page.set_viewport_size({'width': 390, 'height': 844}); page.goto(BASE + '#/overview'); page.wait_for_timeout(200)
+    page.get_by_role('button', name='Menu', exact=True).click(); page.get_by_role('navigation', name='Manual').get_by_role('link', name='Button').click(); page.wait_for_timeout(300)
+    demo = page.locator('[data-vc-component="button"]').first
+    before = page.get_by_text('Activated').first.inner_text(); demo.click(); page.wait_for_timeout(100)
+    check('390px: the library Button is interactive from the Button page', before != page.get_by_text('Activated').first.inner_text(), before)
+    # desktop: sidebar is always visible, no Menu button
+    page.set_viewport_size({'width': 1440, 'height': 900}); page.goto(BASE + '#/foundations/typography'); page.wait_for_timeout(300)
+    check('1440px: left sidebar visible, Menu button hidden', page.locator('#manual-nav').is_visible() and not page.get_by_role('button', name='Menu', exact=True).is_visible())
+    page.get_by_role('navigation', name='Manual').get_by_role('link', name='Colors').click(); page.wait_for_timeout(200)
+    check('1440px: sidebar link navigates and marks the current page', page.url.endswith('#/foundations/colors') and page.get_by_role('navigation', name='Manual').locator('[aria-current="page"]').inner_text() == 'Colors')
 
     # screenshots for visual review
     for route, name in [('foundations/colors', 'colors'), ('foundations/typography', 'typography'), ('foundations/themes', 'themes'), ('components/button', 'button'), ('foundations/spacing-shape', 'spacing'), ('overview', 'overview')]:

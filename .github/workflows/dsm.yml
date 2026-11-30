@@ -1,0 +1,92 @@
+# Builds and verifies the VCube Design System Manual (DSM) on every pull request,
+# and publishes the built site to GitHub Pages when changes land on main.
+#
+# Only apps/dsm/dist (the generated static site) is uploaded. The deploy job runs only
+# after the build job succeeds, so a failed build leaves the last good deployment live.
+name: DSM
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dsm-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # Token tier rules, anchors, button trace and WCAG contrast in all four themes.
+      - run: npm test
+
+      # tokens -> typecheck -> static DSM in apps/dsm/dist. The base is relative ('./'), so the
+      # same build works at https://<owner>.github.io/<repo>/ and anywhere else.
+      - run: npm run build
+
+      # Real-browser checks of the production build: themes, Button, keyboard, mobile menu,
+      # direct links and overflow at 320/390/768/1440px.
+      - name: Install browser test tools
+        run: |
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Verify the built DSM in a browser
+        env:
+          SHOTS_DIR: ${{ runner.temp }}/dsm-shots
+        run: |
+          mkdir -p "$SHOTS_DIR"
+          npm run preview > "$RUNNER_TEMP/preview.log" 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:4173/ > /dev/null && break; sleep 1; done
+          npm run verify
+
+      - name: Upload verification screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsm-verification-screenshots
+          path: ${{ runner.temp }}/dsm-shots
+          retention-days: 7
+          if-no-files-found: ignore
+
+      # Pull requests stop here. Pushes to main and manual runs also package the site.
+      - name: Package the site for GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/dsm/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # One deployment at a time; never cancel one that is already publishing.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,3 +1,7 @@
 @import "@vcube/ui/styles.css";
 /* Tailwind scans this app automatically; the library is scanned via @source in its stylesheet. */
 @source "./";
+
+/* Anchored jumps and focus rings clear the sticky 4rem header on desktop. */
+html { scroll-padding-top: 1rem; }
+@media (min-width: 64rem) { html { scroll-padding-top: 5rem; } }

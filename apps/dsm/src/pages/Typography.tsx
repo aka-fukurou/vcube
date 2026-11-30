@@ -103,7 +103,7 @@ function Frame({ width, label, compact = false }: { width: number; label: string
       <div className="overflow-x-auto pb-2">
         <div className="@container shrink-0 rounded-container border border-default bg-canvas" style={{ width }}>
           <div className="flex flex-col gap-4 p-4 @min-[40rem]:p-6">
-            <h1 className={compact ? 'type-title-page-compact' : 'type-title-page'}>Internal transfers</h1>
+            <div data-specimen="in-context-title" className={compact ? 'type-title-page-compact' : 'type-title-page'}>Internal transfers</div>
             <div className="flex flex-col gap-3 rounded-container border border-subtle bg-surface p-4">
               <div className="flex flex-col gap-1 @min-[40rem]:flex-row @min-[40rem]:items-baseline @min-[40rem]:justify-between">
                 <h2 className="type-heading-section">Matched inventory</h2>

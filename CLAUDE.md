@@ -21,7 +21,7 @@ White-label design system for **VantageCube**, a B2B supply-chain exchange platf
   - Every theme scope sets **both** attributes. Use `ThemeScope` or `applyTheme()`.
   - Components never change classes or props for a theme; only token values change.
 - **Meaning colors are brand-independent:** inventory condition (excess, demand), order status and feedback never alias the brand slot. Meaning is never carried by color alone; use a word, plus an icon shape where it helps.
-- **DSM:** a static HTML site (`npm run build` → `apps/dsm/dist/index.html`). It renders the same `@vcube/ui` components the dashboard will use, imported only from the public entry point `@vcube/ui`.
+- **DSM:** a static HTML site (`npm run build` → `apps/dsm/dist/index.html`), published to GitHub Pages from `main` (docs/deploy.md). Responsive: sidebar from 1024px, a Menu button below; page titles are Title/Page Compact below 768px and Title/Page from 768px. It renders the same `@vcube/ui` components the dashboard will use, imported only from the public entry point `@vcube/ui`.
 - **Tailwind:** the default palette, font sizes, radii and shadows are removed. Style only with token-backed utilities. No hex values in components; an arbitrary value is only allowed as `var(--vc-…)`. Write class names as literal strings, because Tailwind can't see names built at runtime.
 - **Focus:** use `focus-visible:focus-ring` (an outline with an offset, which survives forced-colors mode). Every interactive element needs it.
 
@@ -45,6 +45,7 @@ npm test                 # tier rules, anchors, button trace, contrast in all fo
 npm run tokens           # regenerate CSS, Tailwind utilities and manifest from token JSON
 npm run figma:checksum   # parity hash to compare with Figma
 npm run verify           # browser suite against the preview (needs Python Playwright)
+# CI: .github/workflows/dsm.yml validates PRs and deploys the DSM to GitHub Pages from main. See docs/deploy.md.
 ```
 
 ## Layout
@@ -55,5 +56,6 @@ packages/ui/scripts/          build-tokens.mjs, tests, figma-checksum.mjs
 packages/ui/src/              Button, ThemeScope, styles.css; generated/ is build output
 apps/dsm/                     Design System Manual (Vite + React)
 tools/verify/                 Playwright browser verification
-docs/                         handoff.md, tokens.md, figma-sync.md
+docs/                         handoff.md, tokens.md, figma-sync.md, deploy.md
+.github/workflows/dsm.yml     validate on PR, deploy DSM to GitHub Pages from main
 ```

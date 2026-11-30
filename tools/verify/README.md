@@ -1,6 +1,6 @@
 # DSM browser verification
 
-`verify_dsm.py` checks the built DSM in a real browser against the token source (80 checks as of the 30 Nov 2026 sync):
+`verify_dsm.py` checks the built DSM in a real browser against the token source (129 checks as of 30 Nov 2026):
 
 - every color token in all four brand × appearance combinations resolves to the JSON value
 - displayed swatches match
@@ -8,7 +8,9 @@
 - text inside nested theme scopes inherits that scope's text color
 - keyboard: Tab, focus ring (2px outline, 2px offset), Enter and Space, no ring after a mouse click
 - disabled state
-- no horizontal overflow at 375, 768 and 1440px on any page
+- no horizontal overflow at 320, 375, 390, 768, 1024 and 1440px on any page
+- responsive navigation at 320, 390 and 768px: Menu opens by keyboard, Escape closes and returns focus, choosing a section navigates, a refresh keeps the section, Brand and Appearance work without the menu, the sidebar shows at 1440px
+- the first library component (Button) is interactive from the phone menu
 - both page-title styles: computed size, line height and weight (36/47/700 and 24/32/600)
 - no console errors
 

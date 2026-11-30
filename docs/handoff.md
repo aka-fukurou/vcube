@@ -8,6 +8,12 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### DSM publishing and responsive layout, 30 Nov 2026
+
+- The DSM now has a responsive layout (left sidebar from 1024px; below that a compact header, a Menu button that opens a full-screen section menu, and Brand/Appearance always in the header) and a GitHub Actions workflow that builds, tests and browser-verifies it on every PR and deploys it to GitHub Pages from `main`. See [deploy.md](deploy.md).
+- **Not live yet.** The workflow only exists on this branch, so the first deployment happens when it reaches `main` (merge #1, #2, then this PR, in that order), and only after **Settings → Pages → Source: GitHub Actions** is set. Whether the private repository can publish Pages depends on the plan; the fallback is a public `aka-fukurou/vcube-dsm` repository holding only the built site, which needs Tony's approval.
+- The "Provisional" badge now reads "pending DSM review": the ramps and page titles were approved in Figma on 30 Nov, and what remains is Tony's review of the synced themes in the DSM.
+
 ### Synced to code, 30 Nov 2026
 
 The approved 30 Nov Figma revision is now in the token JSON, the generated CSS/Tailwind, the DSM and the verification suite. Figma was re-read first, read-only, and matched the spec exactly. Nodes and baseline are in [figma-sync.md](figma-sync.md#last-sync).
@@ -56,7 +62,7 @@ Node IDs and collection IDs are in [figma-sync.md](figma-sync.md).
 | --- | --- | --- |
 | Figma ↔ JSON parity | Matched at 230 variables, `0x7701c773`, after the 30 Nov sync | `npm run figma:checksum` + snippet in figma-sync.md |
 | Unit tests | 7/7 | `npm test`: tier rules, brand anchors, button trace ×4, bypass rejection, meaning hues not from brand, mapping rules, WCAG contrast of 37 pairings ×4 |
-| Browser suite | 80/80 on the production build (30 Nov sync) | `npm run verify`: all 183 color tokens ×4 combos, Button states, keyboard, focus ring, nested scopes, 375/768/1440 px, console |
+| Browser suite | 129/129 on the production build, also served under a `/vcube/` subpath (30 Nov) | `npm run verify`: all 183 color tokens ×4 combos, Button states, keyboard, focus ring, nested scopes, 375/768/1440 px, console |
 | Visual review | Screenshots reviewed by Claude | Not a substitute for Tony's review |
 | **Not verified** | — | Screen reader output, Windows forced-colors mode, Safari/Firefox, real dashboard data density |
 
