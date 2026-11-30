@@ -61,7 +61,10 @@ with sync_playwright() as p:
     # 2. Inspector: select the primary action swatch, compare with header combo
     set_theme(page, 'custom', 'dark')
     page.locator('[data-token="color.action.primary.background"]').click()
-    insp = page.get_by_role('complementary', name='Token inspector').inner_text()
+    panel = page.get_by_role('complementary', name='Token inspector')
+    try: panel.get_by_text('✓ matches').wait_for(timeout=5000)  # "Browser applies" is read on the next animation frame; slower machines (CI) need the wait
+    except Exception: pass
+    insp = panel.inner_text()
     check('inspector shows figma, css var, chain, value, applied match, contrast',
           all(s in insp for s in ['color/action/primary/background', '--vc-color-action-primary-background', 'brand/300', 'color/forest/300', '#9FD474', '✓ matches', 'Contrast']), insp[:300])
 
