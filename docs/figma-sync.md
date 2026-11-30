@@ -25,7 +25,7 @@ The Cover, Buttons, Forms and Navigations pages existed before V2 work. Buttons,
 
 | Collection | ID | Modes (id) | Count |
 | --- | --- | --- | --- |
-| Primitives | `VariableCollectionId:7:45` | Value (`7:0`) | 138 as of 30 Nov (135 in code until synced; includes the unused `color/magenta/*` ramp, kept on purpose as an alternative test brand) |
+| Primitives | `VariableCollectionId:7:45` | Value (`7:0`) | 138 (matches code since the 30 Nov sync; includes the unused `color/magenta/*` ramp, kept on purpose as an alternative test brand) |
 | Brand | `VariableCollectionId:7:170` | VCube (`7:1`), Custom (`7:2`) | 11 |
 | Semantic | `VariableCollectionId:7:182` | Light (`7:3`), Dark (`7:4`) | 76 |
 | Component | `VariableCollectionId:7:259` | Value (`7:5`) | 5 |
@@ -34,9 +34,23 @@ Text styles (12): Title/Page (Bold 36/47), Title/Page Compact (Semi Bold 24/32),
 
 Every variable carries web code syntax `var(--vc-…)`. Color primitives and the Brand collection are hidden from publishing and have no scopes. The library is **not published** yet.
 
+## Last sync
+
+**30 Nov 2026**, Figma → code, baseline `{"count":230,"fnv":"0x7701c773"}`. Read-only Figma nodes used:
+
+| What | Node |
+| --- | --- |
+| Text style `Title/Page` (Bold 36/47) | `S:baaea56b6aa4e6fb5468db5884d89d453e935365,` |
+| Text style `Title/Page Compact` (Semi Bold 24/32) | `S:2f7bb1cdebdf88e90b0c4a390df67a66a5783f2b,` |
+| Collections: Primitives, Semantic | `7:45`, `7:182` |
+| Review specimens: primitive ramps, page titles | `23:45`, `24:45` |
+| Foundations page (entry link, node-id 3-107) | `3:107` |
+
+Next sync: compare against this baseline; anything that differs is a Figma change since 30 Nov.
+
 ## Parity check
 
-1. In code, run `npm run figma:checksum`. The committed JSON gives `{"count":227,"fnv":"0x26c0979f"}`. **Figma has been 230 variables, `0x7701c773`, since the approved 30 Nov revision.** Until the JSON is synced (see handoff.md), a mismatch is expected. The two values must be equal after the sync.
+1. In code, run `npm run figma:checksum`. The committed JSON gives `{"count":230,"fnv":"0x7701c773"}`, the **baseline since the 30 Nov 2026 sync** (Figma verified equal that day). Any later difference means Figma or the JSON changed.
 2. In Figma, run this read-only snippet through the Plugin API (Figma MCP `use_figma`). The two results must match.
 
 ```js

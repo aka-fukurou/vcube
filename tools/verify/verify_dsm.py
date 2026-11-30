@@ -66,7 +66,7 @@ with sync_playwright() as p:
           all(s in insp for s in ['color/action/primary/background', '--vc-color-action-primary-background', 'brand/300', 'color/forest/300', '#9FD474', '✓ matches', 'Contrast']), insp[:300])
 
     # 3. Themes page trace: library Buttons in four ThemeScopes
-    page.goto(BASE + '#/foundations/themes'); page.wait_for_timeout(400)
+    page.goto(BASE + '#/foundations/themes'); page.mouse.move(0, 0); page.wait_for_timeout(400)  # park the pointer so no button reads as hovered
     for b, a in COMBOS:
         row = page.get_by_test_id(f'trace-{b}-{a}').inner_text()
         exp = EXP[f'{b}-{a}']['--vc-button-primary-background-default']
@@ -131,10 +131,16 @@ with sync_playwright() as p:
             page.goto(BASE + '#/' + route); page.wait_for_timeout(200)
             ov = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
             check(f'no horizontal page overflow at {w}px on {route}', ov <= 0, f'overflow {ov}px')
-    # typography container query: title compact in narrow frame, large in wide frame
+    # page titles: computed size / line height / weight of both styles (compare section and in-context frames)
     page.set_viewport_size({'width': 1440, 'height': 900}); page.goto(BASE + '#/foundations/typography'); page.wait_for_timeout(300)
-    sizes = page.evaluate("() => [...document.querySelectorAll('h1')].filter(h => h.textContent === 'Internal transfers').map(h => getComputedStyle(h).fontSize)")
-    check('specimen titles: 24px in 1200 frame, 20px in 360 frame', sizes == ['24px', '20px'], str(sizes))
+    cs = "(e) => { const s = getComputedStyle(e); return [s.fontSize, s.lineHeight, s.fontWeight]; }"
+    for util, exp in [('type-title-page', ['36px', '47px', '700']), ('type-title-page-compact', ['24px', '32px', '600'])]:
+        got = page.eval_on_selector(f'[data-specimen="{util}"]', cs)
+        check(f'{util} compare specimen is {exp[0]} / {exp[1]} / {exp[2]}', got == exp, str(got))
+    frames = page.evaluate("() => [...document.querySelectorAll('h1')].filter(h => h.textContent === 'Internal transfers').map(h => { const s = getComputedStyle(h); return [s.fontSize, s.lineHeight, s.fontWeight]; })")
+    check('in-context titles: Title/Page 36/47/700 in roomy frame, Compact 24/32/600 in dense frame', frames == [['36px', '47px', '700'], ['24px', '32px', '600']], str(frames))
+    hdr = page.eval_on_selector('header h1', cs)
+    check('DSM page header uses Title/Page', hdr == ['36px', '47px', '700'], str(hdr))
     qty = page.evaluate("() => [...document.querySelectorAll('span')].filter(s => s.textContent === '313 lb needed').map(s => [getComputedStyle(s).fontSize, getComputedStyle(s).fontVariantNumeric, getComputedStyle(s).fontWeight])")
     check('"313 lb needed" is 14px, tabular, 600 in both frames', all(q == ['14px', 'tabular-nums', '600'] for q in qty) and len(qty) >= 2, str(qty))
     fam = page.evaluate("() => getComputedStyle(document.body).fontFamily")

@@ -12,7 +12,7 @@ export const comboLabel = (t: Theme) => `${BRAND_LABEL[t.brand]} · ${APPEARANCE
 export function PageHeader({ title, intro }: { title: string; intro?: ReactNode }) {
   return (
     <header className="mb-8 flex flex-col gap-2">
-      <h1 className="type-title-page-compact @min-[64rem]:type-title-page">{title}</h1>
+      <h1 className="type-title-page">{title}</h1>
       {intro && <p className="type-body-reading max-w-[72ch] text-secondary">{intro}</p>}
     </header>
   );

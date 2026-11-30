@@ -1,6 +1,6 @@
 # DSM browser verification
 
-`verify_dsm.py` checks the built DSM in a real browser against the token source (77 checks as of 30 Nov 2026):
+`verify_dsm.py` checks the built DSM in a real browser against the token source (80 checks as of the 30 Nov 2026 sync):
 
 - every color token in all four brand × appearance combinations resolves to the JSON value
 - displayed swatches match
@@ -9,7 +9,7 @@
 - keyboard: Tab, focus ring (2px outline, 2px offset), Enter and Space, no ring after a mouse click
 - disabled state
 - no horizontal overflow at 375, 768 and 1440px on any page
-- the type specimen switches its title size by container width
+- both page-title styles: computed size, line height and weight (36/47/700 and 24/32/600)
 - no console errors
 
 It also saves screenshots to `$SHOTS_DIR` (default `/tmp`).

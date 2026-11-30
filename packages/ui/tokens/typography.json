@@ -18,12 +18,12 @@
         "$type": "typography",
         "$value": {
           "fontFamily": "{font.family.sans}",
-          "fontSize": "{font.size.24}",
-          "lineHeight": "{font.line-height.32}",
-          "fontWeight": "{font.weight.600}",
+          "fontSize": "{font.size.36}",
+          "lineHeight": "{font.line-height.47}",
+          "fontWeight": "{font.weight.700}",
           "letterSpacing": "0px"
         },
-        "$description": "Page title on layouts 1024px wide and up. One per page.",
+        "$description": "Main page heading where the page has room for a prominent title. One per page.",
         "$extensions": {
           "vcube": {
             "figmaTextStyle": "Title/Page",
@@ -35,15 +35,15 @@
         "$type": "typography",
         "$value": {
           "fontFamily": "{font.family.sans}",
-          "fontSize": "{font.size.20}",
-          "lineHeight": "{font.line-height.28}",
+          "fontSize": "{font.size.24}",
+          "lineHeight": "{font.line-height.32}",
           "fontWeight": "{font.weight.600}",
           "letterSpacing": "0px"
         },
-        "$description": "Page title below 1024px content width.",
+        "$description": "Page title in dense workspaces and layouts with less room. One per page.",
         "$extensions": {
           "vcube": {
-            "figmaTextStyle": "Title/Page compact",
+            "figmaTextStyle": "Title/Page Compact",
             "tabularNumbers": false
           }
         }

@@ -15,7 +15,15 @@ const HUES: [string, string][] = [
   ['teal', 'Inventory: excess'],
   ['violet', 'Inventory: demand'],
 ];
-const ANCHORS: Record<string, string> = { 'color.blue.500': 'Bright blue anchor', 'color.blue.600': 'Core blue anchor', 'color.blue.900': 'Deep navy anchor' };
+const ANCHORS: Record<string, string> = {
+  'color.neutral.500': 'Grey anchor',
+  'color.blue.500': 'Bright blue (kept exact)',
+  'color.blue.600': 'Core blue anchor',
+  'color.blue.900': 'Deep navy (kept exact)',
+  'color.green.400': 'Green anchor',
+  'color.amber.400': 'Yellow anchor',
+  'color.red.700': 'Red anchor',
+};
 
 const SEMANTIC_GROUPS: [string, RegExp][] = [
   ['Canvas and surfaces', /^color\.(canvas|surface)\./],
@@ -37,7 +45,7 @@ export function Colors() {
     <>
       <PageHeader title="Colors" intro="Select any swatch to inspect it. Values come from the same tokens the components use, and the inspector reads back what the browser actually applies." />
       <InspectorProvider>
-        <Section title="Primitive ramps" intro="Tier 1. Raw values, hidden from designers in Figma and never bound by components. The three VantageCube brand anchors sit at exact values in the blue ramp.">
+        <Section title="Primitive ramps" intro="Tier 1. Raw values, hidden from designers in Figma and never bound by components. Each ramp is built around a fixed anchor (◆): grey 500 #7189A7, blue 600 #0258D5, green 400 #0D813E, yellow (amber) 400 #FBC02D and red 700 #BE230F. The brand blues #1574FE (500) and #00255B (900) are also kept exact.">
           <div className="flex flex-col gap-4">
             {HUES.map(([hue, use]) => (
               <div key={hue} className="grid gap-2 @min-[56rem]:grid-cols-[10rem_minmax(0,1fr)]">

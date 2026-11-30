@@ -1,6 +1,6 @@
 # VCube tokens in code
 
-The JSON files in `packages/ui/tokens/` are the version-controlled source for code. They mirror the VCube Design System V2 Figma file. At export (30 Nov 2026) all 227 Figma variables matched the JSON by checksum. Values are provisional until the Figma review is approved.
+The JSON files in `packages/ui/tokens/` are the version-controlled source for code. They mirror the VCube Design System V2 Figma file. At the 30 Nov 2026 sync all 230 Figma variables matched the JSON by checksum. Values are provisional until the Figma review is approved.
 
 ## Three tiers, kept as aliases
 

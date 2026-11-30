@@ -216,7 +216,7 @@
         },
         "border": {
           "$type": "color",
-          "$value": "{color.green.400}"
+          "$value": "{color.green.300}"
         },
         "icon": {
           "$type": "color",
@@ -290,7 +290,7 @@
         },
         "border": {
           "$type": "color",
-          "$value": "{color.green.400}"
+          "$value": "{color.green.300}"
         },
         "icon": {
           "$type": "color",
