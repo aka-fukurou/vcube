@@ -14,8 +14,10 @@ Figma is the design source of truth for token **values**. The JSON in `packages/
 | Typography | `10:45` | [open](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=10-45) |
 | Spacing & shape | `11:45` | [open](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=11-45) |
 | Foundations QA (page) | `8:45` | [open](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=8-45) |
-| QA specimens, 4 themes | `8:46` | [open](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=8-46) |
-| QA verification results | `16:45` | [open](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=16-45) |
+| Review: primitive ramps, 30 Nov revision | `23:45` | [open](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=23-45) |
+| Review: page titles, 30 Nov revision | `24:45` | [open](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=24-45) |
+
+The earlier QA specimens (`8:46`) and verification results (`16:45`) are no longer in the file.
 
 The Cover, Buttons, Forms and Navigations pages existed before V2 work. Buttons, Forms and Navigations are empty and reserved for components.
 
@@ -28,13 +30,13 @@ The Cover, Buttons, Forms and Navigations pages existed before V2 work. Buttons,
 | Semantic | `VariableCollectionId:7:182` | Light (`7:3`), Dark (`7:4`) | 76 |
 | Component | `VariableCollectionId:7:259` | Value (`7:5`) | 5 |
 
-Text styles (12): Title/Page, Title/Page compact, Heading/Section, Heading/Group, Body/Reading, Body/Compact, Label/Control, Label/Status, Data/Value, Data/Value strong, Data/Metric, Meta/Default. Effect styles: Elevation/Overlay, Elevation/Modal, Focus/Ring.
+Text styles (12): Title/Page (Bold 36/47), Title/Page Compact (Semi Bold 24/32), Heading/Section, Heading/Group, Body/Reading, Body/Compact, Label/Control, Label/Status, Data/Value, Data/Value strong, Data/Metric, Meta/Default. Effect styles: Elevation/Overlay, Elevation/Modal, Focus/Ring.
 
 Every variable carries web code syntax `var(--vc-…)`. Color primitives and the Brand collection are hidden from publishing and have no scopes. The library is **not published** yet.
 
 ## Parity check
 
-1. In code, run `npm run figma:checksum`. Baseline: `{"count":227,"fnv":"0x26c0979f"}` (30 Nov 2026).
+1. In code, run `npm run figma:checksum`. The committed JSON gives `{"count":227,"fnv":"0x26c0979f"}`. **Figma has been `0xe86b0e7d` since the 30 Nov palette revision**, which is still waiting for Tony's review. Until the JSON is synced (see handoff.md), a mismatch is expected. The two values should be equal again after the sync.
 2. In Figma, run this read-only snippet through the Plugin API (Figma MCP `use_figma`). The two results must match.
 
 ```js

@@ -8,6 +8,37 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### Update, 30 Nov 2026: palette and page-title revision (Figma only, code not synced)
+
+At Tony's request, the V2 Figma file was revised. **The token JSON and React/Tailwind code have not been changed.** Don't sync them until Tony approves the revised palette.
+
+- **Typography decision (approved by Tony):** all V2 font sizes are approved **except the page titles**, which change as follows:
+  - **`Title/Page`:** new style, Inter **Bold 700, 36/47**, matching V1 Header 2. Main page heading where the page has room for a prominent title.
+  - **`Title/Page Compact`:** the previous 24/32 Semi Bold `Title/Page` style, renamed. Used for dense workspaces and layouts with less room for the heading.
+  - The old 20/28 `Title/Page compact` style is **retired** and was deleted from Figma once no layer used it.
+  - Code still has the old scale in `tokens/typography.json`.
+- **Palette (pending Tony's review):** five primitive ramps were rebuilt around fixed anchors. Variables were updated in place, so every alias still resolves.
+
+  | Ramp | Fixed anchor |
+  | --- | --- |
+  | `color/neutral` (Tony's "grey") | 500 `#7189A7` |
+  | `color/blue` | 600 `#0258D5`; 500 `#1574FE` and 900 `#00255B` also kept exact |
+  | `color/green` | 400 `#0D813E` |
+  | `color/amber` (Tony's "yellow") | 400 `#FBC02D` |
+  | `color/red` | 700 `#BE230F` |
+
+  - **Semantic changes, Dark mode only:** `color/status/success/border` and `color/feedback/success/border` move from `green/400` to `green/300`.
+  - **Contrast:** 95 pairings pass in all four themes.
+- **Figma is now ahead of the JSON:**
+  - Figma checksum: **227 variables, `0xe86b0e7d`**. The JSON still produces the old baseline, `0x26c0979f`.
+  - After approval, apply the new ramp values and the two Dark aliases to `primitives.json` and `semantic.dark.json`, and confirm the checksum matches `0xe86b0e7d`.
+  - Update the hardcoded VCube Dark button value in `build-tokens.test.mjs` from `#7DB3FF` to `#9BC2FF`.
+  - Update the title styles in `typography.json`.
+- **Review specimens** on the `_Foundations QA` page:
+  - [Primitive ramps](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=23-45) (`23:45`)
+  - [Page titles](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=24-45) (`24:45`)
+- The earlier QA specimens (`8:46`, `16:45`) are no longer in the file.
+
 ## What was actually completed
 
 ### Figma: [VCube Design System V2](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=3-107)
@@ -37,7 +68,7 @@ Node IDs and collection IDs are in [figma-sync.md](figma-sync.md).
 
 | Check | Result | How |
 | --- | --- | --- |
-| Figma ↔ JSON parity | 227 variables, `0x26c0979f` on both sides | `npm run figma:checksum` + snippet in figma-sync.md |
+| Figma ↔ JSON parity | Matched at `0x26c0979f` until the 30 Nov revision. Figma is now `0xe86b0e7d`, which equals the JSON with the revision applied (verified on a scratch copy) | `npm run figma:checksum` + snippet in figma-sync.md |
 | Unit tests | 7/7 | `npm test`: tier rules, brand anchors, button trace ×4, bypass rejection, meaning hues not from brand, mapping rules, WCAG contrast of 37 pairings ×4 |
 | Browser suite | 77/77 on the production build | `npm run verify`: all 183 color tokens ×4 combos, Button states, keyboard, focus ring, nested scopes, 375/768/1440 px, console |
 | Visual review | Screenshots reviewed by Claude | Not a substitute for Tony's review |
@@ -51,10 +82,11 @@ Node IDs and collection IDs are in [figma-sync.md](figma-sync.md).
 - Scaffold on a feature branch with values labeled provisional. Keep the preview local for this milestone.
 - The custom test brand is forest green. Keep the magenta ramp for now.
 - Keep license and visibility as they are. Tony has since changed LICENSE on main to proprietary himself, and the repo is private.
+- **30 Nov 2026:** all V2 font sizes are approved, with the page titles changed to `Title/Page` Bold 36/47 and `Title/Page Compact` Semi Bold 24/32. The palette revision is still under review.
 
 ## Waiting for Tony's review
 
-1. **Figma foundations:** typography scale, color ramps, and the four themes. Until approved, every token value is provisional.
+1. **Figma foundations:** the revised color ramps (30 Nov) and the four themes. Typography is approved, including the new page titles. Until the palette is approved, every token value is provisional.
 2. **PR #1:** the DSM and the primary Button, the first interactive component.
 3. **Dark-mode primary button:** a light fill (brand/300) with dark text, rather than a saturated fill with white text. This was chosen to meet contrast; it needs a design call.
 4. **Info status color:** it uses the blue primitive ramp, the same hue family as the VCube brand, although it doesn't alias the brand slot. Decide whether it needs a distinct hue so it isn't confused with actions.
