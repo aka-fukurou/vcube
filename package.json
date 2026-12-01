@@ -1,0 +1,35 @@
+{
+  "name": "vcube",
+  "private": true,
+  "description": "VCube Design System: design tokens and React components for VantageCube.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter ./packages/** run build",
+    "tokens:build": "pnpm --filter @vcube/tokens run build",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "eslint .",
+    "test": "pnpm -r run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "storybook": "pnpm --filter @vcube/storybook run storybook",
+    "build-storybook": "pnpm --filter @vcube/storybook run build-storybook",
+    "changeset": "changeset"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.1.0",
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "@types/node": "22.19.3"
+  },
+  "type": "module"
+}

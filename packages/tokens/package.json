@@ -1,0 +1,22 @@
+{
+  "name": "@vcube/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "VCube design tokens generated from the Figma variable snapshot: CSS custom properties for every brand, theme, density, responsive and input mode.",
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "typecheck": "echo \"tokens: no TypeScript sources\""
+  },
+  "devDependencies": {
+    "style-dictionary": "5.8.0",
+    "vitest": "5.1.2"
+  }
+}

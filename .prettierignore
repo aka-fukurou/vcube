@@ -1,0 +1,5 @@
+dist
+storybook-static
+coverage
+pnpm-lock.yaml
+packages/tokens/src/figma
