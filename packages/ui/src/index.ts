@@ -20,6 +20,8 @@ export { MultiSelect } from './components/MultiSelect/MultiSelect';
 export type { MultiSelectProps, MultiSelectOption } from './components/MultiSelect/MultiSelect';
 export { ActionMenu, ActionMenuItem } from './components/ActionMenu/ActionMenu';
 export type { ActionMenuProps, ActionMenuItemProps } from './components/ActionMenu/ActionMenu';
+export { Card } from './components/Card/Card';
+export type { CardProps, CardAppearance, CardHeaderProps, CardTitleProps, CardFooterProps } from './components/Card/Card';
 export { LogoContainer } from './components/LogoContainer/LogoContainer';
 export type { LogoContainerProps, HeaderLogoContainerProps, CardLogoContainerProps } from './components/LogoContainer/LogoContainer';
 export {

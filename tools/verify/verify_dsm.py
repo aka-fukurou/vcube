@@ -195,7 +195,7 @@ with sync_playwright() as p:
     page.set_viewport_size({'width': 1440, 'height': 900}); page.goto(BASE + '#/overview'); page.wait_for_timeout(300)
     nav = page.get_by_role('navigation', name='Manual')
     links = [a.inner_text() for a in nav.get_by_role('link').all()]
-    check('sidebar links follow the Figma pages', links == ['Overview', 'Figma sync status', 'Colors', 'Typography', 'Spacing & shape', 'Density & Responsive', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'Action Menu', 'Logo Container'], str(links))
+    check('sidebar links follow the Figma pages', links == ['Overview', 'Figma sync status', 'Colors', 'Typography', 'Spacing & shape', 'Density & Responsive', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'Action Menu', 'Logo Container', 'Card'], str(links))
     heads = [e.inner_text() for e in nav.locator('p').all()]
     check('sidebar groups: Foundations, Buttons, Forms, Menus, Branding', heads == ['Foundations', 'Buttons', 'Forms', 'Menus', 'Branding'], str(heads))
 
@@ -346,6 +346,9 @@ with sync_playwright() as p:
 
     import component_checks
     component_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex)
+
+    import card_checks
+    card_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS)
 
     # density, responsive and touch targets (changes the stored density, so it runs last and resets to Comfortable)
     import density_checks

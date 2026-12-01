@@ -331,9 +331,11 @@ export function build() {
   --radius-small: var(--vc-radius-small);
   --radius-control: var(--vc-radius-control);
   --radius-container: var(--vc-radius-container);
+  --radius-large: var(--vc-radius-large);
   --radius-pill: var(--vc-radius-pill);
   --radius-button: var(--vc-button-radius);
   --radius-button-primary: var(--vc-button-primary-radius);
+  --shadow-raised: 0 1px 2px rgb(15 20 28 / 0.06), 0 2px 6px rgb(15 20 28 / 0.08); /* Figma Elevation/Raised: elevated cards only */
   --shadow-overlay: 0 1px 2px rgb(16 21 28 / 0.08), 0 4px 12px rgb(16 21 28 / 0.12);
   --shadow-modal: 0 2px 4px rgb(16 21 28 / 0.08), 0 12px 32px rgb(16 21 28 / 0.18);
 }
