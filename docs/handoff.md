@@ -19,7 +19,8 @@ Figma was re-read (read-only) and the code synced to it. Full findings, with Fig
   - **Logo Container** (Figma `Components / Branding`): header (home link) and card (static) with swappable artwork.
 - **In Figma, not built** (tokens are synced): Icon Button, Text Button, Text Field, Select, Multi-select, Checkbox, Radio, Radio Group. Working rule 3 (do not expand the component set before foundations approval) still applies; building them needs Tony's go-ahead.
 - **DSM navigation** mirrors the Figma pages: Buttons, Forms (status only), Menus, Branding, plus a "Figma sync status" page.
-- **Decisions waiting for Tony** (details in the audit): the two component-tier rule exceptions, the Figma Focus/Ring white gap (1.82:1 and 1.73:1 on the dark themes), the component-set go-ahead, and the Action Menu details Figma leaves open.
+- **Decided:** the two component-tier allowances (raw px sizes; `logo-container/backing/background → color/white`) were approved on 1 Dec 2026 and are now written into `CLAUDE.md`.
+- **Decisions waiting for Tony** (details in the audit): the Figma Focus/Ring white gap (1.82:1 and 1.73:1 on the dark themes), the component-set go-ahead, and the Action Menu details Figma leaves open.
 - **Assets:** the VantageCube logo layers and menu icons were downloaded from Figma through an allowed host (`www.figma.com`, added to this environment's network allowlist). The Genova customer raster is not reproduced; the DSM uses neutral placeholders.
 
 ### DSM publishing and responsive layout, 30 Nov 2026

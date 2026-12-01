@@ -13,7 +13,7 @@ The JSON files in `packages/ui/tokens/` are the version-controlled source for co
 
 `npm run tokens` fails if any rule is broken (for example a component token pointing at `brand.600`). `npm test` checks the rules, the brand anchors, the button trace and contrast.
 
-**Two allowances in the component tier**, mirrored from Figma and awaiting a design decision ([audit](audit-2026-12-01.md)): a component token of type `dimension` may hold a raw px value (sizes such as `action-menu/surface/width = 220`), and `logo-container/backing/background` aliases the primitive `color/white`. The second is the only color exception; a test pins it.
+**Two approved allowances in the component tier** (decided 1 Dec 2026, mirrored from Figma): a component token of type `dimension` may hold a raw px value (sizes such as `action-menu/surface/width = 220`), and `logo-container/backing/background` aliases the primitive `color/white`. The second is the only color exception; a test pins it.
 
 ## Names: Figma → JSON → CSS variable → Tailwind
 

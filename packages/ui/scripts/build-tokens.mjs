@@ -67,12 +67,11 @@ export function loadTokens() {
 const ALIAS = /^\{([^}]+)\}$/;
 
 /*
- * Tier rule exceptions, both mirrored from the Figma Component collection (synced 1 Dec 2026) and
- * both awaiting a design decision (docs/audit-2026-12-01.md):
+ * Tier rule allowances, approved by Tony on 1 Dec 2026 and mirrored from the Figma Component collection:
  *  1. A component token of type "dimension" may hold a raw px value (sizes such as
  *     action-menu/surface/width = 220). It references no other tier, so nothing is bypassed.
  *  2. These component COLOR tokens alias a primitive instead of a semantic token. Keep this list
- *     minimal; a test pins it.
+ *     minimal; a test pins it. Adding to it needs a new decision.
  */
 export const COMPONENT_PRIMITIVE_ALIASES = new Set(['logo-container.backing.background']);
 const RAW_PX = /^\d+(\.\d+)?px$/;

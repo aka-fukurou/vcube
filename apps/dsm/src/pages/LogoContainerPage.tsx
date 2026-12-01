@@ -164,7 +164,7 @@ export function LogoContainerPage() {
           'No approved compact (mobile) VantageCube mark exists. Below about 220px of free width the wordmark does not fit; the square mark used here is a placeholder.',
           'No dark-surface VantageCube asset exists. Backing surface is the stopgap; confirm it or supply an approved dark wordmark.',
           'The Figma Focus/Ring effect has a hard-coded white 2px gap. On the dark themes the ring against that white gap measures 1.82:1 and 1.73:1, below 3:1. The code ring has no white band, so it is not affected, but the Figma style should bind the gap to the surface.',
-          'logo-container/backing/background aliases the primitive color/white, which the token rules do not otherwise allow for component tokens. Kept as a single named exception.',
+          'logo-container/backing/background aliases the primitive color/white. This is the one approved exception to the rule that component colors alias semantic tokens (decided 1 Dec 2026).',
           'The Genova Bio Solutions logo in the Figma review frames is a raster with an embedded white background. It is not reproduced here; the customer example above is a neutral placeholder.',
           'The VantageCube logo fills are bound to primitives in Figma, so a primitive change would recolor the logo. Consider unbinding to keep approved colors fixed.',
         ]} />

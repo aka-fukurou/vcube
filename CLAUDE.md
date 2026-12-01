@@ -12,7 +12,9 @@ White-label design system for **VantageCube**, a B2B supply-chain exchange platf
 - **Three-tier tokens**, with aliases kept in code:
   - primitives (plus the brand slot) → semantic → component
   - semantic tokens alias only the brand slot or primitives
-  - component tokens alias only semantic tokens, with two allowances mirrored from Figma and awaiting a decision (docs/audit-2026-12-01.md): raw px size dimensions, and the single color `logo-container.backing.background → color.white`
+  - component tokens alias only semantic tokens, with two approved allowances (decided 1 Dec 2026, mirroring Figma):
+    - a component token of type `dimension` may hold a raw px size (e.g. `action-menu.surface.width = 220px`)
+    - the single color `logo-container.backing.background` may alias the primitive `color.white`; no other component color may bypass the semantic tier
   - `npm run tokens` fails on any other bypass
 - **Naming:** the Figma path `color/action/primary/background` is the JSON path `color.action.primary.background` and the CSS variable `--vc-color-action-primary-background`. Tailwind utilities follow the rule in [docs/tokens.md](docs/tokens.md), e.g. `bg-action-primary`, `text-on-action`, `type-data-value`.
 - **Brand and appearance are independent settings:**
