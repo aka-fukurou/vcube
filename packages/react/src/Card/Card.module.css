@@ -1,0 +1,150 @@
+/* VCube Card. Reads CSS custom properties only; import @vcube/tokens/tokens.css separately. */
+
+.root {
+  --vc-card-divider-color: var(--vc-color-border-subtle);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  /* Never clip content (focus rings); no overflow rule on purpose. */
+  border-radius: var(--vc-radius-large);
+  background: var(--vc-color-surface-default);
+  color: var(--vc-color-text-primary);
+  /* Invisible in normal rendering; becomes the visible border in forced-colors mode. */
+  outline: var(--vc-border-width-default) solid transparent;
+  outline-offset: calc(-1 * var(--vc-border-width-default));
+}
+
+/* Border is drawn inside (inset), so it never changes layout, like a Figma inside stroke. */
+.root[data-appearance='outlined'] {
+  box-shadow: inset 0 0 0 var(--vc-border-width-default) var(--vc-color-border-subtle);
+}
+
+.root[data-appearance='elevated'] {
+  --vc-card-divider-color: var(--vc-color-border-on-raised);
+
+  background: var(--vc-color-surface-raised);
+  box-shadow: var(--vc-elevation-raised);
+}
+
+/* Header: top / left / right = card-padding, bottom = 0 (Body supplies the gap below). */
+.header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--vc-density-card-gap);
+  min-width: 0;
+  padding: var(--vc-density-card-padding) var(--vc-density-card-padding) 0;
+}
+
+.header[data-divider='true'] {
+  padding-bottom: var(--vc-density-card-padding);
+  border-bottom: var(--vc-border-width-default) solid var(--vc-card-divider-color);
+}
+
+/* Last child: nothing below supplies space. */
+.header:last-child {
+  padding-bottom: var(--vc-density-card-padding);
+}
+
+/* Header directly followed by Footer (no Body): one card-padding between them. */
+.header:has(+ .footer) {
+  padding-bottom: var(--vc-density-card-padding);
+}
+
+.text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--vc-space-1);
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--vc-density-card-gap);
+}
+
+.title {
+  margin: 0;
+  color: var(--vc-color-text-primary);
+  font-family: var(--vc-text-heading-group-font-family);
+  font-size: var(--vc-text-heading-group-font-size);
+  line-height: var(--vc-text-heading-group-line-height);
+  font-weight: var(--vc-text-heading-group-font-weight);
+  letter-spacing: var(--vc-text-heading-group-letter-spacing);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.title[data-size='lg'] {
+  font-family: var(--vc-text-heading-section-font-family);
+  font-size: var(--vc-text-heading-section-font-size);
+  line-height: var(--vc-text-heading-section-line-height);
+  font-weight: var(--vc-text-heading-section-font-weight);
+  letter-spacing: var(--vc-text-heading-section-letter-spacing);
+}
+
+.description {
+  margin: 0;
+  color: var(--vc-color-text-secondary);
+  font-family: var(--vc-text-body-compact-font-family);
+  font-size: var(--vc-text-body-compact-font-size);
+  line-height: var(--vc-text-body-compact-line-height);
+  font-weight: var(--vc-text-body-compact-font-weight);
+  letter-spacing: var(--vc-text-body-compact-letter-spacing);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+/* Body: card-padding on all sides, children stacked with card-gap. */
+.body {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vc-density-card-gap);
+  min-width: 0;
+  padding: var(--vc-density-card-padding);
+}
+
+/* Footer: left / right / bottom = card-padding, top = 0; wrapping row. */
+.footer {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vc-density-layout-component-gap);
+  min-width: 0;
+  padding: 0 var(--vc-density-card-padding) var(--vc-density-card-padding);
+}
+
+.footer[data-divider='true'] {
+  border-top: var(--vc-border-width-default) solid var(--vc-card-divider-color);
+  padding-top: var(--vc-density-card-padding);
+}
+
+/* Footer as first child: nothing above to separate from; pad the top, no line. */
+.footer:first-child {
+  padding-top: var(--vc-density-card-padding);
+}
+
+.footer[data-divider='true']:first-child {
+  border-top: 0;
+}
+
+/* Footer directly after a Header that drew a line (no Body): space below that line.
+   Without a header line, the Header's own bottom padding (:has rule above) is the single gap. */
+.header[data-divider='true'] + .footer {
+  padding-top: var(--vc-density-card-padding);
+}
+
+/* Header already drew a line: do not stack a second one. */
+.header[data-divider='true'] + .footer[data-divider='true'] {
+  border-top: 0;
+}

@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["vite/client", "vitest/importMeta"],
+    "rootDir": "."
+  },
+  "include": ["src", "test", "vite.config.ts", "vitest.config.ts"]
+}
