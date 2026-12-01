@@ -74,10 +74,11 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
 
   const invalid = Boolean(error);
   const describedBy = [describedByProp, invalid ? errorId : undefined, helperText ? helperId : undefined].filter(Boolean).join(' ') || undefined;
-  const height = size === 'small' ? 'h-[var(--vc-text-field-size-small-height)]' : 'h-[var(--vc-text-field-size-medium-height)]';
+  // A minimum, not a fixed height: 200% text or text-spacing overrides grow the field instead of clipping. The touch floor outranks density.
+  const height = size === 'small' ? 'min-h-[max(var(--vc-text-field-size-small-height),var(--vc-input-target-min-size))]' : 'min-h-[max(var(--vc-text-field-size-medium-height),var(--vc-input-target-min-size))]';
 
   return (
-    <div data-vc-component="text-field" data-size={size} className={cx('group/tf flex w-full min-w-0 flex-col gap-1', className)}>
+    <div data-vc-component="text-field" data-size={size} className={cx('group/tf flex w-full min-w-0 flex-col gap-[var(--vc-density-form-label-gap)]', className)}>
       <div className={cx('flex items-center gap-1', hideLabel && 'sr-only')}>
         <label htmlFor={id} className="type-label-control text-primary group-has-[input:disabled]/tf:text-text-field-disabled">{label}</label>
         {required ? <RequiredMark className="type-label-control text-primary group-has-[input:disabled]/tf:text-text-field-disabled" /> : null}

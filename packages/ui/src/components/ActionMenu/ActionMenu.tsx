@@ -17,6 +17,7 @@ import {
 import { createPortal } from 'react-dom';
 import ellipsisVertical from '../../assets/ellipsis-vertical.svg';
 import { cx } from '../../utils/cx';
+import { portalScopeAttributes } from '../../theme/portalScope';
 
 /*
  * Action Menu: a three-dot trigger that opens a short menu of commands (Figma "Components / Menus").
@@ -63,7 +64,7 @@ export type ActionMenuItemProps = ItemBase &
   );
 
 const itemClass =
-  'group flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-small px-3 py-1 text-left no-underline select-none ' +
+  'group flex min-h-[max(var(--vc-select-option-min-height),var(--vc-input-target-min-size))] w-full cursor-pointer items-center gap-2 rounded-small px-3 py-1 text-left no-underline select-none ' +
   'type-body-compact text-action-menu-item ' +
   'not-aria-disabled:hover:bg-action-menu-item-hover ' +
   'focus-visible:bg-action-menu-item-focused focus-visible:focus-ring-inset focus-visible:outline-action-menu-item ' +
@@ -223,8 +224,8 @@ export const ActionMenu = forwardRef<HTMLButtonElement, ActionMenuProps>(functio
     if (e.key === 'Tab') { trigger.current?.focus(); close(false); }
   };
 
-  // The portal sits outside any ThemeScope, so carry the nearest scope's brand and appearance over.
-  const scope = open ? (trigger.current?.closest('[data-vc-brand][data-vc-appearance]') as HTMLElement | null) ?? document.documentElement : null;
+  // The portal sits outside every scope, so carry the nearest brand, appearance, density and input over.
+  const scope = open ? portalScopeAttributes(trigger.current) : null;
 
   const setTrigger = (node: HTMLButtonElement | null) => {
     trigger.current = node;
@@ -241,8 +242,7 @@ export const ActionMenu = forwardRef<HTMLButtonElement, ActionMenuProps>(functio
           aria-labelledby={triggerId}
           data-vc-component="action-menu-surface"
           data-placement={pos?.placement}
-          data-vc-brand={scope.getAttribute('data-vc-brand') ?? undefined}
-          data-vc-appearance={scope.getAttribute('data-vc-appearance') ?? undefined}
+          {...scope}
           onKeyDown={onMenuKeyDown}
           style={{ position: 'fixed', left: pos?.left ?? 0, top: pos?.top ?? 0, visibility: pos ? 'visible' : 'hidden' }}
           className={
@@ -270,7 +270,7 @@ export const ActionMenu = forwardRef<HTMLButtonElement, ActionMenuProps>(functio
         onClick={() => (open ? close(true) : setOpen(true))}
         onKeyDown={onTriggerKeyDown}
         className={cx(
-          'inline-flex size-[var(--vc-action-menu-trigger-size)] shrink-0 cursor-pointer items-center justify-center rounded-control border border-transparent text-icon-button ' +
+          'inline-flex size-[max(var(--vc-action-menu-trigger-size),var(--vc-input-target-min-size))] shrink-0 cursor-pointer items-center justify-center rounded-control border border-transparent text-icon-button ' +
             'transition-colors duration-100 focus-visible:focus-ring ' +
             'enabled:hover:border-action-menu-trigger-hover enabled:active:bg-icon-button-pressed enabled:active:text-icon-button-hover ' +
             'aria-expanded:bg-icon-button-hover aria-expanded:text-icon-button-hover ' +

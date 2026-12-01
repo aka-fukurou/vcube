@@ -14,6 +14,7 @@ import checkIcon from '../../assets/check.svg';
 import chevronIcon from '../../assets/chevron-down.svg';
 import { Glyph } from '../../utils/Glyph';
 import { cx } from '../../utils/cx';
+import { portalScopeAttributes } from '../../theme/portalScope';
 import { useAnchoredPosition } from '../../utils/useAnchoredPosition';
 import { ErrorRow, HelperRow, RequiredMark } from '../shared/FieldParts';
 
@@ -73,7 +74,8 @@ export interface SelectProps {
 export const selectFieldClass = (size: 'small' | 'medium') =>
   cx(
     'group flex w-full items-center gap-2 rounded-control border border-select bg-select pl-3 pr-3 transition-colors duration-100',
-    size === 'small' ? 'h-[var(--vc-select-size-small-height)]' : 'h-[var(--vc-select-size-medium-height)]',
+    // A minimum, not a fixed height: wrapped or enlarged text grows the field instead of clipping. The touch floor outranks density.
+    size === 'small' ? 'min-h-[max(var(--vc-select-size-small-height),var(--vc-input-target-min-size))]' : 'min-h-[max(var(--vc-select-size-medium-height),var(--vc-input-target-min-size))]',
     'not-data-[open]:not-focus-within:hover:border-select-hover',
     'data-[open]:border-select-active data-[open]:shadow-[inset_0_0_0_1px_var(--vc-select-border-active)]',
     'data-[invalid]:border-select-error data-[invalid]:not-focus-within:hover:border-select-error data-[invalid]:shadow-[inset_0_0_0_1px_var(--vc-select-border-error)] data-[invalid]:data-[open]:border-select-error data-[invalid]:data-[open]:shadow-[inset_0_0_0_1px_var(--vc-select-border-error)]',
@@ -92,7 +94,7 @@ export function Chevron({ open }: { open?: boolean }) {
 }
 
 const optionClass =
-  'group/opt flex min-h-[var(--vc-select-option-min-height)] w-full cursor-pointer items-center gap-2 rounded-small px-3 py-2 type-body-reading text-select-option select-none ' +
+  'group/opt flex min-h-[max(var(--vc-select-option-min-height),var(--vc-input-target-min-size))] w-full cursor-pointer items-center gap-2 rounded-small px-3 py-[var(--vc-density-menu-item-padding-y)] type-body-reading text-select-option select-none ' +
   'not-aria-selected:not-data-[highlighted]:hover:bg-select-option-hover ' +
   'aria-selected:bg-select-option-selected ' +
   'data-[highlighted]:bg-select-option-highlighted data-[highlighted]:focus-ring-inset data-[highlighted]:outline-select-option-highlight ' +
@@ -192,7 +194,7 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
     if (open && active >= 0) list.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [open, active, pos]);
 
-  const scope = open ? (trigger.current?.closest('[data-vc-brand][data-vc-appearance]') as HTMLElement | null) ?? document.documentElement : null;
+  const scope = open ? portalScopeAttributes(trigger.current) : null;
   const setTrigger = (node: HTMLDivElement | null) => {
     trigger.current = node;
     if (typeof ref === 'function') ref(node);
@@ -214,7 +216,7 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
   );
 
   return (
-    <div data-vc-component="select" data-popup={popup} data-size={size} className={cx('group/sel flex w-full min-w-0 flex-col gap-1', className)}>
+    <div data-vc-component="select" data-popup={popup} data-size={size} className={cx('group/sel flex w-full min-w-0 flex-col gap-[var(--vc-density-form-label-gap)]', className)}>
       <div className={cx('flex items-center gap-1', hideLabel && 'sr-only')}>
         <label id={labelId} htmlFor={popup === 'native' ? id : undefined} onClick={() => popup === 'custom' && trigger.current?.focus()} className="type-label-control text-primary group-has-[[data-disabled]]/sel:text-select-disabled">{label}</label>
         {required ? <RequiredMark className="type-label-control text-primary" /> : null}
@@ -235,7 +237,7 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
               aria-describedby={describedBy}
               onChange={(e) => commit(e.target.value)}
               data-empty={current === '' ? '' : undefined}
-              className={cx('h-full min-w-0 flex-1 cursor-pointer appearance-none border-0 bg-transparent p-0 text-select-value outline-none data-[empty]:text-select-placeholder disabled:cursor-not-allowed disabled:text-select-disabled', textClass)}
+              className={cx('min-w-0 flex-1 cursor-pointer self-stretch appearance-none border-0 bg-transparent p-0 text-select-value outline-none data-[empty]:text-select-placeholder disabled:cursor-not-allowed disabled:text-select-disabled', textClass)}
             >
               {/* The placeholder is a hidden, disabled first option, never the accessible name. */}
               <option value="" disabled hidden>{placeholder}</option>
@@ -264,7 +266,7 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
                 aria-disabled={disabled || undefined}
                 onKeyDown={onKeyDown}
                 onClick={() => (open ? closeList() : openList('selected'))}
-                className={cx('flex h-full min-w-0 flex-1 cursor-pointer items-center outline-none aria-disabled:cursor-not-allowed', textClass)}
+                className={cx('flex min-w-0 flex-1 cursor-pointer items-center self-stretch outline-none aria-disabled:cursor-not-allowed', textClass)}
               >
                 <span className={cx('min-w-0 flex-1 truncate', selected ? 'text-select-value' : 'text-select-placeholder', 'group-data-[disabled]:text-select-disabled')}>{selected ? selected.label : placeholder}</span>
               </div>
@@ -281,8 +283,7 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
                   aria-labelledby={labelId}
                   data-vc-component="select-list"
                   data-placement={pos?.placement}
-                  data-vc-brand={scope.getAttribute('data-vc-brand') ?? undefined}
-                  data-vc-appearance={scope.getAttribute('data-vc-appearance') ?? undefined}
+                  {...scope}
                   style={{ position: 'fixed', left: pos?.left ?? 0, top: pos?.top ?? 0, width: pos?.width, visibility: pos ? 'visible' : 'hidden' }}
                   className="z-50 m-0 box-border flex max-h-[var(--vc-select-list-max-height)] list-none flex-col gap-1 overflow-y-auto rounded-container border border-select-list bg-select-list p-1 shadow-overlay"
                 >
