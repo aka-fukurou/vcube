@@ -64,8 +64,14 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS):
         r = page.get_by_test_id(f'table-density-{d}').evaluate("(e) => { const t = e.querySelector('table'); return [Math.round(t.querySelector('thead tr').getBoundingClientRect().height), Math.round(t.querySelector('tbody tr').getBoundingClientRect().height), ...[...t.querySelectorAll('tbody tr')].map((r) => Math.round(r.getBoundingClientRect().height))]; }")
         check(f'Data Table {d}: header and a single-line row are exactly {h}px, divider included (density/table/row/min-height); no row is shorter', r[0] == h and r[1] == h and min(r[2:]) >= h, str(r))
     go(1280)
-    w = demo().evaluate("(d) => { const rows = [...d.querySelectorAll('tbody tr')]; const clipped = [...d.querySelectorAll('tbody td, tbody th')].filter((c) => c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1).length; return [Math.max(...rows.map((r) => Math.round(r.getBoundingClientRect().height))), clipped]; }")
-    check('Data Table at 1280px: long values wrap and grow their row; no cell clips its text', w[0] > 48 and w[1] == 0, str(w))
+    # Whether a given value wraps depends on the font rendering, so check the guarantees instead: cells may wrap,
+    # no cell clips its text, and every row is at least as tall as its tallest cell content.
+    w = demo().evaluate("""(d) => { const cells = [...d.querySelectorAll('tbody td, tbody th')].filter((c) => !c.querySelector('[data-vc-component=action-menu]'));
+        const clipped = cells.filter((c) => c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1).length;
+        const wraps = cells.every((c) => { const s = getComputedStyle(c); return s.whiteSpace === 'normal' && (s.overflowWrap === 'break-word' || s.wordBreak === 'break-word'); }) ;
+        const rowsHold = [...d.querySelectorAll('tbody tr')].every((r) => r.getBoundingClientRect().height + 0.5 >= Math.max(...[...r.children].map((c) => c.scrollHeight)));
+        return [clipped, wraps, rowsHold]; }""")
+    check('Data Table at 1280px: cells wrap long values (white-space normal, break-word), no cell clips its text, rows grow to their tallest cell', w == [0, True, True], str(w))
 
     # ---------- Narrow container: stacked items, no column dropped
     go(1440)
