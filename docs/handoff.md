@@ -17,10 +17,11 @@ Figma was re-read (read-only) and the code synced to it. Full findings, with Fig
   - **Button** synced to Figma: Primary, Secondary, Ghost × Small, Medium, Large, leading and trailing icons. API additive; default height 36 → 40px (migration note on the DSM Button page).
   - **Action Menu** (Figma `Components / Menus`): trigger, surface, items; roving focus, Escape/Tab behavior, portal with flip and viewport containment, per the written Figma handoff.
   - **Logo Container** (Figma `Components / Branding`): header (home link) and card (static) with swappable artwork.
-- **In Figma, not built** (tokens are synced): Icon Button, Text Button, Text Field, Select, Multi-select, Checkbox, Radio, Radio Group. Working rule 3 (do not expand the component set before foundations approval) still applies; building them needs Tony's go-ahead.
+- **Also built, after Tony's go-ahead on 1 Dec 2026:** Icon Button, Text Button, Text Field (Clear, icons, trailing action, helper and error), Select (native default; custom select-only combobox), Multi-select (clear, search, summary), Checkbox (incl. indeterminate) and Radio + Radio Group. Every component in the Figma file is now in code, each with a DSM page, measured contrast and browser checks.
 - **DSM navigation** mirrors the Figma pages: Buttons, Forms (status only), Menus, Branding, plus a "Figma sync status" page.
 - **Decided:** the two component-tier allowances (raw px sizes; `logo-container/backing/background → color/white`) were approved on 1 Dec 2026 and are now written into `CLAUDE.md`.
-- **Decisions waiting for Tony** (details in the audit): the Figma Focus/Ring white gap (1.82:1 and 1.73:1 on the dark themes), the component-set go-ahead, and the Action Menu details Figma leaves open.
+- **Decided on 1 Dec 2026:** build the remaining components; the Figma Focus/Ring gap should bind to `color/surface/default` (a Figma change; the code is unaffected); keep the white backing plate until a dark-surface wordmark exists; the compact mark and dark wordmark are deferred to the next iteration.
+- **Waiting for Tony:** the Action Menu details Figma leaves open (recommendation in the audit), and the open design questions on each new DSM page.
 - **Assets:** the VantageCube logo layers and menu icons were downloaded from Figma through an allowed host (`www.figma.com`, added to this environment's network allowlist). The Genova customer raster is not reproduced; the DSM uses neutral placeholders.
 
 ### DSM publishing and responsive layout, 30 Nov 2026
@@ -121,7 +122,7 @@ These came out of the audit and remain unanswered. They decide component states 
 1. Apply Tony's review changes **in Figma first**. Then update the token JSON, run `npm run tokens`, `npm test`, and `npm run figma:checksum`, and compare with Figma. Update the baseline hash in figma-sync.md.
 2. Merge PR #1, then #2, then #4 (each retargets automatically); the first merge to `main` that contains `.github/workflows/dsm.yml` deploys the DSM. Set **Settings → Pages → Source: GitHub Actions** first ([deploy.md](deploy.md)).
 3. Decide the items in [audit-2026-12-01.md](audit-2026-12-01.md#decisions-needed).
-4. Build the remaining Figma components, **one per PR**, each with a DSM page and browser checks. What exists in Figma today (not a proposal): Icon Button, Text Button (page `Component / Buttons`), Text Field, Select, Multi-select, Checkbox, Radio and Radio Group (page `Component / Forms`). Their tokens are already in `component.json`.
+4. Review the new components in the DSM and settle the open questions at the end of each page.
 5. Then **M3:** a readiness check of the library against the dashboard flow, and **M4:** redesign the **internal exchange flow** in VantageCube Dashboard V2.
 
 Earlier chat proposals for the component order (status label, quantity input, data table row, key-value list, side panel, inline message, dialog, toast) are **not** in the Figma file and are not evidence of what exists; check Figma before building any of them.

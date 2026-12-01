@@ -119,8 +119,10 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1); // highlighted option index
   const trigger = useRef<HTMLDivElement | null>(null);
+  // The popup is positioned from, and as wide as, the whole field (border to border), not the inner combobox.
+  const frameRef = useRef<HTMLDivElement | null>(null);
   const list = useRef<HTMLUListElement | null>(null);
-  const { pos } = useAnchoredPosition(open, trigger, list, { matchWidth: true, deps: [options.length] });
+  const { pos } = useAnchoredPosition(open, frameRef, list, { matchWidth: true, deps: [options.length] });
   const typed = useRef({ text: '', t: 0 });
 
   const enabled = useMemo(() => options.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0), [options]);
@@ -199,6 +201,7 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
 
   const frame = (child: ReactNode, extra?: Record<string, string | undefined>) => (
     <div
+      ref={frameRef}
       data-vc-part="field"
       data-invalid={invalid ? '' : undefined}
       data-open={open ? '' : undefined}

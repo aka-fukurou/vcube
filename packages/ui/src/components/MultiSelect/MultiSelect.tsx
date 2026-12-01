@@ -307,7 +307,7 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(funct
                     >
                       <span aria-hidden className="inline-flex size-[var(--vc-checkbox-size-target)] shrink-0 items-center justify-center">
                         <span className={boxClass}>
-                          <Glyph src={checkIcon} width={17.59} height={13.41} size={16} className="hidden text-checkbox-mark group-aria-selected/opt:inline-block group-aria-disabled/opt:text-checkbox-mark-disabled" />
+                          <Glyph src={checkIcon} width={17.59} height={13.41} size={16} className="invisible text-checkbox-mark group-aria-selected/opt:visible group-aria-disabled/opt:text-checkbox-mark-disabled" />
                         </span>
                       </span>
                       <span className="min-w-0 flex-1 pt-1 wrap-anywhere">{o.label}</span>

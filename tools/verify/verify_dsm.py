@@ -7,6 +7,7 @@ Optional: CHROME=/path/to/chrome to use an installed Chrome instead of Playwrigh
 Expected values come from the token source via tools/verify/expected.mjs, so the check follows the JSON.
 """
 import json, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -131,7 +132,7 @@ with sync_playwright() as p:
     # 5. Layout: narrow and wide, no page-level horizontal overflow
     for w in [320, 375, 390, 768, 1024, 1440]:
         page.set_viewport_size({'width': w, 'height': 900})
-        for route in ['overview', 'status', 'foundations/colors', 'foundations/typography', 'foundations/spacing-shape', 'foundations/themes', 'buttons/button', 'forms/overview', 'menus/action-menu', 'branding/logo-container']:
+        for route in ['overview', 'status', 'foundations/colors', 'foundations/typography', 'foundations/spacing-shape', 'foundations/themes', 'buttons/button', 'buttons/icon-button', 'buttons/text-button', 'forms/text-field', 'forms/select', 'forms/multi-select', 'forms/checkbox', 'forms/radio', 'menus/action-menu', 'branding/logo-container']:
             page.goto(BASE + '#/' + route); page.wait_for_timeout(200)
             ov = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
             check(f'no horizontal page overflow at {w}px on {route}', ov <= 0, f'overflow {ov}px')
@@ -180,7 +181,7 @@ with sync_playwright() as p:
         check(f'{w}px: page title uses {"Title/Page" if w >= 768 else "Title/Page Compact"}', t == exp_t, str(t))
     # first real component on a phone: open the Button page through the menu and activate the library Button
     page.set_viewport_size({'width': 390, 'height': 844}); page.goto(BASE + '#/overview'); page.wait_for_timeout(200)
-    page.get_by_role('button', name='Menu', exact=True).click(); page.get_by_role('navigation', name='Manual').get_by_role('link', name='Button').click(); page.wait_for_timeout(300)
+    page.get_by_role('button', name='Menu', exact=True).click(); page.get_by_role('navigation', name='Manual').get_by_role('link', name='Button', exact=True).click(); page.wait_for_timeout(300)
     demo = page.locator('[data-vc-component="button"]').first
     before = page.get_by_text('Activated').first.inner_text(); demo.click(); page.wait_for_timeout(100)
     check('390px: the library Button is interactive from the Button page', before != page.get_by_text('Activated').first.inner_text(), before)
@@ -194,7 +195,7 @@ with sync_playwright() as p:
     page.set_viewport_size({'width': 1440, 'height': 900}); page.goto(BASE + '#/overview'); page.wait_for_timeout(300)
     nav = page.get_by_role('navigation', name='Manual')
     links = [a.inner_text() for a in nav.get_by_role('link').all()]
-    check('sidebar links follow the Figma pages', links == ['Overview', 'Figma sync status', 'Colors', 'Typography', 'Spacing & shape', 'Themes', 'Button', 'Forms', 'Action Menu', 'Logo Container'], str(links))
+    check('sidebar links follow the Figma pages', links == ['Overview', 'Figma sync status', 'Colors', 'Typography', 'Spacing & shape', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'Action Menu', 'Logo Container'], str(links))
     heads = [e.inner_text() for e in nav.locator('p').all()]
     check('sidebar groups: Foundations, Buttons, Forms, Menus, Branding', heads == ['Foundations', 'Buttons', 'Forms', 'Menus', 'Branding'], str(heads))
 
@@ -342,6 +343,9 @@ with sync_playwright() as p:
         sf = sc.locator('[data-vc-component=logo-container][data-placement=card]').first.evaluate("(e) => getComputedStyle(e).backgroundColor")
         check(f'Logo Container {b}-{a}: container fill follows color/surface/default', to_hex(sf) == EXP[f'{b}-{a}']['--vc-color-surface-default'], sf)
     set_theme(page, 'vcube', 'light')
+
+    import component_checks
+    component_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex)
 
     # screenshots for visual review
     for route, name in [('foundations/colors', 'colors'), ('foundations/typography', 'typography'), ('foundations/themes', 'themes'), ('buttons/button', 'button'), ('foundations/spacing-shape', 'spacing'), ('overview', 'overview')]:

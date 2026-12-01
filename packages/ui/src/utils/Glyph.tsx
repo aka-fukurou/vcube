@@ -23,5 +23,6 @@ export function Glyph({ src, width, height, size = 20, className }: { src: strin
     maskSize: `${width * k}px ${height * k}px`,
     WebkitMaskSize: `${width * k}px ${height * k}px`,
   };
-  return <span aria-hidden className={`inline-block shrink-0 bg-current ${className ?? ''}`} style={style} />;
+  // `[&.hidden]:hidden` lets a caller hide the glyph with the `hidden` class without losing to the default display.
+  return <span aria-hidden className={`inline-block shrink-0 bg-current [&.hidden]:hidden ${className ?? ''}`} style={style} />;
 }

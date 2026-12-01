@@ -31,7 +31,7 @@ White-label design system for **VantageCube**, a B2B supply-chain exchange platf
 
 1. **Token values change in Figma first**, then in `packages/ui/tokens/*.json`. Confirm with `npm run figma:checksum` (see [docs/figma-sync.md](docs/figma-sync.md)). Never edit `packages/ui/src/generated/*`.
 2. **Every change goes on a feature branch with a pull request.** `main` isn't protected, so never push to it.
-3. **Don't expand the component set** until Tony approves the foundations and PR #1. See the next step in docs/handoff.md. In code today: Button, Action Menu and Logo Container (built on Tony's request of 1 Dec 2026). Figma also has Icon Button, Text Button and the form controls; their tokens are synced but they are not built.
+3. **Build components from the Figma file only**, one per commit, each with a DSM page and browser checks. Tony approved building all remaining Figma components on 1 Dec 2026 (the earlier "don't expand until foundations are approved" hold is lifted). Don't add a component that isn't in Figma; check Figma first. See docs/handoff.md.
 4. **Before opening a PR,** run `npm test`, `npm run build`, and the browser suite (`npm run preview`, then `npm run verify`). Check all four themes, keyboard use, and 375px and 1440px widths. Look at the screenshots, not just the pass count.
 5. **Tony reviews all design-impacting output.** Say what was verified by tests, what was checked visually, and what still needs a person (screen reader, forced colors).
 6. **License is proprietary** (`LICENSE`). Packages are `UNLICENSED` and private; never publish them to a public registry.
@@ -55,7 +55,7 @@ npm run verify           # browser suite against the preview (needs Python Playw
 ```
 packages/ui/tokens/           token source (DTCG JSON), provisional
 packages/ui/scripts/          build-tokens.mjs, tests, figma-checksum.mjs
-packages/ui/src/              Button, ActionMenu, LogoContainer, ThemeScope, styles.css; generated/ is build output
+packages/ui/src/              Button, IconButton, TextButton, ActionMenu, LogoContainer, TextField, Select, MultiSelect, Checkbox, Radio, ThemeScope, styles.css; generated/ is build output
 apps/dsm/                     Design System Manual (Vite + React)
 tools/verify/                 Playwright browser verification
 docs/                         handoff.md, tokens.md, figma-sync.md, deploy.md, audit-2026-12-01.md

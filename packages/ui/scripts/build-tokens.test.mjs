@@ -169,9 +169,64 @@ const COMPONENT_PAIRS = [
   // Logo Container: the keyboard ring against the header surface and the page below it
   ['color.focus.ring', SURFACE, 3],
   ['color.focus.ring', 'color.canvas.default', 3],
+  // Text Button
+  ['text-button.text.default', SURFACE, 4.5],
+  ['text-button.text.default', 'color.canvas.default', 4.5],
+  ['text-button.text.pressed', SURFACE, 4.5],
+  // Text Field
+  ['color.text.primary', 'text-field.background.default', 4.5],
+  ['text-field.text.placeholder', 'text-field.background.default', 4.5],
+  ['text-field.text.helper', SURFACE, 4.5],
+  ['color.feedback.error.text', SURFACE, 4.5],
+  ['text-field.border.default', 'text-field.background.default', 3],
+  ['text-field.border.hover', 'text-field.background.default', 3],
+  ['text-field.border.active', 'text-field.background.default', 3],
+  ['text-field.border.error', 'text-field.background.default', 3],
+  ['text-field.icon.default', 'text-field.background.default', 3],
+  ['color.feedback.error.icon', SURFACE, 3],
+  // Select and Multi-select
+  ['select.text.value', 'select.background.default', 4.5],
+  ['select.text.placeholder', 'select.background.default', 4.5],
+  ['select.text.helper', SURFACE, 4.5],
+  ['select.border.default', 'select.background.default', 3],
+  ['select.border.active', 'select.background.default', 3],
+  ['select.border.error', 'select.background.default', 3],
+  ['select.icon.default', 'select.background.default', 3],
+  ['select-option.text.default', 'select-list.background', 4.5],
+  ['select-option.text.default', 'select-option.background.hover', 4.5],
+  ['select-option.text.default', 'select-option.background.highlighted', 4.5],
+  ['select-option.text.default', 'select-option.background.selected', 4.5],
+  ['select-option.check', 'select-option.background.selected', 3],
+  ['select-option.highlight', 'select-option.background.highlighted', 3],
+  ['select-option.highlight', 'select-option.background.selected', 3],
+  ['select-list.border', 'color.canvas.default', 3],
+  // Checkbox (the same box is the Multi-select option indicator)
+  ['checkbox.label.default', SURFACE, 4.5],
+  ['checkbox.helper.default', SURFACE, 4.5],
+  ['checkbox.box.border.default', SURFACE, 3],
+  ['checkbox.box.border.default', 'color.surface.subtle', 3],
+  ['checkbox.box.border.default', 'select-list.background', 3],
+  ['checkbox.box.border.default', 'select-option.background.hover', 3],
+  ['checkbox.box.border.default', 'select-option.background.highlighted', 3],
+  ['checkbox.box.border.hover', SURFACE, 3],
+  ['checkbox.selected.background.default', SURFACE, 3],
+  ['checkbox.selected.background.default', 'select-list.background', 3],
+  ['checkbox.mark.default', 'checkbox.selected.background.default', 3],
+  // Radio and Radio Group
+  ['radio.label.default', SURFACE, 4.5],
+  ['radio.helper.default', SURFACE, 4.5],
+  ['radio-group.legend', SURFACE, 4.5],
+  ['radio-group.hint', SURFACE, 4.5],
+  ['radio-group.error.text', SURFACE, 4.5],
+  ['radio.indicator.border.default', 'radio.indicator.background.default', 3],
+  ['radio.indicator.border.hover', 'radio.indicator.background.default', 3],
+  ['radio.indicator.border.error', 'radio.indicator.background.default', 3],
+  ['radio.selected.background.default', SURFACE, 3],
+  ['radio.dot.default', 'radio.selected.background.default', 3],
+  ['radio-group.error.icon', SURFACE, 3],
 ];
 
-test('Button, Action Menu and Logo Container pairings meet WCAG contrast in all four combinations', () => {
+test('every component pairing meets WCAG contrast in all four combinations', () => {
   const failures = [];
   for (const c of COMBOS) {
     for (const [fg, bg, min] of COMPONENT_PAIRS) {
@@ -180,4 +235,26 @@ test('Button, Action Menu and Logo Container pairings meet WCAG contrast in all 
     }
   }
   assert.deepEqual(failures, []);
+});
+
+test('every Figma component token that styles a component has a utility or is a size', () => {
+  // Colors need a utility (or an arbitrary var); this lists the ones used by name in components, so a rename in Figma shows up here.
+  const used = [
+    'bg-checkbox-box', 'border-checkbox-box', 'border-checkbox-box-hover', 'bg-checkbox-box-pressed', 'bg-checkbox-selected', 'text-checkbox-label', 'text-checkbox-mark',
+    'bg-radio-indicator', 'border-radio-indicator', 'border-radio-indicator-error', 'bg-radio-selected', 'text-radio-dot', 'text-radio-label',
+    'text-radio-group-legend', 'text-radio-group-hint', 'text-radio-group-error', 'icon-radio-group-error',
+    'bg-select', 'border-select', 'border-select-active', 'text-select-value', 'text-select-placeholder', 'icon-select', 'bg-select-list', 'border-select-list',
+    'bg-select-option-hover', 'bg-select-option-selected', 'bg-select-option-highlighted', 'outline-select-option-highlight', 'text-select-option-check',
+    'bg-text-field', 'border-text-field', 'border-text-field-active', 'border-text-field-error', 'icon-text-field',
+    'text-text-button', 'text-text-button-pressed', 'bg-icon-button-hover', 'bg-icon-button-pressed', 'text-icon-button', 'text-icon-button-hover',
+  ];
+  const have = new Set();
+  for (const [p] of t.component) for (const u of utilitiesFor(p, 'component')) have.add(u.name);
+  assert.deepEqual(used.filter((u) => !have.has(u)), []);
+});
+
+test('typography has the Label/Control underline style used by the Text Button', () => {
+  const u = t.typography.get('type.label.control-underline');
+  assert.equal(u.extensions.textDecoration, 'underline');
+  assert.equal(u.extensions.figmaTextStyle, 'Label/Control underline');
 });

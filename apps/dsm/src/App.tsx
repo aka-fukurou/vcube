@@ -10,7 +10,14 @@ import { Themes } from './pages/Themes';
 import { ButtonPage } from './pages/ButtonPage';
 import { ActionMenuPage } from './pages/ActionMenuPage';
 import { LogoContainerPage } from './pages/LogoContainerPage';
-import { FormsPage, SyncStatusPage } from './pages/StatusPages';
+import { SyncStatusPage } from './pages/StatusPages';
+import { IconButtonPage } from './pages/IconButtonPage';
+import { TextButtonPage } from './pages/TextButtonPage';
+import { TextFieldPage } from './pages/TextFieldPage';
+import { SelectPage } from './pages/SelectPage';
+import { MultiSelectPage } from './pages/MultiSelectPage';
+import { CheckboxPage } from './pages/CheckboxPage';
+import { RadioPage } from './pages/RadioPage';
 
 /** Mirrors the Figma file: Foundations, then Component / Buttons, Forms, Menus and Branding. */
 const NAV = [
@@ -24,8 +31,17 @@ const NAV = [
       { id: 'foundations/themes', label: 'Themes' },
     ],
   },
-  { group: 'Buttons', items: [{ id: 'buttons/button', label: 'Button' }] },
-  { group: 'Forms', items: [{ id: 'forms/overview', label: 'Forms' }] },
+  { group: 'Buttons', items: [{ id: 'buttons/button', label: 'Button' }, { id: 'buttons/icon-button', label: 'Icon Button' }, { id: 'buttons/text-button', label: 'Text Button' }] },
+  {
+    group: 'Forms',
+    items: [
+      { id: 'forms/text-field', label: 'Text Field' },
+      { id: 'forms/select', label: 'Select' },
+      { id: 'forms/multi-select', label: 'Multi-select' },
+      { id: 'forms/checkbox', label: 'Checkbox' },
+      { id: 'forms/radio', label: 'Radio' },
+    ],
+  },
   { group: 'Menus', items: [{ id: 'menus/action-menu', label: 'Action Menu' }] },
   { group: 'Branding', items: [{ id: 'branding/logo-container', label: 'Logo Container' }] },
 ];
@@ -38,7 +54,13 @@ const PAGES: Record<string, () => JSX.Element> = {
   'foundations/spacing-shape': SpacingShape,
   'foundations/themes': Themes,
   'buttons/button': ButtonPage,
-  'forms/overview': FormsPage,
+  'buttons/icon-button': IconButtonPage,
+  'buttons/text-button': TextButtonPage,
+  'forms/text-field': TextFieldPage,
+  'forms/select': SelectPage,
+  'forms/multi-select': MultiSelectPage,
+  'forms/checkbox': CheckboxPage,
+  'forms/radio': RadioPage,
   'menus/action-menu': ActionMenuPage,
   'branding/logo-container': LogoContainerPage,
 };

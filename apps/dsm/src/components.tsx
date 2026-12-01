@@ -216,3 +216,65 @@ export function Notes({ items }: { items: ReactNode[] }) {
   );
 }
 
+/** Contrast pairs measured in the active theme: [name, foreground token, background token, minimum ratio, WCAG criterion]. */
+export type ContrastPair = [string, string, string, number, string];
+export function ContrastTable({ pairs, testId }: { pairs: ContrastPair[]; testId?: string }) {
+  const theme = useActiveTheme();
+  return (
+    <div className="overflow-x-auto rounded-container border border-subtle">
+      <table className="w-full min-w-[52rem] border-collapse text-left" data-testid={testId}>
+        <thead className="bg-surface-subtle">
+          <tr>{['Pair', 'Foreground', 'Background', 'Ratio'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {pairs.map(([name, fg, bg, min, crit]) => {
+            const f = valueIn(fg, theme); const b = valueIn(bg, theme); const r = contrast(f, b);
+            return (
+              <tr key={name} className="border-t border-subtle bg-surface">
+                <td className="px-3 py-2 type-body-compact">{name}</td>
+                <td className="px-3 py-2 type-data-value"><span className="mr-2 inline-block size-3 rounded-small border border-subtle align-middle" style={{ backgroundColor: f }} />{byPath.get(fg)?.figma} · {f}</td>
+                <td className="px-3 py-2 type-data-value"><span className="mr-2 inline-block size-3 rounded-small border border-subtle align-middle" style={{ backgroundColor: b }} />{byPath.get(bg)?.figma} · {b}</td>
+                <td className="px-3 py-2 type-data-value">{r.toFixed(2)}:1 {r >= min ? <span className="text-feedback-success">✓ ≥ {min}:1 ({crit})</span> : <span className="text-feedback-error">✗ &lt; {min}:1 ({crit})</span>}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Token names, Tailwind utilities and values for the active theme. */
+export function TokenTable({ paths }: { paths: string[] }) {
+  const theme = useActiveTheme();
+  return (
+    <div className="overflow-x-auto rounded-container border border-subtle">
+      <table className="w-full min-w-[44rem] border-collapse text-left">
+        <thead className="bg-surface-subtle"><tr>{['Figma token', 'Tailwind', 'Value'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
+        <tbody>
+          {paths.map((p) => {
+            const t = byPath.get(p); const v = valueIn(p, theme);
+            return (
+              <tr key={p} className="border-t border-subtle bg-surface">
+                <td className="px-3 py-2 type-data-value">{t?.figma ?? p}</td>
+                <td className="px-3 py-2 type-data-value">{t?.utilities.join(', ') || <span className="text-secondary">var({t?.cssVar})</span>}</td>
+                <td className="px-3 py-2 type-data-value">{t?.type === 'color' && <span className="mr-2 inline-block size-3 rounded-small border border-subtle align-middle" style={{ backgroundColor: v }} />}{v}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** A labeled checkbox for playground controls (the manual's own control, not the library Checkbox). */
+export function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label className="flex items-center gap-2 type-label-control">
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="size-4 accent-[var(--vc-color-action-primary-background)] focus-visible:focus-ring" />
+      {label}
+    </label>
+  );
+}
+
