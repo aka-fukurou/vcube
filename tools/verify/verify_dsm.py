@@ -33,7 +33,8 @@ def set_theme(page, brand, appearance):
 
 with sync_playwright() as p:
     browser = p.chromium.launch(**({'executable_path': os.environ['CHROME']} if os.environ.get('CHROME') else {}), args=['--no-sandbox'])
-    page = browser.new_page(viewport={'width': 1440, 'height': 1000})
+    ctx = browser.new_context(viewport={'width': 1440, 'height': 1000}, permissions=['clipboard-read', 'clipboard-write'])  # the Action Menu demo copies to the clipboard
+    page = ctx.new_page()
     errors = []
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
     page.on('pageerror', lambda e: errors.append(str(e)))
@@ -265,6 +266,8 @@ with sync_playwright() as p:
     page.keyboard.press('Home'); page.keyboard.press('ArrowDown'); page.keyboard.press('Enter'); page.wait_for_timeout(250)
     st = page.get_by_test_id('menu-status').inner_text()
     check('Action Menu: Enter runs the item, closes the menu, returns focus to the trigger, announces the result', trig.get_attribute('aria-expanded') == 'false' and menu.count() == 0 and page.evaluate("document.activeElement.getAttribute('aria-label')") == 'More actions for transfer order TO-1042' and st == 'Order ID TO-1042 copied', f'{st!r}')
+    clip = page.evaluate("() => navigator.clipboard.readText()")
+    check('Action Menu: "Copy order ID" really copied TO-1042 to the clipboard', clip == 'TO-1042', repr(clip))
     check('Action Menu: status is a polite live region (role=status)', page.get_by_test_id('menu-status').get_attribute('role') == 'status')
     page.keyboard.press('ArrowDown'); page.wait_for_timeout(200)
     check('Action Menu: Down Arrow on the trigger opens it and focuses the first item', trig.get_attribute('aria-expanded') == 'true' and ac() == 'View tracking')

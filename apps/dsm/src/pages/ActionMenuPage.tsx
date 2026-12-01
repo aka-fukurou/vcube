@@ -41,9 +41,14 @@ export function ActionMenuPage() {
   const [disabledTrigger, setDisabledTrigger] = useState(false);
   const [withDisabledItem, setWithDisabledItem] = useState(true);
   const say = (m: string) => setStatus(m);
-  const copy = (text: string, done: string) => {
-    try { void navigator.clipboard?.writeText(text); } catch { /* clipboard unavailable: the message still confirms the command ran */ }
-    say(done);
+  // Only announce success when the browser accepted the write; otherwise say what happened and show the text.
+  const copy = async (text: string, done: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      say(done);
+    } catch {
+      say(`Could not copy to the clipboard. Copy it manually: ${text}`);
+    }
   };
 
   return (
