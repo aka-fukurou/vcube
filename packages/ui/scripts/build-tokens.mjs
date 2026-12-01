@@ -169,8 +169,18 @@ export function utilitiesFor(path, tier) {
     //   icon-button.foreground.hover      → text-icon-button-hover
     //   action-menu.item.focus            → outline-action-menu-item (color only; pair with focus-ring-inset)
     const WORD = { background: 'bg', text: 'text', border: 'border', icon: 'icon', foreground: 'text', focus: 'outline' };
+    // Foreground colors named by role instead of by property (checkbox.label, radio.dot, select-option.check…).
+    // They are used as text/currentColor, and the role stays in the name so each utility is unique:
+    //   checkbox.label.disabled → text-checkbox-label-disabled ; select-option.highlight → outline-select-option-highlight
+    const ROLE = { label: 'text', helper: 'text', hint: 'text', legend: 'text', required: 'text', mark: 'text', dot: 'text', check: 'text', highlight: 'outline' };
     const i = s.findIndex((seg, n) => n > 0 && seg in WORD);
-    if (i < 0) return []; // sizes, radii and tokens with no property word have no utility
+    if (i < 0) {
+      const r = s.findIndex((seg, n) => n > 0 && seg in ROLE);
+      if (r < 0) return []; // sizes, radii and tokens with no property word have no utility
+      const rest = [...s];
+      if (rest[rest.length - 1] === 'default') rest.pop();
+      return [{ name: `${ROLE[s[r]]}-${rest.join('-')}`, property: UTIL_CSS[ROLE[s[r]]] }];
+    }
     const rest = s.filter((_, n) => n !== i);
     if (rest[rest.length - 1] === 'default') rest.pop();
     const p = WORD[s[i]];
