@@ -1,0 +1,56 @@
+// Read-only Figma Plugin API script. Run through the Figma MCP `use_figma` tool
+// (fileKey 1OLnZ429JTxcZNLf3Ch1U9). Never mutates the file.
+//
+// 1. Variables: run once per collection (set COL; use COLS for the four small ones).
+//    Save the returned JSON into src/figma/raw/ as:
+//      Primitives -> primitives.json, Semantic -> semantic.json, Component -> component.json,
+//      [Brand, Density, Responsive, Input] -> small.json (a JSON array of {col,id,rows}).
+//    Also refresh src/figma/raw/collections.json (id, name, modes, defaultModeId, hidden).
+// 2. Styles: run STYLES_SCRIPT at the bottom, save the result as src/figma/raw/styles.json.
+// 3. Run `pnpm --filter @vcube/tokens snapshot && pnpm --filter @vcube/tokens build`.
+
+const COL = 'Primitives';
+const hex = (c) => { const h = (v) => Math.round(v * 255).toString(16).padStart(2, '0'); let s = '#' + h(c.r) + h(c.g) + h(c.b); if (c.a !== undefined && c.a < 1) s += h(c.a); return s; };
+const cache = {};
+const nameOf = async (id) => { if (!cache[id]) cache[id] = (await figma.variables.getVariableByIdAsync(id)).name; return cache[id]; };
+const all = await figma.variables.getLocalVariableCollectionsAsync();
+const c = all.find((x) => x.name === COL);
+const rows = [];
+for (const id of c.variableIds) {
+  const v = await figma.variables.getVariableByIdAsync(id);
+  const vals = [];
+  for (const m of c.modes) {
+    const val = v.valuesByMode[m.modeId];
+    if (val && typeof val === 'object' && val.type === 'VARIABLE_ALIAS') vals.push('@' + await nameOf(val.id)); // alias -> "@<variable name>"
+    else if (val && typeof val === 'object' && 'r' in val) vals.push(hex(val));
+    else vals.push(val);
+  }
+  const expected = 'var(--vc-' + v.name.replace(/\//g, '-') + ')';
+  // row: [id, name, type(C|FL|ST|BO), scopes, valuesInModeOrder, hidden(0|1), description, codeSyntaxJSON?]
+  const row = [v.id.replace('VariableID:', ''), v.name, v.resolvedType[0] + (v.resolvedType === 'COLOR' ? '' : v.resolvedType[1]), v.scopes, vals, v.hiddenFromPublishing ? 1 : 0, v.description];
+  if (v.codeSyntax.WEB !== expected || Object.keys(v.codeSyntax).length !== 1) row.push(JSON.stringify(v.codeSyntax));
+  rows.push(row);
+}
+return { col: c.name, id: c.id, rows };
+
+/* STYLES_SCRIPT (run separately):
+const nameCache = {};
+const nameOf = async (id) => { if (!nameCache[id]) nameCache[id] = (await figma.variables.getVariableByIdAsync(id)).name; return nameCache[id]; };
+const texts = [];
+for (const s of await figma.getLocalTextStylesAsync()) {
+  const bv = {};
+  for (const [k, a] of Object.entries(s.boundVariables || {})) bv[k] = await Promise.all((Array.isArray(a) ? a : [a]).map((x) => nameOf(x.id)));
+  texts.push({ id: s.id, name: s.name, description: s.description, fontFamily: s.fontName.family, fontStyle: s.fontName.style, fontSize: s.fontSize, lineHeight: s.lineHeight, letterSpacing: s.letterSpacing, textCase: s.textCase, textDecoration: s.textDecoration, paragraphSpacing: s.paragraphSpacing, boundVariables: bv });
+}
+const effects = [];
+for (const s of await figma.getLocalEffectStylesAsync()) {
+  const effs = [];
+  for (const e of s.effects) {
+    const o = { type: e.type, visible: e.visible, color: e.color, offset: e.offset, radius: e.radius, spread: e.spread, blendMode: e.blendMode, showShadowBehindNode: e.showShadowBehindNode, bound: {} };
+    for (const [k, a] of Object.entries(e.boundVariables || {})) o.bound[k] = await nameOf(a.id);
+    effs.push(o);
+  }
+  effects.push({ id: s.id, name: s.name, description: s.description, effects: effs });
+}
+return { texts, effects };
+*/

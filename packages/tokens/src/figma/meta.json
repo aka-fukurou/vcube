@@ -1,0 +1,17 @@
+{
+  "fileKey": "1OLnZ429JTxcZNLf3Ch1U9",
+  "fileName": "Document",
+  "snapshotAt": "2026-12-01T18:42:02.707Z",
+  "counts": {
+    "Primitives": 147,
+    "Brand": 11,
+    "Semantic": 82,
+    "Component": 128,
+    "Density": 19,
+    "Responsive": 4,
+    "Input": 1,
+    "total": 392,
+    "textStyles": 13,
+    "effectStyles": 4
+  }
+}
