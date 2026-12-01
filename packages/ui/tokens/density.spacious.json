@@ -1,0 +1,130 @@
+{
+  "$description": "Tier 2, density Spacious. Aliases primitives (space.*, size.*) only. Selected with data-vc-density; Comfortable is the default.",
+  "$extensions": {
+    "vcube": {
+      "tier": "semantic",
+      "figmaCollection": "Density",
+      "modes": [
+        "Comfortable",
+        "Compact",
+        "Spacious"
+      ],
+      "mode": "Spacious",
+      "default": "Comfortable",
+      "attribute": "data-vc-density",
+      "status": "provisional",
+      "statusNote": "Added for the Density & Responsive pilot on 2026-12-01, mirrored from Figma. Pending Tony's review. Change Figma first, then this file; verify with npm run figma:checksum."
+    }
+  },
+  "density": {
+    "control": {
+      "height": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "{size.40}",
+          "$description": "Min height of Size Small controls."
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": "{size.48}",
+          "$description": "Min height of default controls (Button Medium, Text Field Small, Icon Button)."
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": "{size.56}",
+          "$description": "Min height of Size Large controls (Button Large, Text Field Medium)."
+        }
+      },
+      "padding-x": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "{space.4}"
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": "{space.5}"
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": "{space.6}"
+        }
+      },
+      "padding-y": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "{space.2}",
+          "$description": "Vertical padding; min height governs single-line content."
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": "{space.3}"
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": "{space.4}"
+        }
+      }
+    },
+    "table": {
+      "row": {
+        "min-height": {
+          "$type": "dimension",
+          "$value": "{size.64}"
+        }
+      }
+    },
+    "menu": {
+      "item": {
+        "min-height": {
+          "$type": "dimension",
+          "$value": "{size.48}",
+          "$description": "Menu, select and multi-select option rows."
+        },
+        "padding-y": {
+          "$type": "dimension",
+          "$value": "{space.2}"
+        }
+      }
+    },
+    "list": {
+      "item": {
+        "min-height": {
+          "$type": "dimension",
+          "$value": "{size.64}"
+        }
+      }
+    },
+    "card": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.6}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      }
+    },
+    "form": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.6}",
+        "$description": "Between form fields."
+      },
+      "label-gap": {
+        "$type": "dimension",
+        "$value": "{space.2}",
+        "$description": "Label to input, and input to helper text."
+      }
+    },
+    "layout": {
+      "component-gap": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      },
+      "section-gap": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      }
+    }
+  }
+}
