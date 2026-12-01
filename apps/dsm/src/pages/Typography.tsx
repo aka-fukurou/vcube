@@ -13,6 +13,7 @@ const SAMPLE: Record<string, [string, string]> = {
   'type-body-reading': ['type-body-reading', 'Matches compare demand at one facility with excess stock at another.'],
   'type-body-compact': ['type-body-compact', 'Sodium Citrate · Lot 1265-7 · Expires Dec 2027'],
   'type-label-control': ['type-label-control', 'Request transfer'],
+  'type-label-control-underline': ['type-label-control-underline', 'Clear filters'],
   'type-label-status': ['type-label-status', 'In transit'],
   'type-data-value': ['type-data-value', '3,500 lb available'],
   'type-data-value-strong': ['type-data-value-strong', '313 lb needed'],

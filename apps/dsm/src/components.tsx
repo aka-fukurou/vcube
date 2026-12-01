@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cx, type Theme, BRAND_LABEL, APPEARANCE_LABEL } from '@vcube/ui';
 import { byPath, comboKey, intendedPair, valueIn } from './lib/tokens';
 import { contrast, toHex } from './lib/color';
@@ -30,8 +30,8 @@ export function Section({ title, intro, children, id }: { title: string; intro?:
   );
 }
 
-export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx('rounded-container border border-subtle bg-surface p-4', className)}>{children}</div>;
+export function Card({ children, className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  return <div {...rest} className={cx('rounded-container border border-subtle bg-surface p-4', className)}>{children}</div>;
 }
 
 export function Code({ children }: { children: string }) {
@@ -52,11 +52,11 @@ export function Provisional() {
 }
 
 /* ---------- Segmented control (native radios, so arrow keys and Tab work) */
-export function Segmented<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void }) {
+export function Segmented<T extends string>({ label, value, options, onChange, labelAlways }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; labelAlways?: boolean }) {
   return (
-    <fieldset className="flex min-w-0 items-center gap-2">
+    <fieldset className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
       <legend className="sr-only">{label}</legend>
-      <span aria-hidden className="hidden type-meta-default text-secondary sm:inline">{label}</span>
+      <span aria-hidden className={cx('type-meta-default text-secondary', !labelAlways && 'hidden sm:inline')}>{label}</span>
       <div className="flex rounded-control border border-default bg-surface p-0.5">
         {options.map((o) => (
           <label key={o.value} className={cx('relative flex min-h-9 cursor-pointer items-center rounded-small px-2.5 type-label-control sm:px-3 has-[:focus-visible]:focus-ring', value === o.value ? 'bg-action-primary text-on-action' : 'text-secondary hover:text-primary')}>
@@ -181,3 +181,38 @@ export function Swatch({ path, label, sub, size = 'md' }: { path: string; label?
     </button>
   );
 }
+
+/* ---------- Figma references and specimen helpers */
+export const FIGMA_FILE = 'https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System';
+/** Link to a node in the V2 Figma file. `node` uses the colon form from the API, e.g. "168:1551". */
+export function FigmaLink({ node, children }: { node: string; children: ReactNode }) {
+  return (
+    <a href={`${FIGMA_FILE}?node-id=${node.replace(':', '-')}`} target="_blank" rel="noreferrer" className="rounded-small text-link underline underline-offset-2 focus-visible:focus-ring">
+      {children}<span className="sr-only"> (opens Figma in a new tab)</span>
+    </a>
+  );
+}
+
+/** Draws an SVG file as a mask so it takes the current text color. The file is used unmodified. */
+export function MaskIcon({ src, width, height, className }: { src: string; width: number; height: number; className?: string }) {
+  const url = `url("${src}")`; // quoted: Vite may inline the file as a data URI that contains single quotes
+  return (
+    <span
+      aria-hidden
+      className={cx('inline-block shrink-0 bg-current', className)}
+      style={{ width, height, maskImage: url, WebkitMaskImage: url, maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat', maskSize: '100% 100%', WebkitMaskSize: '100% 100%' }}
+    />
+  );
+}
+
+/** Bulleted notes in a card. */
+export function Notes({ items }: { items: ReactNode[] }) {
+  return (
+    <Card>
+      <ul className="flex list-disc flex-col gap-1 pl-5 type-body-compact">
+        {items.map((n, i) => <li key={i}>{n}</li>)}
+      </ul>
+    </Card>
+  );
+}
+

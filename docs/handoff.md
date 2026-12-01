@@ -8,6 +8,20 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### Figma sync and components, 1 Dec 2026
+
+Figma was re-read (read-only) and the code synced to it. Full findings, with Figma node links and repo paths, are in [audit-2026-12-01.md](audit-2026-12-01.md); nodes and the new baseline are in [figma-sync.md](figma-sync.md#last-sync).
+
+- **Foundations:** Figma is now 357 variables (`0x79cc39f7`), code identical. The 230 variables from 30 Nov are unchanged; added 4 semantic and 123 component tokens, plus the text style `Label/Control underline`. The approved page titles match Figma exactly (Title/Page Bold 36/47, Title/Page Compact Semi Bold 24/32).
+- **Components in code:**
+  - **Button** synced to Figma: Primary, Secondary, Ghost × Small, Medium, Large, leading and trailing icons. API additive; default height 36 → 40px (migration note on the DSM Button page).
+  - **Action Menu** (Figma `Components / Menus`): trigger, surface, items; roving focus, Escape/Tab behavior, portal with flip and viewport containment, per the written Figma handoff.
+  - **Logo Container** (Figma `Components / Branding`): header (home link) and card (static) with swappable artwork.
+- **In Figma, not built** (tokens are synced): Icon Button, Text Button, Text Field, Select, Multi-select, Checkbox, Radio, Radio Group. Working rule 3 (do not expand the component set before foundations approval) still applies; building them needs Tony's go-ahead.
+- **DSM navigation** mirrors the Figma pages: Buttons, Forms (status only), Menus, Branding, plus a "Figma sync status" page.
+- **Decisions waiting for Tony** (details in the audit): the two component-tier rule exceptions, the Figma Focus/Ring white gap (1.82:1 and 1.73:1 on the dark themes), the component-set go-ahead, and the Action Menu details Figma leaves open.
+- **Assets:** the VantageCube logo layers and menu icons were downloaded from Figma through an allowed host (`www.figma.com`, added to this environment's network allowlist). The Genova customer raster is not reproduced; the DSM uses neutral placeholders.
+
 ### DSM publishing and responsive layout, 30 Nov 2026
 
 - The DSM now has a responsive layout (left sidebar from 1024px; below that a compact header, a Menu button that opens a full-screen section menu, and Brand/Appearance always in the header) and a GitHub Actions workflow that builds, tests and browser-verifies it on every PR and deploys it to GitHub Pages from `main`. See [deploy.md](deploy.md).
@@ -60,9 +74,9 @@ Node IDs and collection IDs are in [figma-sync.md](figma-sync.md).
 
 | Check | Result | How |
 | --- | --- | --- |
-| Figma ↔ JSON parity | Matched at 230 variables, `0x7701c773`, after the 30 Nov sync | `npm run figma:checksum` + snippet in figma-sync.md |
-| Unit tests | 7/7 | `npm test`: tier rules, brand anchors, button trace ×4, bypass rejection, meaning hues not from brand, mapping rules, WCAG contrast of 37 pairings ×4 |
-| Browser suite | 129/129 on the production build, also served under a `/vcube/` subpath (30 Nov) | `npm run verify`: all 183 color tokens ×4 combos, Button states, keyboard, focus ring, nested scopes, 375/768/1440 px, console |
+| Figma ↔ JSON parity | Matched at 357 variables, `0x79cc39f7`, after the 1 Dec sync (230 / `0x7701c773` on 30 Nov) | `npm run figma:checksum` + snippet in figma-sync.md |
+| Unit tests | 12/12 | `npm test`: tier rules, brand anchors, button trace ×4, bypass rejection, meaning hues not from brand, mapping rules, WCAG contrast of 37 pairings ×4 |
+| Browser suite | 208/208 on the production build (1 Dec). 129/129 on 30 Nov, also served under a `/vcube/` subpath | `npm run verify`: all 183 color tokens ×4 combos, Button states, keyboard, focus ring, nested scopes, 375/768/1440 px, console |
 | Visual review | Screenshots reviewed by Claude | Not a substitute for Tony's review |
 | **Not verified** | — | Screen reader output, Windows forced-colors mode, Safari/Firefox, real dashboard data density |
 
@@ -104,18 +118,12 @@ These came out of the audit and remain unanswered. They decide component states 
 ## Next implementation step (after approval)
 
 1. Apply Tony's review changes **in Figma first**. Then update the token JSON, run `npm run tokens`, `npm test`, and `npm run figma:checksum`, and compare with Figma. Update the baseline hash in figma-sync.md.
-2. Merge PR #1, then retarget this branch to `main`.
-3. Build **library 0.1** in Figma and code together, one component per PR, each with a DSM page and browser checks. Proposed order, driven by the first dashboard flow:
-   1. Status label + Inventory tag (meaning tokens, word + icon)
-   2. Quantity input (units, on hand vs available)
-   3. Data table row and cells (tabular data styles)
-   4. Key-value list
-   5. Side panel
-   6. Inline message
-   7. Select
-   8. Dialog
-   9. Toast
-4. Then **M3:** a readiness check of the library against the dashboard flow. Then **M4:** redesign the **internal exchange flow** in VantageCube Dashboard V2.
+2. Merge PR #1, then #2, then #4 (each retargets automatically); the first merge to `main` that contains `.github/workflows/dsm.yml` deploys the DSM. Set **Settings → Pages → Source: GitHub Actions** first ([deploy.md](deploy.md)).
+3. Decide the items in [audit-2026-12-01.md](audit-2026-12-01.md#decisions-needed).
+4. Build the remaining Figma components, **one per PR**, each with a DSM page and browser checks. What exists in Figma today (not a proposal): Icon Button, Text Button (page `Component / Buttons`), Text Field, Select, Multi-select, Checkbox, Radio and Radio Group (page `Component / Forms`). Their tokens are already in `component.json`.
+5. Then **M3:** a readiness check of the library against the dashboard flow, and **M4:** redesign the **internal exchange flow** in VantageCube Dashboard V2.
+
+Earlier chat proposals for the component order (status label, quantity input, data table row, key-value list, side panel, inline message, dialog, toast) are **not** in the Figma file and are not evidence of what exists; check Figma before building any of them.
 
 The proposed dashboard structure (one overview plus two work queues, excess and demand) is a **hypothesis**, not an approved decision.
 

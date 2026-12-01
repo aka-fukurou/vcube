@@ -12,8 +12,8 @@ White-label design system for **VantageCube**, a B2B supply-chain exchange platf
 - **Three-tier tokens**, with aliases kept in code:
   - primitives (plus the brand slot) → semantic → component
   - semantic tokens alias only the brand slot or primitives
-  - component tokens alias only semantic tokens
-  - `npm run tokens` fails on any bypass
+  - component tokens alias only semantic tokens, with two allowances mirrored from Figma and awaiting a decision (docs/audit-2026-12-01.md): raw px size dimensions, and the single color `logo-container.backing.background → color.white`
+  - `npm run tokens` fails on any other bypass
 - **Naming:** the Figma path `color/action/primary/background` is the JSON path `color.action.primary.background` and the CSS variable `--vc-color-action-primary-background`. Tailwind utilities follow the rule in [docs/tokens.md](docs/tokens.md), e.g. `bg-action-primary`, `text-on-action`, `type-data-value`.
 - **Brand and appearance are independent settings:**
   - `data-vc-brand` is `vcube` or `custom`. Custom is a test brand, forest green.
@@ -29,7 +29,7 @@ White-label design system for **VantageCube**, a B2B supply-chain exchange platf
 
 1. **Token values change in Figma first**, then in `packages/ui/tokens/*.json`. Confirm with `npm run figma:checksum` (see [docs/figma-sync.md](docs/figma-sync.md)). Never edit `packages/ui/src/generated/*`.
 2. **Every change goes on a feature branch with a pull request.** `main` isn't protected, so never push to it.
-3. **Don't expand the component set** until Tony approves the foundations and PR #1. See the next step in docs/handoff.md.
+3. **Don't expand the component set** until Tony approves the foundations and PR #1. See the next step in docs/handoff.md. In code today: Button, Action Menu and Logo Container (built on Tony's request of 1 Dec 2026). Figma also has Icon Button, Text Button and the form controls; their tokens are synced but they are not built.
 4. **Before opening a PR,** run `npm test`, `npm run build`, and the browser suite (`npm run preview`, then `npm run verify`). Check all four themes, keyboard use, and 375px and 1440px widths. Look at the screenshots, not just the pass count.
 5. **Tony reviews all design-impacting output.** Say what was verified by tests, what was checked visually, and what still needs a person (screen reader, forced colors).
 6. **License is proprietary** (`LICENSE`). Packages are `UNLICENSED` and private; never publish them to a public registry.
@@ -53,9 +53,9 @@ npm run verify           # browser suite against the preview (needs Python Playw
 ```
 packages/ui/tokens/           token source (DTCG JSON), provisional
 packages/ui/scripts/          build-tokens.mjs, tests, figma-checksum.mjs
-packages/ui/src/              Button, ThemeScope, styles.css; generated/ is build output
+packages/ui/src/              Button, ActionMenu, LogoContainer, ThemeScope, styles.css; generated/ is build output
 apps/dsm/                     Design System Manual (Vite + React)
 tools/verify/                 Playwright browser verification
-docs/                         handoff.md, tokens.md, figma-sync.md, deploy.md
+docs/                         handoff.md, tokens.md, figma-sync.md, deploy.md, audit-2026-12-01.md
 .github/workflows/dsm.yml     validate on PR, deploy DSM to GitHub Pages from main
 ```

@@ -7,7 +7,7 @@
  * Run the matching snippet in docs/figma-sync.md inside the V2 Figma file (Plugin API / Figma MCP
  * `use_figma`, read-only). Equal count + hash = Figma and code hold identical tokens.
  *
- * Baseline at export, 30 Nov 2026: 227 variables, fnv 0x26c0979f.
+ * Baseline at the 1 Dec 2026 sync: 357 variables, fnv 0x79cc39f7 (30 Nov 2026: 230, 0x7701c773).
  */
 import { loadTokens, BRANDS, APPEARANCES } from './build-tokens.mjs';
 

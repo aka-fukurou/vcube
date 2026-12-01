@@ -8,9 +8,13 @@ import { Typography } from './pages/Typography';
 import { SpacingShape } from './pages/SpacingShape';
 import { Themes } from './pages/Themes';
 import { ButtonPage } from './pages/ButtonPage';
+import { ActionMenuPage } from './pages/ActionMenuPage';
+import { LogoContainerPage } from './pages/LogoContainerPage';
+import { FormsPage, SyncStatusPage } from './pages/StatusPages';
 
+/** Mirrors the Figma file: Foundations, then Component / Buttons, Forms, Menus and Branding. */
 const NAV = [
-  { group: null, items: [{ id: 'overview', label: 'Overview' }] },
+  { group: null, items: [{ id: 'overview', label: 'Overview' }, { id: 'status', label: 'Figma sync status' }] },
   {
     group: 'Foundations',
     items: [
@@ -20,16 +24,23 @@ const NAV = [
       { id: 'foundations/themes', label: 'Themes' },
     ],
   },
-  { group: 'Components', items: [{ id: 'components/button', label: 'Button' }] },
+  { group: 'Buttons', items: [{ id: 'buttons/button', label: 'Button' }] },
+  { group: 'Forms', items: [{ id: 'forms/overview', label: 'Forms' }] },
+  { group: 'Menus', items: [{ id: 'menus/action-menu', label: 'Action Menu' }] },
+  { group: 'Branding', items: [{ id: 'branding/logo-container', label: 'Logo Container' }] },
 ];
 
 const PAGES: Record<string, () => JSX.Element> = {
   overview: Overview,
+  status: SyncStatusPage,
   'foundations/colors': Colors,
   'foundations/typography': Typography,
   'foundations/spacing-shape': SpacingShape,
   'foundations/themes': Themes,
-  'components/button': ButtonPage,
+  'buttons/button': ButtonPage,
+  'forms/overview': FormsPage,
+  'menus/action-menu': ActionMenuPage,
+  'branding/logo-container': LogoContainerPage,
 };
 
 const TITLES: Record<string, string> = Object.fromEntries(NAV.flatMap((s) => s.items.map((i) => [i.id, i.label])));

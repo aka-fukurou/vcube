@@ -65,6 +65,17 @@ export function loadTokens() {
 }
 
 const ALIAS = /^\{([^}]+)\}$/;
+
+/*
+ * Tier rule exceptions, both mirrored from the Figma Component collection (synced 1 Dec 2026) and
+ * both awaiting a design decision (docs/audit-2026-12-01.md):
+ *  1. A component token of type "dimension" may hold a raw px value (sizes such as
+ *     action-menu/surface/width = 220). It references no other tier, so nothing is bypassed.
+ *  2. These component COLOR tokens alias a primitive instead of a semantic token. Keep this list
+ *     minimal; a test pins it.
+ */
+export const COMPONENT_PRIMITIVE_ALIASES = new Set(['logo-container.backing.background']);
+const RAW_PX = /^\d+(\.\d+)?px$/;
 const aliasOf = (v) => (typeof v === 'string' && ALIAS.test(v) ? v.match(ALIAS)[1] : null);
 export const toFigma = (path) => path.replace(/\./g, '/');
 export const toCssVar = (path) => `--vc-${path.replace(/\./g, '-')}`;
@@ -91,6 +102,8 @@ export function validate(t) {
   const check = (map, tier, label) => {
     for (const [path, tok] of map) {
       const target = aliasOf(tok.value);
+      if (!target && tier === 'component' && tok.type === 'dimension' && RAW_PX.test(String(tok.value))) continue;
+      if (target && tier === 'component' && COMPONENT_PRIMITIVE_ALIASES.has(path) && tierOf(t, target) === 'primitive') continue;
       if (!target) { errors.push(`${label} "${path}" must be an alias, got ${JSON.stringify(tok.value)}`); continue; }
       const tt = tierOf(t, target);
       if (!tt) errors.push(`${label} "${path}" → "{${target}}" does not exist`);
@@ -150,11 +163,19 @@ const UTIL_CSS = { bg: 'background-color', text: 'color', border: 'border-color'
 export function utilitiesFor(path, tier) {
   const s = path.split('.');
   if (tier === 'component') {
-    // button.primary.background.default → bg-button-primary ; .hover → bg-button-primary-hover
-    const [comp, variant, prop, state] = s;
-    if (prop === 'radius') return [];
-    const p = PROP_UTIL[prop];
-    return p ? [{ name: `${p}-${comp}-${variant}${state && state !== 'default' ? `-${state}` : ''}`, property: UTIL_CSS[p] }] : [];
+    // The property word (background, text, border, icon, foreground) may sit anywhere after the component name.
+    // It moves to the front; the rest joins the name; a trailing "default" is dropped.
+    //   button.primary.background.default → bg-button-primary ; .hover → bg-button-primary-hover
+    //   action-menu.item.icon.disabled    → icon-action-menu-item-disabled
+    //   icon-button.foreground.hover      → text-icon-button-hover
+    //   action-menu.item.focus            → outline-action-menu-item (color only; pair with focus-ring-inset)
+    const WORD = { background: 'bg', text: 'text', border: 'border', icon: 'icon', foreground: 'text', focus: 'outline' };
+    const i = s.findIndex((seg, n) => n > 0 && seg in WORD);
+    if (i < 0) return []; // sizes, radii and tokens with no property word have no utility
+    const rest = s.filter((_, n) => n !== i);
+    if (rest[rest.length - 1] === 'default') rest.pop();
+    const p = WORD[s[i]];
+    return [{ name: `${p}-${rest.join('-')}`, property: UTIL_CSS[p] }];
   }
   if (tier !== 'semantic' || s[0] !== 'color') return [];
   const rest = s.slice(1);
@@ -197,7 +218,7 @@ export function build() {
     const sel = a === 'light' ? `:where(:root), [data-vc-appearance="light"]` : `[data-vc-appearance="${a}"]`;
     css += `\n/* Tier 2: semantic, ${APPEARANCE_LABEL[a]} */\n${sel} {\n  color-scheme: ${a};\n${decls(t.semantic[a], (p, tok) => ref(tok.value))}\n}\n`;
   }
-  css += `\n/* Tier 3: component (mode-less, re-declared on every theme scope so it re-resolves) */\n:where(:root), [data-vc-brand], [data-vc-appearance] {\n${decls(t.component, (p, tok) => ref(tok.value))}\n}\n`;
+  css += `\n/* Tier 3: component (mode-less, re-declared on every theme scope so it re-resolves) */\n:where(:root), [data-vc-brand], [data-vc-appearance] {\n${decls(t.component, (p, tok) => (aliasOf(tok.value) ? ref(tok.value) : cssValue(p, tok)))}\n}\n`;
   // typography composites → per-property vars
   css += `\n/* Typography roles (semantic tier, mode-less) */\n:root {\n`;
   for (const [p, tok] of t.typography) {
@@ -222,9 +243,12 @@ export function build() {
     const name = `type-${p.split('.').slice(1).join('-')}`;
     const v = toCssVar(p);
     const tab = tok.extensions?.tabularNumbers ? `\n  font-variant-numeric: tabular-nums;` : '';
-    addUtil(name, `font-family: var(${v}-font-family);\n  font-size: var(${v}-font-size);\n  line-height: var(${v}-line-height);\n  font-weight: var(${v}-font-weight);\n  letter-spacing: var(${v}-letter-spacing);${tab}`, p);
+    const deco = tok.extensions?.textDecoration ? `\n  text-decoration-line: ${tok.extensions.textDecoration};` : '';
+    addUtil(name, `font-family: var(${v}-font-family);\n  font-size: var(${v}-font-size);\n  line-height: var(${v}-line-height);\n  font-weight: var(${v}-font-weight);\n  letter-spacing: var(${v}-letter-spacing);${tab}${deco}`, p);
   }
   addUtil('focus-ring', `outline: var(--vc-focus-ring-width) solid var(--vc-color-focus-ring);\n  outline-offset: var(--vc-focus-ring-offset);`, 'color.focus.ring + focus.ring-width + focus.ring-offset');
+  // Inset ring for items inside a bordered surface (Action Menu item, Figma "Focused": 2 px inside ring). Pair with outline-<component> to bind the component's own color token.
+  addUtil('focus-ring-inset', `outline: var(--vc-focus-ring-width) solid var(--vc-color-focus-ring);\n  outline-offset: calc(-1 * var(--vc-focus-ring-width));`, 'color.focus.ring + focus.ring-width');
 
   const tw = `${header}
 /*
@@ -246,6 +270,7 @@ export function build() {
   --radius-control: var(--vc-radius-control);
   --radius-container: var(--vc-radius-container);
   --radius-pill: var(--vc-radius-pill);
+  --radius-button: var(--vc-button-radius);
   --radius-button-primary: var(--vc-button-primary-radius);
   --shadow-overlay: 0 1px 2px rgb(16 21 28 / 0.08), 0 4px 12px rgb(16 21 28 / 0.12);
   --shadow-modal: 0 2px 4px rgb(16 21 28 / 0.08), 0 12px 32px rgb(16 21 28 / 0.18);

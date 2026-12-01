@@ -155,6 +155,24 @@
             "tabularNumbers": false
           }
         }
+      },
+      "control-underline": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.20}",
+          "fontWeight": "{font.weight.500}",
+          "letterSpacing": "0px"
+        },
+        "$description": "Underlined Label/Control for Text Button hover and pressed. Same font, size and line height.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Label/Control underline",
+            "tabularNumbers": false,
+            "textDecoration": "underline"
+          }
+        }
       }
     },
     "data": {

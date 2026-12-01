@@ -3,7 +3,11 @@
  * Styles: import "@vcube/ui/styles.css" once in the app's CSS.
  */
 export { Button } from './components/Button/Button';
-export type { ButtonProps, ButtonVariant } from './components/Button/Button';
+export type { ButtonProps, ButtonVariant, ButtonSize } from './components/Button/Button';
+export { ActionMenu, ActionMenuItem } from './components/ActionMenu/ActionMenu';
+export type { ActionMenuProps, ActionMenuItemProps } from './components/ActionMenu/ActionMenu';
+export { LogoContainer } from './components/LogoContainer/LogoContainer';
+export type { LogoContainerProps, HeaderLogoContainerProps, CardLogoContainerProps } from './components/LogoContainer/LogoContainer';
 export {
   ThemeScope,
   applyTheme,

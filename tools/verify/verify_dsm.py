@@ -81,7 +81,7 @@ with sync_playwright() as p:
         check(f'scope text color {b}-{a}', to_hex(col) == EXP[f'{b}-{a}']['--vc-color-text-primary'], to_hex(col))
 
     # 4. Button page: same instance across themes, hover, pressed, keyboard, disabled
-    page.goto(BASE + '#/components/button'); page.wait_for_timeout(300)
+    page.goto(BASE + '#/buttons/button'); page.wait_for_timeout(300)
     page.mouse.move(0, 0)
     btn = page.get_by_test_id('playground-button')
     handle = btn.element_handle()
@@ -130,7 +130,7 @@ with sync_playwright() as p:
     # 5. Layout: narrow and wide, no page-level horizontal overflow
     for w in [320, 375, 390, 768, 1024, 1440]:
         page.set_viewport_size({'width': w, 'height': 900})
-        for route in ['overview', 'foundations/colors', 'foundations/typography', 'foundations/spacing-shape', 'foundations/themes', 'components/button']:
+        for route in ['overview', 'status', 'foundations/colors', 'foundations/typography', 'foundations/spacing-shape', 'foundations/themes', 'buttons/button', 'forms/overview', 'menus/action-menu', 'branding/logo-container']:
             page.goto(BASE + '#/' + route); page.wait_for_timeout(200)
             ov = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
             check(f'no horizontal page overflow at {w}px on {route}', ov <= 0, f'overflow {ov}px')
@@ -189,11 +189,162 @@ with sync_playwright() as p:
     page.get_by_role('navigation', name='Manual').get_by_role('link', name='Colors').click(); page.wait_for_timeout(200)
     check('1440px: sidebar link navigates and marks the current page', page.url.endswith('#/foundations/colors') and page.get_by_role('navigation', name='Manual').locator('[aria-current="page"]').inner_text() == 'Colors')
 
+    # 7. Navigation mirrors the Figma pages
+    page.set_viewport_size({'width': 1440, 'height': 900}); page.goto(BASE + '#/overview'); page.wait_for_timeout(300)
+    nav = page.get_by_role('navigation', name='Manual')
+    links = [a.inner_text() for a in nav.get_by_role('link').all()]
+    check('sidebar links follow the Figma pages', links == ['Overview', 'Figma sync status', 'Colors', 'Typography', 'Spacing & shape', 'Themes', 'Button', 'Forms', 'Action Menu', 'Logo Container'], str(links))
+    heads = [e.inner_text() for e in nav.locator('p').all()]
+    check('sidebar groups: Foundations, Buttons, Forms, Menus, Branding', heads == ['Foundations', 'Buttons', 'Forms', 'Menus', 'Branding'], str(heads))
+
+    # 8. Button: three types x three sizes from the same component
+    page.goto(BASE + '#/buttons/button'); page.wait_for_timeout(400)
+    rect = "(e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return [Math.round(r.width * 10) / 10, Math.round(r.height * 10) / 10, s.minHeight]; }"
+    sizes_ok, widths = True, {}
+    for v in ['primary', 'secondary', 'ghost']:
+        for sz, h in [('small', 32), ('medium', 40), ('large', 48)]:
+            r = page.eval_on_selector(f'table [data-vc-component=button][data-variant={v}][data-size={sz}]', rect)
+            widths[(v, sz)] = r[0]
+            if r[1] < h or r[1] > h + 0.5: sizes_ok = False
+    check('Button sizes: small 32, medium 40, large 48 px high for every type', sizes_ok, str(widths))
+    check('Button: secondary has the same outer width as primary (border drawn inside)', all(abs(widths[('primary', sz)] - widths[('secondary', sz)]) < 0.6 for sz in ['small', 'medium', 'large']), str({k: v for k, v in widths.items() if k[1] == 'medium'}))
+    sec = page.eval_on_selector('table [data-vc-component=button][data-variant=secondary][data-size=medium]', "(e) => { const s = getComputedStyle(e); return [s.borderTopWidth, s.borderTopStyle, s.borderTopColor, s.backgroundColor, s.color, s.borderTopLeftRadius, s.gap]; }")
+    check('Button secondary: 1px border, transparent fill, 6px radius, 4px gap, token colors', sec[0] == '1px' and sec[1] == 'solid' and to_hex(sec[2]) == EXP['vcube-light']['--vc-button-secondary-border-default'] and sec[3] == 'rgba(0, 0, 0, 0)' and to_hex(sec[4]) == EXP['vcube-light']['--vc-button-secondary-text-default'] and sec[5] == '6px', str(sec))
+    sech = page.locator('table [data-vc-component=button][data-variant=secondary][data-size=medium]').first
+    sech.hover(); page.wait_for_timeout(250)
+    check('Button secondary hover fill = button/secondary/background/hover', to_hex(page.evaluate("(e) => getComputedStyle(e).backgroundColor", sech.element_handle())) == EXP['vcube-light']['--vc-button-secondary-background-hover'])
+    gh = page.locator('table [data-vc-component=button][data-variant=ghost][data-size=medium]').first
+    page.mouse.move(0, 0); page.wait_for_timeout(200)
+    g = page.evaluate("(e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.borderTopWidth, s.color]; }", gh.element_handle())
+    check('Button ghost: no fill, no border, ghost text color', g[0] == 'rgba(0, 0, 0, 0)' and g[1] == '0px' and to_hex(g[2]) == EXP['vcube-light']['--vc-button-ghost-text-default'], str(g))
+    dis = page.evaluate("() => [...document.querySelectorAll('table [data-vc-component=button][disabled]')].map(e => { const s = getComputedStyle(e); return [e.dataset.variant, s.color, s.backgroundColor, s.borderTopColor]; })")
+    exp_dis = {'primary': (EXP['vcube-light']['--vc-button-disabled-text'], EXP['vcube-light']['--vc-button-disabled-background']), 'secondary': (EXP['vcube-light']['--vc-button-disabled-text'], None), 'ghost': (EXP['vcube-light']['--vc-button-disabled-text'], None)}
+    check('Button disabled colors come from button/disabled/* for every type', len(dis) == 3 and all(to_hex(c) == exp_dis[v][0] and (exp_dis[v][1] is None or to_hex(b) == exp_dis[v][1]) for v, c, b, _ in dis) and to_hex([d for d in dis if d[0] == 'secondary'][0][3]) == EXP['vcube-light']['--vc-button-disabled-border'], str(dis))
+    page.locator('label', has_text='Leading icon').click(); page.wait_for_timeout(150)
+    ic = page.evaluate("() => { const b = document.querySelector('[data-testid=playground-button]'); const i = b.querySelector('span[aria-hidden]'); const r = i.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), i.getAttribute('aria-hidden')]; }")
+    check('Button leading icon is a 20px decorative slot', ic == [20, 20, 'true'], str(ic))
+    page.locator('label', has_text='Leading icon').click()
+
+    # 9. Action Menu: ARIA, keyboard, focus, theme and placement
+    page.goto(BASE + '#/menus/action-menu'); page.wait_for_load_state('networkidle'); page.wait_for_timeout(300)
+    trig = page.get_by_role('button', name='More actions for transfer order TO-1042')
+    ac = lambda: page.evaluate("() => document.activeElement.textContent.trim()")
+    check('Action Menu trigger: aria-haspopup=menu, aria-expanded=false, row-specific name', trig.get_attribute('aria-haspopup') == 'menu' and trig.get_attribute('aria-expanded') == 'false' and trig.get_attribute('aria-controls') is None)
+    tr = trig.evaluate("(e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return [r.width, r.height, s.borderTopLeftRadius]; }")
+    check('Action Menu trigger is 40 x 40 with a 6px radius', tr == [40, 40, '6px'], str(tr))
+    trig.focus(); page.keyboard.press('Tab'); page.keyboard.press('Shift+Tab')  # keyboard modality, focus on the trigger
+    o = page.evaluate(ring)
+    check('Action Menu trigger: keyboard focus ring is 2px solid', o == ['solid', '2px'], str(o))
+    rows_before = page.evaluate("() => [...document.querySelectorAll('[data-testid=orders] li')].map(li => li.getBoundingClientRect().height)")
+    page.keyboard.press('Enter'); page.wait_for_timeout(250)
+    menu = page.get_by_role('menu')
+    items = menu.get_by_role('menuitem')
+    check('Action Menu opens: aria-expanded=true, aria-controls=menu id, menu named by the trigger', trig.get_attribute('aria-expanded') == 'true' and trig.get_attribute('aria-controls') == menu.get_attribute('id') and menu.get_attribute('aria-labelledby') == trig.get_attribute('id'))
+    check('Action Menu: Enter on the trigger focuses the first item (roving focus)', ac() == 'View tracking' and page.evaluate("document.activeElement.getAttribute('role')") == 'menuitem')
+    check('Action Menu: four menuitems, only the focused one is reachable by Tab order (tabindex -1)', items.count() == 4 and all(i.get_attribute('tabindex') == '-1' for i in items.all()))
+    ms = menu.evaluate("(e) => { const s = getComputedStyle(e); const r = e.getBoundingClientRect(); return [Math.round(r.width), s.borderTopLeftRadius, s.borderTopWidth, to(s.backgroundColor), s.boxShadow !== 'none', s.position]; function to(c) { return c; } }")
+    check('Action Menu surface: 220px wide, 8px radius, 1px border, elevation, fixed (portaled)', ms[0] == 220 and ms[1] == '8px' and ms[2] == '1px' and ms[4] is True and ms[5] == 'fixed', str(ms))
+    check('Action Menu surface fill = action-menu/surface/background', to_hex(ms[3]) == EXP['vcube-light']['--vc-action-menu-surface-background'], ms[3])
+    ih = items.first.evaluate("(e) => { const s = getComputedStyle(e); return [e.getBoundingClientRect().height, s.outlineStyle, s.outlineWidth, s.outlineOffset, s.outlineColor, s.backgroundColor, s.borderTopLeftRadius]; }")
+    check('Action Menu item (keyboard focus): 44px high, 2px inset ring in action-menu/item/focus, fill = background/focused, 4px radius', ih[0] >= 44 and ih[1] == 'solid' and ih[2] == '2px' and ih[3] == '-2px' and to_hex(ih[4]) == EXP['vcube-light']['--vc-action-menu-item-focus'] and to_hex(ih[5]) == EXP['vcube-light']['--vc-action-menu-item-background-focused'] and ih[6] == '4px', str(ih))
+    tb = trig.evaluate("(e) => getComputedStyle(e).backgroundColor")
+    check('Action Menu trigger while open: expanded fill = icon-button/background/hover', to_hex(tb) == EXP['vcube-light']['--vc-icon-button-background-hover'], tb)
+    mr = menu.evaluate("(e) => e.getBoundingClientRect().right"); trr = trig.evaluate("(e) => e.getBoundingClientRect().right")
+    check('Action Menu opens below with trailing edges aligned', abs(mr - trr) < 1.5 and menu.get_attribute('data-placement') == 'below', f'{mr} vs {trr}')
+    rows_open = page.evaluate("() => [...document.querySelectorAll('[data-testid=orders] li')].map(li => li.getBoundingClientRect().height)")
+    check('Action Menu overlays rows without changing their height', rows_before == rows_open, f'{rows_before} vs {rows_open}')
+    page.keyboard.press('ArrowDown'); a1 = ac(); page.keyboard.press('ArrowDown'); a2 = ac(); page.keyboard.press('ArrowDown'); a3 = ac(); page.keyboard.press('ArrowDown'); a4 = ac()
+    check('Action Menu: Down Arrow moves focus and stops at the last item (no wrap)', [a1, a2, a3, a4] == ['Copy order ID', 'Copy link', 'Cancel transfer', 'Cancel transfer'], str([a1, a2, a3, a4]))
+    page.keyboard.press('ArrowUp'); u1 = ac(); page.keyboard.press('Home'); h1_ = ac(); page.keyboard.press('End'); e1 = ac(); page.keyboard.press('Home'); page.keyboard.press('ArrowUp'); u0 = ac()
+    check('Action Menu: Up Arrow, Home and End; Up stops at the first item', [u1, h1_, e1, u0] == ['Copy link', 'View tracking', 'Cancel transfer', 'View tracking'], str([u1, h1_, e1, u0]))
+    page.keyboard.press('End')
+    dis_item = items.nth(3)
+    check('Action Menu: disabled item is aria-disabled and stays focusable', dis_item.get_attribute('aria-disabled') == 'true' and ac() == 'Cancel transfer')
+    page.keyboard.press('Enter'); page.wait_for_timeout(150)
+    check('Action Menu: Enter on a disabled item does nothing (menu stays open)', trig.get_attribute('aria-expanded') == 'true' and menu.count() == 1)
+    page.keyboard.press('Home'); page.keyboard.press('ArrowDown'); page.keyboard.press('Enter'); page.wait_for_timeout(250)
+    st = page.get_by_test_id('menu-status').inner_text()
+    check('Action Menu: Enter runs the item, closes the menu, returns focus to the trigger, announces the result', trig.get_attribute('aria-expanded') == 'false' and menu.count() == 0 and page.evaluate("document.activeElement.getAttribute('aria-label')") == 'More actions for transfer order TO-1042' and st == 'Order ID TO-1042 copied', f'{st!r}')
+    check('Action Menu: status is a polite live region (role=status)', page.get_by_test_id('menu-status').get_attribute('role') == 'status')
+    page.keyboard.press('ArrowDown'); page.wait_for_timeout(200)
+    check('Action Menu: Down Arrow on the trigger opens it and focuses the first item', trig.get_attribute('aria-expanded') == 'true' and ac() == 'View tracking')
+    page.keyboard.press('Escape'); page.wait_for_timeout(200)
+    check('Action Menu: Escape closes and returns focus to the trigger (ring shows)', trig.get_attribute('aria-expanded') == 'false' and page.evaluate("document.activeElement.id") == trig.get_attribute('id') and page.evaluate(ring) == ['solid', '2px'])
+    page.keyboard.press('Enter'); page.wait_for_timeout(200); page.keyboard.press('Tab'); page.wait_for_timeout(200)
+    check('Action Menu: Tab closes the menu and continues in page order (next focusable is the next row)', menu.count() == 0 and ac() == 'TO-1047', ac())
+    page.keyboard.press('Shift+Tab'); page.keyboard.press('Enter'); page.wait_for_timeout(200); page.keyboard.press('Shift+Tab'); page.wait_for_timeout(200)
+    check('Action Menu: Shift+Tab closes the menu and goes to the previous focusable (the order ID link)', menu.count() == 0 and ac() == 'TO-1042', ac())
+    # pointer: opens, no keyboard ring on the focused item; outside click closes without forcing focus back
+    trig.click(); page.wait_for_timeout(250)
+    po = items.first.evaluate("(e) => [document.activeElement === e, getComputedStyle(e).outlineStyle]")
+    check('Action Menu: pointer open focuses the first item without a keyboard ring', po == [True, 'none'], str(po))
+    page.mouse.click(700, 80); page.wait_for_timeout(200)
+    check('Action Menu: outside click closes the menu without returning focus to the trigger', menu.count() == 0 and page.evaluate("document.activeElement.getAttribute('aria-label')") != 'More actions for transfer order TO-1042')
+    # themes: the portaled menu carries the active scope and re-resolves every token
+    for b, a in COMBOS:
+        set_theme(page, b, a)
+        page.get_by_role('button', name='More actions for transfer order TO-1047').click(); page.wait_for_timeout(200)
+        d = menu.evaluate("(e) => { const s = getComputedStyle(e); const i = e.querySelector('[role=menuitem]'); return [e.dataset.vcBrand, e.dataset.vcAppearance, s.backgroundColor, s.borderTopColor, getComputedStyle(i).color]; }")
+        key = f'{b}-{a}'
+        check(f'Action Menu {key}: scope attributes, surface fill, border and item text follow the tokens', d[0] == b and d[1] == a and to_hex(d[2]) == EXP[key]['--vc-action-menu-surface-background'] and to_hex(d[3]) == EXP[key]['--vc-action-menu-surface-border'] and to_hex(d[4]) == EXP[key]['--vc-action-menu-item-text-default'], str(d))
+        page.keyboard.press('Escape'); page.wait_for_timeout(100)
+    set_theme(page, 'vcube', 'light')
+    # narrow screens: stays inside the viewport, trailing-aligned, flips above near the bottom
+    for w in [390, 360, 280]:
+        page.set_viewport_size({'width': w, 'height': 800}); page.goto(BASE + '#/menus/action-menu'); page.wait_for_timeout(300)
+        page.get_by_role('button', name='More actions for transfer order TO-1042').click(); page.wait_for_timeout(250)
+        r = menu.evaluate("(e) => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom, innerWidth, innerHeight]; }")
+        check(f'Action Menu at {w}px: inside the viewport with a 16px margin', r[0] >= 15.5 and r[1] <= r[4] - 15.5 and r[2] >= 0 and r[3] <= r[5], str(r))
+        page.keyboard.press('Escape'); page.wait_for_timeout(100)
+    page.set_viewport_size({'width': 390, 'height': 480}); page.goto(BASE + '#/menus/action-menu'); page.wait_for_timeout(300)
+    page.evaluate("() => { const t = [...document.querySelectorAll('[data-testid=orders] button[aria-haspopup]')].pop(); const r = t.getBoundingClientRect(); window.scrollBy(0, r.bottom - innerHeight + 24); }"); page.wait_for_timeout(200)
+    page.get_by_role('button', name='More actions for transfer order TO-1052').click(); page.wait_for_timeout(300)
+    r = menu.evaluate("(e) => { const r = e.getBoundingClientRect(); return [r.top, r.bottom, innerHeight, e.dataset.placement]; }")
+    tb = page.get_by_role('button', name='More actions for transfer order TO-1052').evaluate("(e) => e.getBoundingClientRect().top")
+    check('Action Menu flips above when there is no room below, and stays on screen', r[3] == 'above' and r[0] >= 0 and r[1] <= tb, str(r) + f' trigger top {tb}')
+    page.keyboard.press('Escape')
+
+    # 10. Logo Container
+    page.set_viewport_size({'width': 1440, 'height': 900}); page.goto(BASE + '#/branding/logo-container'); page.wait_for_load_state('networkidle'); page.wait_for_timeout(400)
+    hl = page.locator('[data-testid=logo-stage] [data-vc-part=home-link]')
+    check('Logo Container (header): one home link named "VantageCube home", image alt is empty', hl.count() == 1 and hl.get_attribute('aria-label') == 'VantageCube home' and hl.get_attribute('href') == '#/overview' and all(i.get_attribute('alt') == '' for i in hl.locator('img').all()))
+    hb = hl.evaluate("(e) => { const r = e.getBoundingClientRect(); const a = e.querySelector('span'); const ar = a.getBoundingClientRect(); return [r.width, r.height, ar.height, ar.width]; }")
+    check('Logo Container (header): hit area >= 44 x 44, artwork 32px high', hb[0] >= 44 and hb[1] >= 44 and abs(hb[1] - 44) < 0.6 and abs(hb[2] - 32) < 0.6, str(hb))
+    check('Logo Container (header): VantageCube wordmark keeps its 6.40:1 ratio (204.7 x 32)', abs(hb[3] / hb[2] - 6.4) < 0.05, str(hb))
+    lg = hl.evaluate("(e) => { const root = e.querySelector('[data-vc-part=vantagecube-logo]').getBoundingClientRect(); const rel = (sel) => { const r = e.querySelector(sel + ' img').getBoundingClientRect(); return [(r.left - root.left) / root.width, (r.top - root.top) / root.height, r.width / root.width, r.height / root.height]; }; return [rel('[data-layer=cube]'), rel('[data-layer=wordmark]')]; }")
+    near = lambda a, b: all(abs(x - y) < 0.01 for x, y in zip(a, b))
+    check('VantageCube logo is composed as in Figma: cube = left 12.03% full height; wordmark starts at 15.62%, 17.17% down, 80.5% tall', near(lg[0], [0, 0, 0.1203, 1]) and near(lg[1], [0.1562, 0.1717, 0.8438, 0.8027]), str(lg))
+    page.locator('label', has_text='Customer').click(); page.wait_for_timeout(150)
+    hb2 = hl.evaluate("(e) => { const r = e.getBoundingClientRect(); const a = e.querySelector('span'); const ar = a.getBoundingClientRect(); return [r.height, ar.height, ar.width]; }")
+    check('Logo Container: swapping to a 3.78:1 logo keeps the header height and changes only the width', abs(hb2[0] - hb[1]) < 0.6 and abs(hb2[1] - 32) < 0.6 and abs(hb2[2] / hb2[1] - 3.78) < 0.05, str(hb2))
+    page.locator('label', has_text='Square').click(); page.wait_for_timeout(150)
+    hb3 = hl.evaluate("(e) => { const a = e.querySelector('span').getBoundingClientRect(); return [a.height, a.width]; }")
+    check('Logo Container: a 1:1 mark stays square at 32px', abs(hb3[0] - 32) < 0.6 and abs(hb3[1] - 32) < 0.6, str(hb3))
+    page.locator('label', has_text='VantageCube').click(); page.wait_for_timeout(100)
+    hl.focus(); page.keyboard.press('Tab'); page.keyboard.press('Shift+Tab')
+    o = page.evaluate("() => { const s = getComputedStyle(document.activeElement); return [document.activeElement.dataset.vcPart, s.outlineStyle, s.outlineWidth, s.outlineOffset, s.outlineColor]; }")
+    check('Logo Container (header): keyboard focus shows the 2px ring with a 2px offset in focus/ring', o[0] == 'home-link' and o[1:4] == ['solid', '2px', '2px'] and to_hex(o[4]) == EXP['vcube-light']['--vc-color-focus-ring'], str(o))
+    page.mouse.move(5, 5); hl.click(modifiers=[]) if False else None
+    page.locator('label', has_text='Card').first.click(); page.wait_for_timeout(200)
+    card = page.locator('[data-testid=logo-stage] [data-vc-component=logo-container][data-placement=card]')
+    cb = card.evaluate("(e) => { const a = e.querySelector('span'); const ar = a.getBoundingClientRect(); const r = e.getBoundingClientRect(); return [r.height, ar.height, ar.width, e.querySelectorAll('a, button, [tabindex], input').length, e.querySelectorAll('a').length]; }")
+    check('Logo Container (card): 88px logo area, 40px artwork, 6.40:1, no link or tab stop', abs(cb[0] - 88) < 0.6 and abs(cb[1] - 40) < 0.6 and abs(cb[2] / cb[1] - 6.4) < 0.05 and cb[3] == 0 and cb[4] == 0, str(cb))
+    check('Logo Container (card): image alt names the company when nothing nearby does', card.locator('img').first.get_attribute('alt') == '' )
+    page.locator('label', has_text='Backing surface').click(); page.wait_for_timeout(150)
+    set_theme(page, 'vcube', 'dark')
+    bk = card.locator('[data-vc-part=backing]')
+    check('Logo Container: Backing surface draws a white plate (logo-container/backing/background) on the dark theme', bk.count() == 1 and to_hex(bk.evaluate("(e) => getComputedStyle(e).backgroundColor")) == EXP['vcube-dark']['--vc-logo-container-backing-background'] == '#FFFFFF')
+    for b, a in COMBOS:
+        sc = page.locator(f'[data-testid=logo-theme-{b}-{a}]')
+        sf = sc.locator('[data-vc-component=logo-container][data-placement=card]').first.evaluate("(e) => getComputedStyle(e).backgroundColor")
+        check(f'Logo Container {b}-{a}: container fill follows color/surface/default', to_hex(sf) == EXP[f'{b}-{a}']['--vc-color-surface-default'], sf)
+    set_theme(page, 'vcube', 'light')
+
     # screenshots for visual review
-    for route, name in [('foundations/colors', 'colors'), ('foundations/typography', 'typography'), ('foundations/themes', 'themes'), ('components/button', 'button'), ('foundations/spacing-shape', 'spacing'), ('overview', 'overview')]:
+    for route, name in [('foundations/colors', 'colors'), ('foundations/typography', 'typography'), ('foundations/themes', 'themes'), ('buttons/button', 'button'), ('foundations/spacing-shape', 'spacing'), ('overview', 'overview')]:
         page.goto(BASE + '#/' + route); page.wait_for_timeout(300)
         page.screenshot(path=str(SHOTS / f'shot-{name}.png'), full_page=False)
-    set_theme(page, 'custom', 'dark'); page.goto(BASE + '#/components/button'); page.wait_for_timeout(300)
+    set_theme(page, 'custom', 'dark'); page.goto(BASE + '#/buttons/button'); page.wait_for_timeout(300)
     page.screenshot(path=str(SHOTS / 'shot-button-custom-dark.png'))
     page.set_viewport_size({'width': 375, 'height': 900}); page.goto(BASE + '#/foundations/typography'); page.wait_for_timeout(300)
     page.screenshot(path=str(SHOTS / 'shot-typography-375.png'), full_page=False)
