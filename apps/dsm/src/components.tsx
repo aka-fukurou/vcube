@@ -1,11 +1,13 @@
 import { createContext, useContext, useEffect, useState, type HTMLAttributes, type ReactNode } from 'react';
-import { cx, type Theme, BRAND_LABEL, APPEARANCE_LABEL } from '@vcube/ui';
+import { cx, type Theme, type Density, BRAND_LABEL, APPEARANCE_LABEL } from '@vcube/ui';
 import { byPath, comboKey, intendedPair, valueIn } from './lib/tokens';
 import { contrast, toHex } from './lib/color';
 
 /* ---------- Theme context */
 export const ThemeContext = createContext<Theme>({ brand: 'vcube', appearance: 'light' });
 export const useActiveTheme = () => useContext(ThemeContext);
+export const DensityContext = createContext<Density>('comfortable');
+export const useActiveDensity = () => useContext(DensityContext);
 export const comboLabel = (t: Theme) => `${BRAND_LABEL[t.brand]} · ${APPEARANCE_LABEL[t.appearance]}`;
 
 /* ---------- Layout primitives */
@@ -57,7 +59,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, l
     <fieldset className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
       <legend className="sr-only">{label}</legend>
       <span aria-hidden className={cx('type-meta-default text-secondary', !labelAlways && 'hidden sm:inline')}>{label}</span>
-      <div className="flex rounded-control border border-default bg-surface p-0.5">
+      <div className="flex flex-wrap rounded-control border border-default bg-surface p-0.5">
         {options.map((o) => (
           <label key={o.value} className={cx('relative flex min-h-9 cursor-pointer items-center rounded-small px-2.5 type-label-control sm:px-3 has-[:focus-visible]:focus-ring', value === o.value ? 'bg-action-primary text-on-action' : 'text-secondary hover:text-primary')}>
             <input className="sr-only" type="radio" name={label} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} />

@@ -1,6 +1,6 @@
 # DSM browser verification
 
-`verify_dsm.py` checks the built DSM in a real browser against the token source (374 checks as of 1 Dec 2026):
+`verify_dsm.py` checks the built DSM in a real browser against the token source (432 checks as of 1 Dec 2026, after the density pilot):
 
 - every color token in all four brand × appearance combinations resolves to the JSON value
 - displayed swatches match
@@ -16,6 +16,7 @@
 - Icon Button, Text Button, Checkbox, Radio and Radio Group, Text Field, Select (native and custom), Multi-select: Figma sizes, ARIA state, keyboard behavior (Tab/Space/Enter/arrows/Home/End/Escape/type-ahead), focus return, error and live-region behavior, token-driven colors in all four themes, and 320px containment. They live in `component_checks.py` (each component is its own isolated section).
 - Logo Container: one named home link, 44px hit area, 32/40px artwork at its ratio, logo composition, 1:1 mark, static card, backing plate, keyboard ring
 - both page-title styles: computed size, line height and weight (36/47/700 and 24/32/600)
+- density, responsive and touch targets (`density_checks.py`, runs last and resets to Comfortable): the header preference (applied to `<html>`, persisted, invalid values ignored); all nine density × responsive combinations measured in the browser (control heights, label gap, padding, grid columns, margin, gutter); every interactive element ≥ 24px under a pointer; ≥ 44px under Touch in every density (forced with `data-vc-input` and with a real touch-emulated context, `any-pointer: coarse`) while Compact spacing is kept; nested DensityScope overrides; portaled Action Menu and Select surfaces carry the density; focus ring unchanged in every density; 200% text and WCAG 1.4.12 text-spacing overrides without clipping; no horizontal overflow at 320px in every density on the pages with pilot components
 - no console errors
 
 It also saves screenshots to `$SHOTS_DIR` (default `/tmp`).
@@ -27,5 +28,7 @@ npm run verify                            # terminal 2 (python3 tools/verify/ver
 ```
 
 To use an installed Chrome instead of Playwright's Chromium, set `CHROME=/path/to/chrome`. On macOS that's `CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`.
+
+To run only the density checks: `python3 tools/verify/run_density.py http://localhost:4173/`.
 
 To run only the component checks while developing: `python3 tools/verify/run_components.py http://localhost:4173/ [Section ...]` (for example `Select "Multi-select"`).
