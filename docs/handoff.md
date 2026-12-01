@@ -8,6 +8,16 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### Density & Responsive pilot, 1 Dec 2026
+
+Approved by Tony on 1 Dec 2026 "as recommended" (decisions D1–D7 in [density-responsive-proposal.md](density-responsive-proposal.md)). Branch `claude/practical-feynman-vi4cei`, stacked on PR #4. Values are provisional.
+
+- **Figma:** `size/*` primitives; collections Density, Responsive, Input; 9 component size tokens re-pointed to density; Button, Text Field, Select (+ options) and Action Menu bound to density; field heights changed from fixed to min height; Select options and Action Menu items set to Hug so their min height works; Text Field long values now clip. New section `Foundations / Density & Responsive` (`193:45`): 3 × 3 matrix from instances, inheritance and override, touch, and **drafts** of Card and Data Table (frames, not components). Parity 389 / `0xe69089c7`. Rollback record: [figma-snapshots/2026-12-01-pre-density.md](figma-snapshots/2026-12-01-pre-density.md).
+- **Code:** token sets and pipeline, `DensityScope` / `applyDensity` / `resolveDensity`, `portalScopeAttributes`, touch floor and min heights in Button, Text Button, Text Field, Select and Action Menu; DSM page Foundations → Density & Responsive and a header Density control.
+- **Verified:** `npm test` 22/22 (8 new); browser suite 432/432 (58 new density checks: nine combinations, 24px pointer and 44px touch floors in every density including a real touch-emulated context, nested scopes, portals, focus ring, 200% text, text-spacing overrides, 320px reflow). Comfortable is unchanged: the 374 earlier checks pass untouched.
+- **Not verified:** screen readers, forced colors, Safari/Firefox, real touch hardware.
+- **Open:** build Card and Data Table as components (after review of the drafts); roll density out to Icon Button (fixed 40px, unbound in Figma), Checkbox, Radio, Multi-select options (code fixed at 48px vs Figma's density-bound row); Text Field clear button is 24×28 (meets 24px, not the 44px touch preference); Select truncates long values on Mobile (pre-existing).
+
 ### Figma sync and components, 1 Dec 2026
 
 Figma was re-read (read-only) and the code synced to it. Full findings, with Figma node links and repo paths, are in [audit-2026-12-01.md](audit-2026-12-01.md); nodes and the new baseline are in [figma-sync.md](figma-sync.md#last-sync).

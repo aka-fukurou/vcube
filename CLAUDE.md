@@ -17,6 +17,11 @@ White-label design system for **VantageCube**, a B2B supply-chain exchange platf
     - the single color `logo-container.backing.background` may alias the primitive `color.white`; no other component color may bypass the semantic tier
   - `npm run tokens` fails on any other bypass
 - **Naming:** the Figma path `color/action/primary/background` is the JSON path `color.action.primary.background` and the CSS variable `--vc-color-action-primary-background`. Tailwind utilities follow the rule in [docs/tokens.md](docs/tokens.md), e.g. `bg-action-primary`, `text-on-action`, `type-data-value`.
+- **Density, responsive and input are independent of each other and of theme** (pilot, 1 Dec 2026; values provisional):
+  - density: `data-vc-density` = `compact` | `comfortable` (default) | `spacious`; changes spacing and control dimensions only, never type, color, borders, radii or focus. Order: user preference → organization default → Comfortable (`resolveDensity`)
+  - responsive follows the viewport (768 / 1024px) and never sets density
+  - the touch floor `input/target/min-size` (24px pointer, 44px when any pointer is coarse) outranks density: controls use `max(size token, target)`
+  - density, responsive and input tokens are semantic tier and alias primitives only; component dimension tokens may alias them
 - **Brand and appearance are independent settings:**
   - `data-vc-brand` is `vcube` or `custom`. Custom is a test brand, forest green.
   - `data-vc-appearance` is `light` or `dark`.
@@ -58,6 +63,6 @@ packages/ui/scripts/          build-tokens.mjs, tests, figma-checksum.mjs
 packages/ui/src/              Button, IconButton, TextButton, ActionMenu, LogoContainer, TextField, Select, MultiSelect, Checkbox, Radio, ThemeScope, styles.css; generated/ is build output
 apps/dsm/                     Design System Manual (Vite + React)
 tools/verify/                 Playwright browser verification
-docs/                         handoff.md, tokens.md, figma-sync.md, deploy.md, audit-2026-12-01.md
+docs/                         handoff.md, tokens.md, figma-sync.md, deploy.md, audit-2026-12-01.md, density-responsive-proposal.md, figma-snapshots/
 .github/workflows/dsm.yml     validate on PR, deploy DSM to GitHub Pages from main
 ```

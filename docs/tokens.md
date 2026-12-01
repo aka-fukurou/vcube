@@ -58,6 +58,22 @@ CSS resolves `var()` on the element that declares it, so a theme scope must carr
 
 Components never change classes or props with the theme. Only the values behind the tokens change.
 
+## Density, responsive and input
+
+Three more independent mode sets, all semantic tier, all aliasing primitives only (`space/*`, and `size/*` for heights). Component **dimension** tokens may alias them.
+
+| Set | Files | Figma collection | In code |
+| --- | --- | --- | --- |
+| Density | `density.{comfortable,compact,spacious}.json` | Density | `data-vc-density` on any element; Comfortable on the root by default. `applyDensity()`, `DensityScope`, `resolveDensity({ user, organization })` |
+| Responsive | `responsive.{desktop,tablet,mobile}.json` | Responsive | Viewport media queries at 768px and 1024px (mobile-first); `data-vc-responsive` forces a mode for previews. Breakpoints are emitted to Tailwind as `md` / `lg` |
+| Input | `input.{pointer,touch}.json` | Input | `@media (any-pointer: coarse)` → Touch; `data-vc-input` forces a mode |
+
+- Names follow the usual rule: `density/control/height/md` → `density.control.height.md` → `--vc-density-control-height-md`. There are no Tailwind utilities for them; use `min-h-[var(--vc-…)]`, `gap-[var(--vc-…)]`.
+- The component tier is re-declared on `[data-vc-density]` (and the responsive and input attributes), so aliases re-resolve in nested scopes, exactly as for themes.
+- Interactive controls use `min-h-[max(var(--vc-<component>-size-…), var(--vc-input-target-min-size))]`: the touch floor outranks density.
+- Portaled surfaces copy all scope attributes with `portalScopeAttributes(trigger)`.
+- The manifest gives every token a `byMode` entry where its value differs between modes, which the DSM tables read.
+
 ## Trace: primary button background in all four combinations
 
 | Combination | Component | Semantic | Brand slot | Primitive | Value |

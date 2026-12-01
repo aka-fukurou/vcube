@@ -31,4 +31,13 @@ To roll back: delete the collections `Density`, `Responsive`, `Input` and the `s
 | … child `Trigger` | **height** (fixed) | select/size/{small,medium}/height |
 | Select/Option `95:734` (6) and the 8 options in Select/List `95:735` | padding T/B | space/2 |
 
+Additional changes made during the pilot:
+
+| Nodes | Property | Before | After |
+| --- | --- | --- | --- |
+| Select/Option `95:734` (6 variants) and options in Select/List | vertical sizing | Fixed 44 | Hug (min height from `select-option/min-height`) |
+| Action Menu/Item `168:1572` (4 variants) | vertical sizing | Fixed 44 | Hug |
+| Text Field `65:648`, all `Value cover` layers (18) | clip content | off | on |
+| Text Field / Select `Input` / `Trigger` | counter-axis alignment | (not recorded; children were already centred) | Center |
+
 Everything else (Icon Button, Text Button, Checkbox, Radio, Radio Group, Multi-select, Logo Container, Action Menu surface and items) is untouched by the pilot except through the re-pointed tokens above.

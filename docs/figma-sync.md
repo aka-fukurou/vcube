@@ -25,6 +25,9 @@ Pages: Cover, Foundations, Component / Buttons, Components / Branding, Component
 
 | Collection | ID | Modes (id) | Count |
 | --- | --- | --- | --- |
+| Density | `VariableCollectionId:188:53` | Comfortable (default), Compact, Spacious | 19 (added 1 Dec 2026, density pilot) |
+| Responsive | `VariableCollectionId:188:73` | Desktop (default), Tablet, Mobile | 4 |
+| Input | `VariableCollectionId:188:78` | Pointer (default), Touch | 1 |
 | Primitives | `VariableCollectionId:7:45` | Value (`7:0`) | 138 (matches code; includes the unused `color/magenta/*` ramp, kept on purpose as an alternative test brand) |
 | Brand | `VariableCollectionId:7:170` | VCube (`7:1`), Custom (`7:2`) | 11 |
 | Semantic | `VariableCollectionId:7:182` | Light (`7:3`), Dark (`7:4`) | 80 |
@@ -35,6 +38,16 @@ Text styles (13): Title/Page (Bold 36/47), Title/Page Compact (Semi Bold 24/32),
 Every variable carries web code syntax `var(--vc-…)`. Color primitives and the Brand collection are hidden from publishing and have no scopes. The library is **not published** yet.
 
 ## Last sync
+
+**1 Dec 2026, Density & Responsive pilot**, code ↔ Figma, baseline `{"count":389,"fnv":"0xe69089c7"}` (Primitives 146 with the new `size/*`, Brand 11, Semantic 80, Density 19, Responsive 4, Input 1, Component 128). Verified equal in Figma and `npm run figma:checksum` after the last change. Nine component size tokens now alias density tokens (see [density-responsive-proposal.md](density-responsive-proposal.md)). Nodes:
+
+| What | Node |
+| --- | --- |
+| `Foundations / Density & Responsive` (header, how-to, 3 × 3 matrix, inheritance, touch, Card and Data Table drafts) | `193:45` (matrix `193:53`) |
+| Rollback record of every binding the pilot changed | [figma-snapshots/2026-12-01-pre-density.md](figma-snapshots/2026-12-01-pre-density.md) |
+
+Previous baseline (before the pilot):
+
 
 **1 Dec 2026**, Figma → code, baseline `{"count":357,"fnv":"0x79cc39f7"}` (Primitives 138, Brand 11, Semantic 80, Component 128). Findings by component are in [audit-2026-12-01.md](audit-2026-12-01.md). Read-only Figma nodes used:
 
@@ -75,6 +88,11 @@ return { count: all.length, fnv: '0x' + h.toString(16), len: s.length };
 If they differ, export the variables (names, modes, values, aliases) and diff them against the JSON before changing anything.
 
 ## Figma gotchas found while building
+
+- **Density has no `max()`:** a Figma variable can't take the larger of two values, so the 44px touch floor (`input/target/min-size`) can't raise a Compact control in Figma. Code does it with CSS `max()`. Design touch frames in Comfortable or Spacious, or annotate the hit area (the Density & Responsive section shows how).
+- **A min height only works on a hugging frame:** Select/Option and Action Menu/Item were fixed-height boxes, so binding `minHeight` did nothing until vertical sizing was set to Hug (done in the pilot). Check `layoutSizingVertical` before binding a density height.
+- **Text Field long values:** `Value cover` is absolutely positioned with Stretch constraints; it now clips its content (it didn't, so long values ran past the border).
+- **Named versions can't be saved through the Plugin API,** and branching needs an Organization plan. Before broad changes, record the bindings you will change in `docs/figma-snapshots/` (and name a version by hand if you want one in Figma's history).
 
 - **Focus ring:** Focus/Ring is two drop shadows with spread. Spread only renders when the element has **Clip content** on. The surface-colored gap must be the later effect in the list, because later effects draw on top.
 - **Tabular figures:** the Plugin API can read OpenType features but can't set them, so this was done by hand on the `Data/*` text styles: Edit style → Type settings → Details → Numbers → Style → **Monospace uppercase/lining** (Figma's name for `tnum`). Verified 30 Nov: `TNUM` is on for every layer using the three styles. Code sets `tabular-nums`.

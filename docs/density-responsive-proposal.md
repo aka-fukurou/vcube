@@ -1,6 +1,6 @@
 # Density & Responsive: audit and architecture proposal
 
-**Status:** proposal, 1 Dec 2026. Nothing in Figma or code has been changed. Every value below needs Tony's approval before implementation. Pilot work starts only after the decisions at the end are answered.
+**Status:** approved as recommended on 1 Dec 2026 (D1–D7 below); the pilot is implemented (see [handoff.md](handoff.md#density--responsive-pilot-1-dec-2026)). Values remain provisional. D6 resolved: the file accepted edits from this account. Sections 1–3 are the original audit and proposal, kept as written.
 
 Scope: the V2 Figma file ([VCube Design System](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System), read-only through the Plugin API on 1 Dec 2026) and the code on `claude/eloquent-wright-smezam` (PR #4, tip `8b59ee3`), which this branch is stacked on.
 
