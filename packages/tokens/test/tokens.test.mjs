@@ -9,14 +9,32 @@ const { textStyles, effectStyles } = readJson('src/figma/styles.json');
 const meta = readJson('src/figma/meta.json');
 
 const allVars = collections.flatMap((c) => c.variables.map((v) => ({ ...v, collection: c.name })));
-const rootDecls = rules.find((r) => !r.media && r.selectors.length === 1 && r.selectors[0] === ':root').decls;
+const rootDecls = rules.find(
+  (r) => !r.media && r.selectors.length === 1 && r.selectors[0] === ':root',
+).decls;
 const webName = (v) => v.codeSyntax.WEB.replace(/^var\((.*)\)$/, '$1');
 
 describe('snapshot', () => {
   it('matches the expected Figma counts', () => {
-    expect(meta.counts).toMatchObject({ Primitives: 147, Semantic: 82, Component: 128, Density: 19, Responsive: 4, Input: 1, Brand: 11, total: 392, textStyles: 13, effectStyles: 4 });
+    expect(meta.counts).toMatchObject({
+      Primitives: 147,
+      Semantic: 82,
+      Component: 128,
+      Density: 19,
+      Responsive: 4,
+      Input: 1,
+      Brand: 11,
+      total: 392,
+      textStyles: 13,
+      effectStyles: 4,
+    });
     expect(allVars).toHaveLength(392);
-    expect(effectStyles.map((s) => s.name).sort()).toEqual(['Elevation/Modal', 'Elevation/Overlay', 'Elevation/Raised', 'Focus/Ring']);
+    expect(effectStyles.map((s) => s.name).sort()).toEqual([
+      'Elevation/Modal',
+      'Elevation/Overlay',
+      'Elevation/Raised',
+      'Focus/Ring',
+    ]);
   });
   it('has a header marking the file as generated, with timestamp', () => {
     expect(css).toMatch(/GENERATED FILE - do not edit/);
@@ -63,11 +81,18 @@ describe('aliases', () => {
 
 describe('mode blocks', () => {
   const plain = [
-    '[data-vc-brand="vcube"]', '[data-vc-brand="custom"]',
-    '[data-vc-theme="light"]', '[data-vc-theme="dark"]',
-    '[data-vc-density="compact"]', '[data-vc-density="comfortable"]', '[data-vc-density="spacious"]',
-    '[data-vc-viewport="mobile"]', '[data-vc-viewport="tablet"]', '[data-vc-viewport="desktop"]',
-    '[data-vc-input="touch"]', '[data-vc-input="pointer"]',
+    '[data-vc-brand="vcube"]',
+    '[data-vc-brand="custom"]',
+    '[data-vc-theme="light"]',
+    '[data-vc-theme="dark"]',
+    '[data-vc-density="compact"]',
+    '[data-vc-density="comfortable"]',
+    '[data-vc-density="spacious"]',
+    '[data-vc-viewport="mobile"]',
+    '[data-vc-viewport="tablet"]',
+    '[data-vc-viewport="desktop"]',
+    '[data-vc-input="touch"]',
+    '[data-vc-input="pointer"]',
   ];
   it.each(plain)('has a %s block', (s) => {
     expect(rulesFor(rules, s).length).toBeGreaterThan(0);
@@ -76,8 +101,14 @@ describe('mode blocks', () => {
     expect(rulesFor(rules, ':root', '(max-width: 767px)')).toHaveLength(1);
     expect(rulesFor(rules, ':root', '(min-width: 768px) and (max-width: 1199px)')).toHaveLength(1);
     expect(rulesFor(rules, ':root', '(pointer: coarse)')).toHaveLength(1);
-    expect(rulesFor(rules, ':root', '(max-width: 767px)')[0].decls['--vc-responsive-grid-columns']).toBe('4');
-    expect(rulesFor(rules, ':root', '(min-width: 768px) and (max-width: 1199px)')[0].decls['--vc-responsive-grid-columns']).toBe('8');
+    expect(
+      rulesFor(rules, ':root', '(max-width: 767px)')[0].decls['--vc-responsive-grid-columns'],
+    ).toBe('4');
+    expect(
+      rulesFor(rules, ':root', '(min-width: 768px) and (max-width: 1199px)')[0].decls[
+        '--vc-responsive-grid-columns'
+      ],
+    ).toBe('8');
   });
   it(':root carries the default modes', () => {
     expect(rootDecls['--vc-brand-600']).toBe('var(--vc-color-blue-600)');
@@ -93,11 +124,17 @@ describe('cascade re-declaration (alias graph)', () => {
     for (const s of ['[data-vc-brand="custom"]', '[data-vc-brand="vcube"]']) {
       const decls = Object.assign({}, ...rulesFor(rules, s).map((r) => r.decls));
       expect(decls['--vc-color-action-primary-background']).toBe('var(--vc-brand-600)');
-      expect(decls['--vc-button-primary-background-default']).toBe('var(--vc-color-action-primary-background)');
+      expect(decls['--vc-button-primary-background-default']).toBe(
+        'var(--vc-color-action-primary-background)',
+      );
       expect(decls['--vc-button-focus-ring']).toBe('var(--vc-color-focus-ring)');
       expect(decls['--vc-focus-ring-shadow']).toContain('var(--vc-color-focus-ring)');
     }
-    expect(Object.assign({}, ...rulesFor(rules, '[data-vc-brand="custom"]').map((r) => r.decls))['--vc-brand-600']).toBe('var(--vc-color-forest-600)');
+    expect(
+      Object.assign({}, ...rulesFor(rules, '[data-vc-brand="custom"]').map((r) => r.decls))[
+        '--vc-brand-600'
+      ],
+    ).toBe('var(--vc-color-forest-600)');
   });
   it('declares dark-theme brand-dependent tokens for brand scopes inside a dark ancestor', () => {
     const sel = '[data-vc-theme="dark"] [data-vc-brand="custom"]:not([data-vc-theme])';
@@ -109,13 +146,21 @@ describe('cascade re-declaration (alias graph)', () => {
   it('re-declares density-dependent tokens under every density selector', () => {
     for (const mode of ['compact', 'comfortable', 'spacious']) {
       const decls = rulesFor(rules, `[data-vc-density="${mode}"]`)[0].decls;
-      expect(decls['--vc-button-size-small-min-height']).toBe('var(--vc-density-control-height-sm)');
-      expect(decls['--vc-button-size-medium-min-height']).toBe('var(--vc-density-control-height-md)');
-      expect(decls['--vc-button-size-large-min-height']).toBe('var(--vc-density-control-height-lg)');
+      expect(decls['--vc-button-size-small-min-height']).toBe(
+        'var(--vc-density-control-height-sm)',
+      );
+      expect(decls['--vc-button-size-medium-min-height']).toBe(
+        'var(--vc-density-control-height-md)',
+      );
+      expect(decls['--vc-button-size-large-min-height']).toBe(
+        'var(--vc-density-control-height-lg)',
+      );
       expect(decls['--vc-select-option-min-height']).toBe('var(--vc-density-menu-item-min-height)');
       expect(decls['--vc-density-card-padding']).toBeDefined();
     }
-    expect(rulesFor(rules, '[data-vc-density="compact"]')[0].decls['--vc-density-control-height-sm']).toBe('var(--vc-size-28)');
+    expect(
+      rulesFor(rules, '[data-vc-density="compact"]')[0].decls['--vc-density-control-height-sm'],
+    ).toBe('var(--vc-size-28)');
   });
   it('does not re-declare mode-independent tokens in mode scopes', () => {
     const brand = rulesFor(rules, '[data-vc-brand="custom"]')[0].decls;
@@ -128,7 +173,9 @@ describe('cascade re-declaration (alias graph)', () => {
 });
 
 describe('cascade simulation (nested scopes resolve to the right values)', () => {
-  const A = 'data-vc-brand', T = 'data-vc-theme', D = 'data-vc-density';
+  const A = 'data-vc-brand',
+    T = 'data-vc-theme',
+    D = 'data-vc-density';
   const bg = '--vc-color-action-primary-background';
   it('default root', () => {
     const c = simulate(rules, [{}, {}]);
@@ -154,7 +201,10 @@ describe('cascade simulation (nested scopes resolve to the right values)', () =>
     expect(c(0, bg)).toBe('#9fd474');
   });
   it('an explicit light scope on the element beats a dark ancestor', () => {
-    const c = simulate(rules, [{ attrs: { [T]: 'dark' } }, { attrs: { [A]: 'custom', [T]: 'light' } }]);
+    const c = simulate(rules, [
+      { attrs: { [T]: 'dark' } },
+      { attrs: { [A]: 'custom', [T]: 'light' } },
+    ]);
     expect(c(1, bg)).toBe('#3c7817');
   });
   it('brand reset to vcube inside a custom scope', () => {
@@ -192,26 +242,45 @@ describe('resolved values (tokens.json) match Figma', () => {
     expect(t['radius/large'].value).toBe(16);
     expect(t['radius/large'].unit).toBe('px');
     expect(t['density/card/padding'].axes).toEqual(['density']);
-    expect(t['density/card/padding'].values).toEqual({ comfortable: 16, compact: 12, spacious: 24 });
+    expect(t['density/card/padding'].values).toEqual({
+      comfortable: 16,
+      compact: 12,
+      spacious: 24,
+    });
   });
   it('density components resolve through the alias chain', () => {
-    expect(t['button/size/small/min-height'].values).toEqual({ comfortable: 32, compact: 28, spacious: 40 });
+    expect(t['button/size/small/min-height'].values).toEqual({
+      comfortable: 32,
+      compact: 28,
+      spacious: 40,
+    });
   });
 });
 
 describe('effect and text styles', () => {
   it('emits elevation box-shadows with rgba colours', () => {
-    expect(rootDecls['--vc-elevation-raised']).toBe('0 1px 2px 0 rgba(15, 20, 28, 0.06), 0 2px 6px 0 rgba(15, 20, 28, 0.08)');
-    for (const n of ['raised', 'overlay', 'modal']) expect(rootDecls[`--vc-elevation-${n}`]).toMatch(/^0 \d+px \d+px 0 rgba\(/);
+    expect(rootDecls['--vc-elevation-raised']).toBe(
+      '0 1px 2px 0 rgba(15, 20, 28, 0.06), 0 2px 6px 0 rgba(15, 20, 28, 0.08)',
+    );
+    for (const n of ['raised', 'overlay', 'modal'])
+      expect(rootDecls[`--vc-elevation-${n}`]).toMatch(/^0 \d+px \d+px 0 rgba\(/);
   });
   it('emits the focus ring using bound colour variables', () => {
-    expect(rootDecls['--vc-focus-ring-shadow']).toBe('0 0 0 2px var(--vc-color-surface-default), 0 0 0 4px var(--vc-color-focus-ring)');
+    expect(rootDecls['--vc-focus-ring-shadow']).toBe(
+      '0 0 0 2px var(--vc-color-surface-default), 0 0 0 4px var(--vc-color-focus-ring)',
+    );
   });
   it('emits every text style property, using bound variables', () => {
     expect(textStyles).toHaveLength(13);
     for (const s of textStyles) {
       const k = s.name.toLowerCase().replace(/[\s/]+/g, '-');
-      for (const p of ['font-family', 'font-size', 'line-height', 'font-weight', 'letter-spacing']) {
+      for (const p of [
+        'font-family',
+        'font-size',
+        'line-height',
+        'font-weight',
+        'letter-spacing',
+      ]) {
         expect(rootDecls[`--vc-text-${k}-${p}`], `${k}-${p}`).toBeDefined();
       }
     }
@@ -225,7 +294,17 @@ describe('effect and text styles', () => {
     expect(rootDecls['--vc-text-label-control-underline-text-decoration']).toBe('underline');
   });
   it('provides the custom properties the React package consumes', () => {
-    for (const n of ['--vc-density-card-gap', '--vc-density-card-padding', '--vc-radius-large', '--vc-border-width-default', '--vc-space-1', '--vc-color-border-on-raised', '--vc-elevation-raised', '--vc-text-body-compact-letter-spacing', '--vc-text-heading-section-line-height']) {
+    for (const n of [
+      '--vc-density-card-gap',
+      '--vc-density-card-padding',
+      '--vc-radius-large',
+      '--vc-border-width-default',
+      '--vc-space-1',
+      '--vc-color-border-on-raised',
+      '--vc-elevation-raised',
+      '--vc-text-body-compact-letter-spacing',
+      '--vc-text-heading-section-line-height',
+    ]) {
       expect(rootDecls[n], n).toBeDefined();
     }
   });

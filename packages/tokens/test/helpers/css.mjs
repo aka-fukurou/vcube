@@ -30,7 +30,12 @@ export function parseCss(src) {
       i++;
       const decls = {};
       for (const m of body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) decls[m[1]] = m[2].trim();
-      rules.push({ selectors: prelude.split(/,\s*/).map((s) => s.trim()), decls, media, index: rules.length });
+      rules.push({
+        selectors: prelude.split(/,\s*/).map((s) => s.trim()),
+        decls,
+        media,
+        index: rules.length,
+      });
     }
   };
   parseBlock(null);
@@ -74,11 +79,13 @@ export function simulate(rules, chain) {
     const win = {};
     for (const r of rules.filter((x) => !x.media)) {
       let best = -1;
-      for (const s of r.selectors) if (selectorMatches(s, els, idx)) best = Math.max(best, specificity(s));
+      for (const s of r.selectors)
+        if (selectorMatches(s, els, idx)) best = Math.max(best, specificity(s));
       if (best < 0) continue;
       for (const [k, v] of Object.entries(r.decls)) {
         const cur = win[k];
-        if (!cur || best > cur.spec || (best === cur.spec && r.index > cur.index)) win[k] = { v, spec: best, index: r.index };
+        if (!cur || best > cur.spec || (best === cur.spec && r.index > cur.index))
+          win[k] = { v, spec: best, index: r.index };
       }
     }
     return win;

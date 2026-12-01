@@ -52,7 +52,8 @@ const axes = {}; // key -> { key, attr, modes:[{name,value,default}], defaultMod
 for (const c of collections) {
   const a = AXIS_BY_COLLECTION[c.name];
   if (!a) {
-    if (c.modes.length !== 1) throw new Error(`Collection ${c.name} has ${c.modes.length} modes but no axis mapping`);
+    if (c.modes.length !== 1)
+      throw new Error(`Collection ${c.name} has ${c.modes.length} modes but no axis mapping`);
     continue;
   }
   axes[a.key] = {
@@ -73,7 +74,9 @@ for (const c of collections) {
   for (const v of c.variables) {
     if (vars.has(v.name)) throw new Error(`Duplicate variable ${v.name}`);
     if (v.codeSyntax.WEB !== `var(${cssName(v.name)})`) {
-      throw new Error(`codeSyntax.WEB of ${v.name} (${v.codeSyntax.WEB}) differs from the derived name`);
+      throw new Error(
+        `codeSyntax.WEB of ${v.name} (${v.codeSyntax.WEB}) differs from the derived name`,
+      );
     }
     vars.set(v.name, { ...v, collection: c.name, axis, modeNames: c.modes.map((m) => m.name) });
     order.push(v.name);
@@ -115,8 +118,14 @@ for (const name of order) {
   const values = {};
   for (const m of v.modeNames) values[m] = valueCss(v, m);
   addToken({
-    css: cssName(name), kind: 'variable', label: name, refs, ownAxis: varies ? v.axis : null,
-    defaultMode: defaultModeOf(v), values, group: v.collection,
+    css: cssName(name),
+    kind: 'variable',
+    label: name,
+    refs,
+    ownAxis: varies ? v.axis : null,
+    defaultMode: defaultModeOf(v),
+    values,
+    group: v.collection,
   });
 }
 
@@ -131,29 +140,50 @@ for (const s of effectStyles) {
   const [group, nm] = s.name.split('/');
   if (group === 'Elevation') {
     const shadows = s.effects.filter((e) => e.visible && e.type === 'DROP_SHADOW');
-    if (shadows.some((e) => Object.keys(e.boundVariables).length)) throw new Error(`${s.name}: bound colours not expected`);
+    if (shadows.some((e) => Object.keys(e.boundVariables).length))
+      throw new Error(`${s.name}: bound colours not expected`);
     effectTokens.push({
-      css: `--vc-elevation-${nm.toLowerCase()}`, label: s.name, refs: [],
-      value: shadows.map((e) => `${px(e.offset.x)} ${px(e.offset.y)} ${px(e.radius)} ${px(e.spread)} ${rgba(e.color)}`).join(', '),
+      css: `--vc-elevation-${nm.toLowerCase()}`,
+      label: s.name,
+      refs: [],
+      value: shadows
+        .map(
+          (e) =>
+            `${px(e.offset.x)} ${px(e.offset.y)} ${px(e.radius)} ${px(e.spread)} ${rgba(e.color)}`,
+        )
+        .join(', '),
     });
   } else if (s.name === 'Focus/Ring') {
     // Figma stores two spread-only shadows: spread 2 (gap, colour bound to color/surface/default)
     // and spread 4 (ring, colour bound to color/focus/ring). CSS paints the first shadow on top,
     // so emit ascending spread: the gap covers the inner 2px, the ring shows as the outer 2px.
-    const parts = [...s.effects].sort((a, b) => a.spread - b.spread).map((e) => {
-      const bound = e.boundVariables.color;
-      if (!bound) throw new Error('Focus/Ring effect colour must be bound to a variable');
-      if (!vars.has(bound)) throw new Error(`Focus/Ring bound to unknown variable ${bound}`);
-      return { spread: e.spread, bound };
-    });
+    const parts = [...s.effects]
+      .sort((a, b) => a.spread - b.spread)
+      .map((e) => {
+        const bound = e.boundVariables.color;
+        if (!bound) throw new Error('Focus/Ring effect colour must be bound to a variable');
+        if (!vars.has(bound)) throw new Error(`Focus/Ring bound to unknown variable ${bound}`);
+        return { spread: e.spread, bound };
+      });
     effectTokens.push({
-      css: '--vc-focus-ring-shadow', label: s.name, refs: parts.map((p) => p.bound),
+      css: '--vc-focus-ring-shadow',
+      label: s.name,
+      refs: parts.map((p) => p.bound),
       value: parts.map((p) => `0 0 0 ${p.spread}px var(${cssName(p.bound)})`).join(', '),
     });
   } else throw new Error(`Unhandled effect style ${s.name}`);
 }
 for (const t of effectTokens) {
-  addToken({ css: t.css, kind: 'effect', label: t.label, refs: t.refs, ownAxis: null, defaultMode: null, values: { _: t.value }, group: 'Effect styles' });
+  addToken({
+    css: t.css,
+    kind: 'effect',
+    label: t.label,
+    refs: t.refs,
+    ownAxis: null,
+    defaultMode: null,
+    values: { _: t.value },
+    group: 'Effect styles',
+  });
 }
 
 // Text styles -> five (plus decoration) tokens each.
@@ -162,20 +192,51 @@ const FALLBACK_FONTS = 'system-ui, sans-serif';
 for (const s of textStyles) {
   const base = `--vc-text-${kebab(s.name)}`;
   const b = s.boundVariables;
-  const ref = (key, literal) => (b[key] ? { v: `var(${cssName(b[key])})`, refs: [b[key]] } : { v: literal, refs: [] });
+  const ref = (key, literal) =>
+    b[key] ? { v: `var(${cssName(b[key])})`, refs: [b[key]] } : { v: literal, refs: [] };
   const fam = /^[A-Za-z0-9_-]+$/.test(s.fontFamily) ? s.fontFamily : `"${s.fontFamily}"`;
-  const ls = s.letterSpacing.unit === 'PERCENT' ? (s.letterSpacing.value === 0 ? '0' : `${s.letterSpacing.value / 100}em`) : `${s.letterSpacing.value}px`;
-  const lh = typeof s.lineHeight === 'number' ? `${s.lineHeight}px` : (() => { throw new Error(`${s.name}: non-pixel line height`); })();
+  const ls =
+    s.letterSpacing.unit === 'PERCENT'
+      ? s.letterSpacing.value === 0
+        ? '0'
+        : `${s.letterSpacing.value / 100}em`
+      : `${s.letterSpacing.value}px`;
+  const lh =
+    typeof s.lineHeight === 'number'
+      ? `${s.lineHeight}px`
+      : (() => {
+          throw new Error(`${s.name}: non-pixel line height`);
+        })();
   const props = [
     ['font-family', { v: `${fam}, ${FALLBACK_FONTS}`, refs: [] }],
     ['font-size', ref('fontSize', `${s.fontSize}px`)],
     ['line-height', ref('lineHeight', lh)],
     ['font-weight', ref('fontWeight', String(s.fontWeight))],
     ['letter-spacing', { v: ls, refs: [] }],
-    ['text-decoration', { v: s.textDecoration === 'UNDERLINE' ? 'underline' : s.textDecoration === 'STRIKETHROUGH' ? 'line-through' : 'none', refs: [] }],
+    [
+      'text-decoration',
+      {
+        v:
+          s.textDecoration === 'UNDERLINE'
+            ? 'underline'
+            : s.textDecoration === 'STRIKETHROUGH'
+              ? 'line-through'
+              : 'none',
+        refs: [],
+      },
+    ],
   ];
   for (const [p, { v, refs }] of props) {
-    addToken({ css: `${base}-${p}`, kind: 'text', label: `${s.name} ${p}`, refs, ownAxis: null, defaultMode: null, values: { _: v }, group: 'Text styles' });
+    addToken({
+      css: `${base}-${p}`,
+      kind: 'text',
+      label: `${s.name} ${p}`,
+      refs,
+      ownAxis: null,
+      defaultMode: null,
+      values: { _: v },
+      group: 'Text styles',
+    });
   }
 }
 
@@ -184,7 +245,6 @@ const varDeps = new Map(); // variable name -> Set(axis keys)
 const depsOfVar = (name, stack = []) => {
   if (varDeps.has(name)) return varDeps.get(name);
   if (stack.includes(name)) throw new Error(`Alias cycle: ${[...stack, name].join(' -> ')}`);
-  const v = vars.get(name);
   const t = tokenByCss.get(cssName(name));
   const set = new Set();
   if (t.ownAxis) set.add(t.ownAxis);
@@ -216,7 +276,6 @@ const getBlock = (selector, media = null, comment = null) => {
 
 // :root = all default modes, grouped by source for readability.
 const rootBlock = getBlock(':root');
-const groupComments = new Map();
 for (const t of tokens) rootBlock.decls.set(t.css, valueIn(t));
 const rootGroups = [...new Set(tokens.map((t) => t.group))];
 
@@ -227,7 +286,10 @@ const emitScope = (selector, media, axisKey, modeName) => {
     if (!t.deps.has(axisKey)) continue;
     if (t.ownAxis === axisKey) blk.decls.set(t.css, valueIn(t, modeName));
     else {
-      if (media && t.ownAxis) throw new Error(`${t.css} varies on ${t.ownAxis}; cannot be re-declared in @media for ${axisKey}`);
+      if (media && t.ownAxis)
+        throw new Error(
+          `${t.css} varies on ${t.ownAxis}; cannot be re-declared in @media for ${axisKey}`,
+        );
       blk.decls.set(t.css, valueIn(t)); // own axis (if any) at its default; combos below fix other modes
     }
   }
@@ -251,7 +313,8 @@ for (const A of AXIS_ORDER) {
       const O = t.ownAxis;
       for (const om of axes[O].modes) {
         if (om.default) continue;
-        const sA = sel(A, am.name), sO = sel(O, om.name);
+        const sA = sel(A, am.name),
+          sO = sel(O, om.name);
         const selector = `${sA}${sO},\n${sO} ${sA}:not([${axes[O].attr}])`;
         const blk = getBlock(selector, null);
         blk.decls.set(t.css, valueIn(t, om.name));
@@ -276,33 +339,46 @@ const header = `/**
  *          [data-vc-input="pointer|touch"] (+ @media (pointer: coarse) on :root)
  */
 `;
-const renderDecls = (decls, indent) => [...decls].map(([k, v]) => `${indent}${k}: ${v};`).join('\n');
+const renderDecls = (decls, indent) =>
+  [...decls].map(([k, v]) => `${indent}${k}: ${v};`).join('\n');
 const renderBlock = (b) => {
   if (b === rootBlock) {
     // group :root declarations by source collection with comments
     const byGroup = new Map(rootGroups.map((g) => [g, []]));
     for (const t of tokens) byGroup.get(t.group).push(t.css);
-    const body = [...byGroup].map(([g, names]) => `  /* ${g} */\n${names.map((n) => `  ${n}: ${b.decls.get(n)};`).join('\n')}`).join('\n\n');
+    const body = [...byGroup]
+      .map(
+        ([g, names]) =>
+          `  /* ${g} */\n${names.map((n) => `  ${n}: ${b.decls.get(n)};`).join('\n')}`,
+      )
+      .join('\n\n');
     return `:root {\n${body}\n}`;
   }
   if (!b.decls.size) return null;
-  if (b.media) return `@media ${b.media} {\n  ${b.selector} {\n${renderDecls(b.decls, '    ')}\n  }\n}`;
+  if (b.media)
+    return `@media ${b.media} {\n  ${b.selector} {\n${renderDecls(b.decls, '    ')}\n  }\n}`;
   return `${b.selector} {\n${renderDecls(b.decls, '  ')}\n}`;
 };
 // Output order: root, media blocks, attribute scopes, combined selectors (highest specificity last).
-const ordered = [rootBlock, ...blocks.filter((b) => b.media), ...blocks.filter((b) => !b.media && b !== rootBlock && !comboBlocks.includes(b)), ...new Set(comboBlocks)];
+const ordered = [
+  rootBlock,
+  ...blocks.filter((b) => b.media),
+  ...blocks.filter((b) => !b.media && b !== rootBlock && !comboBlocks.includes(b)),
+  ...new Set(comboBlocks),
+];
 const css = header + '\n' + ordered.map(renderBlock).filter(Boolean).join('\n\n') + '\n';
 
 // ---------------------------------------------------------------- tokens.json (resolved)
 const resolveVar = (name, modeSel, stack = []) => {
   const v = vars.get(name);
-  const modeName = v.axis ? modeSel[v.axis] ?? axes[v.axis].defaultMode : v.modeNames[0];
+  const modeName = v.axis ? (modeSel[v.axis] ?? axes[v.axis].defaultMode) : v.modeNames[0];
   const val = v.valuesByMode[modeName];
   return isAlias(val) ? resolveVar(val.alias, modeSel, [...stack, name]) : val;
 };
 const combosFor = (axisKeys) => {
   let combos = [{}];
-  for (const k of axisKeys) combos = combos.flatMap((c) => axes[k].modes.map((m) => ({ ...c, [k]: m.name })));
+  for (const k of axisKeys)
+    combos = combos.flatMap((c) => axes[k].modes.map((m) => ({ ...c, [k]: m.name })));
   return combos;
 };
 const comboKey = (axisKeys, c) => axisKeys.map((k) => c[k].toLowerCase()).join('/');
@@ -312,7 +388,12 @@ for (const name of order) {
   const v = vars.get(name);
   const t = tokenByCss.get(cssName(name));
   const axisKeys = AXIS_ORDER.filter((k) => t.deps.has(k));
-  const entry = { css: t.css, type: typeOf[v.resolvedType], unit: v.resolvedType === 'FLOAT' && !UNITLESS(v) ? 'px' : null, collection: v.collection };
+  const entry = {
+    css: t.css,
+    type: typeOf[v.resolvedType],
+    unit: v.resolvedType === 'FLOAT' && !UNITLESS(v) ? 'px' : null,
+    collection: v.collection,
+  };
   if (!axisKeys.length) entry.value = resolveVar(name, {});
   else {
     entry.axes = axisKeys;
@@ -321,24 +402,50 @@ for (const name of order) {
   }
   jsonTokens[name] = entry;
 }
-const modesJson = Object.fromEntries(AXIS_ORDER.map((k) => [k, { attribute: axes[k].attr, collection: axes[k].collection, default: axes[k].defaultMode.toLowerCase(), modes: axes[k].modes.map((m) => m.value) }]));
+const modesJson = Object.fromEntries(
+  AXIS_ORDER.map((k) => [
+    k,
+    {
+      attribute: axes[k].attr,
+      collection: axes[k].collection,
+      default: axes[k].defaultMode.toLowerCase(),
+      modes: axes[k].modes.map((m) => m.value),
+    },
+  ]),
+);
 const resolvedAt = (name, modeSel = {}) => resolveVar(name, modeSel);
 const jsonOut = {
   generated: true,
   source: { fileKey: meta.fileKey, fileName: meta.fileName, snapshotAt: meta.snapshotAt },
   modes: modesJson,
   tokens: jsonTokens,
-  textStyles: Object.fromEntries(textStyles.map((s) => [s.name, {
-    cssPrefix: `--vc-text-${kebab(s.name)}`, fontFamily: s.fontFamily, fontWeight: s.fontWeight, fontStyle: s.fontStyle,
-    fontSize: s.boundVariables.fontSize ? resolvedAt(s.boundVariables.fontSize) : s.fontSize,
-    lineHeight: s.boundVariables.lineHeight ? resolvedAt(s.boundVariables.lineHeight) : s.lineHeight,
-    letterSpacing: s.letterSpacing, textDecoration: s.textDecoration, boundVariables: s.boundVariables,
-  }])),
-  effectStyles: Object.fromEntries(effectTokens.map((e) => [e.label, { css: e.css, value: e.value, refs: e.refs }])),
+  textStyles: Object.fromEntries(
+    textStyles.map((s) => [
+      s.name,
+      {
+        cssPrefix: `--vc-text-${kebab(s.name)}`,
+        fontFamily: s.fontFamily,
+        fontWeight: s.fontWeight,
+        fontStyle: s.fontStyle,
+        fontSize: s.boundVariables.fontSize ? resolvedAt(s.boundVariables.fontSize) : s.fontSize,
+        lineHeight: s.boundVariables.lineHeight
+          ? resolvedAt(s.boundVariables.lineHeight)
+          : s.lineHeight,
+        letterSpacing: s.letterSpacing,
+        textDecoration: s.textDecoration,
+        boundVariables: s.boundVariables,
+      },
+    ]),
+  ),
+  effectStyles: Object.fromEntries(
+    effectTokens.map((e) => [e.label, { css: e.css, value: e.value, refs: e.refs }]),
+  ),
 };
 
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/tokens.css'), css);
 writeFileSync(join(root, 'dist/tokens.json'), JSON.stringify(jsonOut) + '\n');
 const decls = (css.match(/^\s+--vc-[^:]+:/gm) ?? []).length;
-console.log(`tokens.css: ${css.split('\n').length} lines, ${decls} declarations, ${ordered.length} blocks; tokens.json: ${Buffer.byteLength(JSON.stringify(jsonOut))} bytes`);
+console.log(
+  `tokens.css: ${css.split('\n').length} lines, ${decls} declarations, ${ordered.length} blocks; tokens.json: ${Buffer.byteLength(JSON.stringify(jsonOut))} bytes`,
+);

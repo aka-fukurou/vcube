@@ -25,8 +25,7 @@ for (const f of ['primitives.json', 'semantic.json', 'component.json']) {
 for (const d of read('small.json')) rawByCol.set(d.col, d);
 
 const TYPE = { C: 'COLOR', FL: 'FLOAT', ST: 'STRING', BO: 'BOOLEAN' };
-const decodeValue = (v) =>
-  typeof v === 'string' && v.startsWith('@') ? { alias: v.slice(1) } : v;
+const decodeValue = (v) => (typeof v === 'string' && v.startsWith('@') ? { alias: v.slice(1) } : v);
 
 const out = [];
 const counts = {};
@@ -57,7 +56,11 @@ for (const col of collections.cols) {
     id: col.id,
     name: col.name,
     hiddenFromPublishing: col.hiddenFromPublishing,
-    modes: col.modes.map((m) => ({ id: m.modeId, name: m.name, default: m.modeId === col.defaultModeId })),
+    modes: col.modes.map((m) => ({
+      id: m.modeId,
+      name: m.name,
+      default: m.modeId === col.defaultModeId,
+    })),
     variables,
   });
 }
@@ -65,7 +68,17 @@ writeFileSync(join(outDir, 'variables.json'), JSON.stringify({ collections: out 
 
 // ---- styles ----
 const rawStyles = read('styles.json');
-const WEIGHT = { Thin: 100, 'Extra Light': 200, Light: 300, Regular: 400, Medium: 500, 'Semi Bold': 600, Bold: 700, 'Extra Bold': 800, Black: 900 };
+const WEIGHT = {
+  Thin: 100,
+  'Extra Light': 200,
+  Light: 300,
+  Regular: 400,
+  Medium: 500,
+  'Semi Bold': 600,
+  Bold: 700,
+  'Extra Bold': 800,
+  Black: 900,
+};
 const to255 = (c) => Math.round(c * 255);
 const round = (n, p = 4) => Math.round(n * 10 ** p) / 10 ** p;
 const textStyles = rawStyles.texts.map((s) => {
@@ -102,7 +115,10 @@ const effectStyles = rawStyles.effects.map((s) => ({
     boundVariables: e.bound ?? {},
   })),
 }));
-writeFileSync(join(outDir, 'styles.json'), JSON.stringify({ textStyles, effectStyles }, null, 2) + '\n');
+writeFileSync(
+  join(outDir, 'styles.json'),
+  JSON.stringify({ textStyles, effectStyles }, null, 2) + '\n',
+);
 
 // ---- meta ----
 const metaPath = join(outDir, 'meta.json');
