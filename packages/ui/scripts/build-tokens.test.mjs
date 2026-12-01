@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { loadTokens, validate, resolve, utilitiesFor, toCssVar, COMBOS, COMPONENT_PRIMITIVE_ALIASES, DIMENSIONS, BREAKPOINTS } from './build-tokens.mjs';
+import { build, loadTokens, validate, resolve, utilitiesFor, toCssVar, COMBOS, COMPONENT_PRIMITIVE_ALIASES, DIMENSIONS, BREAKPOINTS } from './build-tokens.mjs';
 
 const t = loadTokens();
 
@@ -334,6 +334,7 @@ test('a density token that aliases a semantic token is rejected, and so is a col
 });
 
 test('generated CSS: one block per density, component tier re-declared on density scopes, touch floor by pointer', () => {
+  build(); // generated/ is not committed, and CI runs the tests before the build
   const css = readFileSync(new URL('../src/generated/tokens.css', import.meta.url), 'utf8');
   assert.match(css, /:where\(:root\), \[data-vc-density="comfortable"\] \{/);
   assert.match(css, /\[data-vc-density="compact"\] \{/);
