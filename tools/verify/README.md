@@ -1,6 +1,6 @@
 # DSM browser verification
 
-`verify_dsm.py` checks the built DSM in a real browser against the token source (432 checks as of 1 Dec 2026, after the density pilot):
+`verify_dsm.py` checks the built DSM in a real browser against the token source (483 checks as of 1 Dec 2026, after Card and Data Table):
 
 - every color token in all four brand × appearance combinations resolves to the JSON value
 - displayed swatches match
@@ -17,6 +17,8 @@
 - Logo Container: one named home link, 44px hit area, 32/40px artwork at its ratio, logo composition, 1:1 mark, static card, backing plate, keyboard ring
 - both page-title styles: computed size, line height and weight (36/47/700 and 24/32/600)
 - density, responsive and touch targets (`density_checks.py`, runs last and resets to Comfortable): the header preference (applied to `<html>`, persisted, invalid values ignored); all nine density × responsive combinations measured in the browser (control heights, label gap, padding, grid columns, margin, gutter); every interactive element ≥ 24px under a pointer; ≥ 44px under Touch in every density (forced with `data-vc-input` and with a real touch-emulated context, `any-pointer: coarse`) while Compact spacing is kept; nested DensityScope overrides; portaled Action Menu and Select surfaces carry the density; focus ring unchanged in every density; 200% text and WCAG 1.4.12 text-spacing overrides without clipping; no horizontal overflow at 320px in every density on the pages with pilot components
+- Card (`card_checks.py`): region spacing in every structure and density, dividers, outlined and elevated tokens in four themes, title styles, heading level and landmark name, 320px
+- Data Table (`table_checks.py`): table and region names, header and row-header scopes, tokens in four themes, sorting by mouse and keyboard with aria-sort and an announcement, numeric order, row actions, exact row heights per density, wrapping without clipping, stacked items in a narrow container, empty state, 320px
 - no console errors
 
 It also saves screenshots to `$SHOTS_DIR` (default `/tmp`).

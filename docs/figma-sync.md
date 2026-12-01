@@ -39,6 +39,15 @@ Every variable carries web code syntax `var(--vc-…)`. Color primitives and the
 
 ## Last sync
 
+**1 Dec 2026, Card and Data Table**, Figma → code, baseline `{"count":392,"fnv":"0xf698e1c6"}`: the density pilot plus `radius/16`, `radius/large`, `color/border/on-raised` (used by Card) and the effect style Elevation/Raised (`shadow-raised`). Verified equal in Figma and `npm run figma:checksum`.
+
+- **Card** was designed in Figma by another author (page `Components / Cards` `207:45`, set `215:80`, Card/Header `233:1347`, Card/Footer `211:62`); code follows it, API as written in its description.
+- **Data Table** was built in Figma for this change (page `Components / Tables` `262:45`: Header cell `262:75`, Cell `262:80`, Actions cell `262:81`, Header row `263:350`, Row `264:117`, Data Table `264:118`, Stacked item `264:236`, usage `267:816`, review `267:835`). It binds semantic and density variables directly, like Card, so it adds no variables.
+- **Not synced on purpose:** while this was being built, someone added Badge, Tooltip, Tab and Notification Center tokens to the Component collection (23+ variables). They belong to work in progress elsewhere; the next sync should pick them up with their components. Until then, Figma's checksum differs from `npm run figma:checksum` by exactly those variables.
+
+Previous baselines:
+
+
 **1 Dec 2026, Density & Responsive pilot**, code ↔ Figma, baseline `{"count":389,"fnv":"0xe69089c7"}` (Primitives 146 with the new `size/*`, Brand 11, Semantic 80, Density 19, Responsive 4, Input 1, Component 128). Verified equal in Figma and `npm run figma:checksum` after the last change. Nine component size tokens now alias density tokens (see [density-responsive-proposal.md](density-responsive-proposal.md)). Nodes:
 
 | What | Node |

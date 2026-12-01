@@ -42,9 +42,9 @@ const DENSITY_TOKENS = [
   ['density.control.padding-y.lg', 'Button Large vertical padding'],
   ['density.menu.item.min-height', 'Select options, Action Menu items'],
   ['density.menu.item.padding-y', 'Select option vertical padding'],
-  ['density.table.row.min-height', 'Data table rows (component not built yet)'],
+  ['density.table.row.min-height', 'Data Table header and rows'],
   ['density.list.item.min-height', 'List items (component not built yet)'],
-  ['density.card.padding', 'Card header, body and footer padding (component not built yet)'],
+  ['density.card.padding', 'Card header, body and footer padding'],
   ['density.card.gap', 'Gap inside a card'],
   ['density.form.gap', 'Between form fields'],
   ['density.form.label-gap', 'Label to field, field to helper text (Text Field, Select)'],
@@ -302,7 +302,8 @@ export function DensityResponsivePage() {
             ['Icon Button, Checkbox, Radio', 'Not yet', 'Icon Button is a fixed 40px in Figma and code; checkbox and radio targets stay 32px by design.', 'Rollout'],
             ['Logo Container', 'Never', 'Header 64px, link ≥ 44px, artwork limits and aspect ratio are protected; Compact never compresses the logo.', 'Exception by design'],
             ['Status labels, avatars, decorative marks', 'Never', 'Keep their dimensions so meaning and recognition don’t shift.', 'Exception by design'],
-            ['Card, Data Table', '—', 'Tokens exist (density/card/*, density/table/row/min-height); the components are being drafted in Figma for review.', 'Not built'],
+            ['Card', 'Yes', 'Header, body and footer padding (density/card/padding) and gaps (density/card/gap). Radius, borders, title styles fixed.', 'Built, Figma + code'],
+            ['Data Table', 'Yes', 'Header and row height (density/table/row/min-height); cell padding fixed. Narrow containers switch to stacked items.', 'Built, Figma + code'],
           ]}
         />
       </Section>

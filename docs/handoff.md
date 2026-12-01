@@ -8,6 +8,16 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### Card and Data Table, 1 Dec 2026
+
+Requested by Tony after the density pilot.
+
+- **Card:** already designed in Figma (`Components / Cards`, by another author). Built in code to that spec: `Card` with `appearance`, `Card.Header` (divider), `Card.Title` (size md | lg, heading level, description), `Card.HeaderActions`, `Card.Body`, `Card.Footer` (divider on by default). Synced its foundations: `radius/16`, `radius/large`, `color/border/on-raised`, Elevation/Raised.
+- **Data Table:** designed in Figma first (`Components / Tables`: Header cell, Cell, Actions cell, Header row, Row, Data Table, Stacked item, usage and review frames), then built: semantic table with caption, labelled scroll region, sortable headers with aria-sort, row header column, row actions, density row heights (exactly 32/48/64 with the divider inside the row), stacked items below 640px of container width, empty state. Not built: selection, pagination, inline editing, sticky columns.
+- **Foundations / Density & Responsive:** the Card and Data Table drafts are replaced by live instances.
+- **Verified:** `npm test` 22/22; browser suite 483/483 (30 Card, 23 Data Table checks new). Parity 392 / `0xf698e1c6` (see figma-sync.md for the in-progress tokens left out).
+- **Open:** Badge, Tooltip, Tab and Notification Center tokens appeared in Figma during this work and are not synced; the 1 Dec rollout list below still applies.
+
 ### Density & Responsive pilot, 1 Dec 2026
 
 Approved by Tony on 1 Dec 2026 "as recommended" (decisions D1–D7 in [density-responsive-proposal.md](density-responsive-proposal.md)). Branch `claude/practical-feynman-vi4cei`, stacked on PR #4. Values are provisional.
