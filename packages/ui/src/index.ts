@@ -14,6 +14,8 @@ export { Radio, RadioGroup } from './components/Radio/Radio';
 export type { RadioProps, RadioGroupProps } from './components/Radio/Radio';
 export { TextField } from './components/TextField/TextField';
 export type { TextFieldProps } from './components/TextField/TextField';
+export { Select } from './components/Select/Select';
+export type { SelectProps, SelectOption } from './components/Select/Select';
 export { ActionMenu, ActionMenuItem } from './components/ActionMenu/ActionMenu';
 export type { ActionMenuProps, ActionMenuItemProps } from './components/ActionMenu/ActionMenu';
 export { LogoContainer } from './components/LogoContainer/LogoContainer';

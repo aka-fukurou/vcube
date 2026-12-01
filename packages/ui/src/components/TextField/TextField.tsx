@@ -96,7 +96,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
           'has-[input:disabled]:border-text-field-disabled has-[input:disabled]:bg-text-field-disabled has-[input:disabled]:shadow-none has-[input:disabled]:hover:border-text-field-disabled',
         )}
       >
-        {leadingIcon ? <span aria-hidden className="inline-flex size-5 shrink-0 items-center justify-center text-text-field-icon">{leadingIcon}</span> : null}
+        {leadingIcon ? <span aria-hidden className="inline-flex size-5 shrink-0 items-center justify-center icon-text-field">{leadingIcon}</span> : null}
         <input
           ref={setRef}
           id={id}
@@ -114,7 +114,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
           )}
           {...rest}
         />
-        {trailingIcon ? <span aria-hidden className="inline-flex size-5 shrink-0 items-center justify-center text-text-field-icon group-data-[has-value]:group-focus-within:hidden">{trailingIcon}</span> : null}
+        {trailingIcon ? <span aria-hidden className="inline-flex size-5 shrink-0 items-center justify-center icon-text-field group-data-[has-value]:group-focus-within:hidden">{trailingIcon}</span> : null}
         {clearable && hasValue && !disabled ? (
           <button
             type="button"
@@ -122,7 +122,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
             data-vc-part="clear"
             onMouseDown={(e) => e.preventDefault()}
             onClick={clear}
-            className="hidden h-6 w-7 shrink-0 cursor-pointer items-center justify-center rounded-small text-text-field-icon focus-visible:focus-ring group-focus-within:inline-flex"
+            className="hidden h-6 w-7 shrink-0 cursor-pointer items-center justify-center rounded-small icon-text-field focus-visible:focus-ring group-focus-within:inline-flex"
           >
             <Glyph src={cancelIcon} width={20} height={20} size={20} />
           </button>
