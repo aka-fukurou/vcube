@@ -21,6 +21,8 @@ export type { MultiSelectProps, MultiSelectOption } from './components/MultiSele
 export { ActionMenu, ActionMenuItem } from './components/ActionMenu/ActionMenu';
 export type { ActionMenuProps, ActionMenuItemProps } from './components/ActionMenu/ActionMenu';
 export { Card } from './components/Card/Card';
+export { DataTable } from './components/DataTable/DataTable';
+export type { DataTableProps, DataTableColumn, DataTableSort, SortDirection } from './components/DataTable/DataTable';
 export type { CardProps, CardAppearance, CardHeaderProps, CardTitleProps, CardFooterProps } from './components/Card/Card';
 export { LogoContainer } from './components/LogoContainer/LogoContainer';
 export type { LogoContainerProps, HeaderLogoContainerProps, CardLogoContainerProps } from './components/LogoContainer/LogoContainer';

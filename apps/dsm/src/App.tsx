@@ -20,6 +20,7 @@ import { CheckboxPage } from './pages/CheckboxPage';
 import { RadioPage } from './pages/RadioPage';
 import { DensityResponsivePage } from './pages/DensityResponsivePage';
 import { CardPage } from './pages/CardPage';
+import { DataTablePage } from './pages/DataTablePage';
 
 /** Mirrors the Figma file: Foundations, then Component / Buttons, Forms, Menus and Branding. */
 const NAV = [
@@ -48,6 +49,7 @@ const NAV = [
   { group: 'Menus', items: [{ id: 'menus/action-menu', label: 'Action Menu' }] },
   { group: 'Branding', items: [{ id: 'branding/logo-container', label: 'Logo Container' }] },
   { group: 'Cards', items: [{ id: 'cards/card', label: 'Card' }] },
+  { group: 'Tables', items: [{ id: 'tables/data-table', label: 'Data Table' }] },
 ];
 
 const PAGES: Record<string, () => JSX.Element> = {
@@ -69,6 +71,7 @@ const PAGES: Record<string, () => JSX.Element> = {
   'menus/action-menu': ActionMenuPage,
   'branding/logo-container': LogoContainerPage,
   'cards/card': CardPage,
+  'tables/data-table': DataTablePage,
 };
 
 const TITLES: Record<string, string> = Object.fromEntries(NAV.flatMap((s) => s.items.map((i) => [i.id, i.label])));
