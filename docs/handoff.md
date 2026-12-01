@@ -77,8 +77,8 @@ Node IDs and collection IDs are in [figma-sync.md](figma-sync.md).
 | Check | Result | How |
 | --- | --- | --- |
 | Figma ↔ JSON parity | Matched at 357 variables, `0x79cc39f7`, after the 1 Dec sync (230 / `0x7701c773` on 30 Nov) | `npm run figma:checksum` + snippet in figma-sync.md |
-| Unit tests | 12/12 | `npm test`: tier rules, brand anchors, button trace ×4, bypass rejection, meaning hues not from brand, mapping rules, WCAG contrast of 37 pairings ×4 |
-| Browser suite | 208/208 on the production build (1 Dec). 129/129 on 30 Nov, also served under a `/vcube/` subpath | `npm run verify`: all 183 color tokens ×4 combos, Button states, keyboard, focus ring, nested scopes, 375/768/1440 px, console |
+| Unit tests | 14/14 | `npm test`: tier rules, brand anchors, button trace ×4, bypass rejection, meaning hues not from brand, mapping rules, WCAG contrast of 37 pairings ×4 |
+| Browser suite | 374/374 on the production build and also served under a `/vcube/` subpath (1 Dec). 129/129 on 30 Nov | `npm run verify`: all 183 color tokens ×4 combos, Button states, keyboard, focus ring, nested scopes, 375/768/1440 px, console |
 | Visual review | Screenshots reviewed by Claude | Not a substitute for Tony's review |
 | **Not verified** | — | Screen reader output, Windows forced-colors mode, Safari/Firefox, real dashboard data density |
 
