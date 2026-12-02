@@ -8,6 +8,25 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### Notification Button and Notification Center, 2 Dec 2026
+
+Figma first (Phase 1, approved by Tony on 2 Dec 2026 after two revision rounds), then code. Branch `claude/trusting-fermi-fz07u4`, stacked on `claude/practical-feynman-vi4cei` (PR #5).
+
+- **Figma:** pages `Components / Indicators` (`260:45`: Badge `260:68`, Tooltip `260:70`), `Components / Navigation` (`262:88`: Tabs/Tab `262:138`, Tabs `262:139`), Notification Button `263:344` on `Component / Buttons`, and `Patterns / Notifications` (`267:459`: Task item `267:733`, Update item `267:815`, Notification Center `268:1142`, prototype, examples board `275:1986`, documentation board `277:3643`).
+- **Tokens:** 25 component tokens (badge, tooltip, tab, notification-button, notification-center, notification-item) and the approved semantic token `color/status/danger/emphasis` (red/700 Light, red/300 Dark: the Attention badge measured 4.48:1 on red/600). Parity 418 / `0xbd67f886`, equal in Figma and code.
+- **Code:** `Badge` (+ `formatBadgeCount`), `Tooltip`, `Tabs` (`Tabs.List`, `Tabs.Tab`, `Tabs.Panel`), `NotificationButton` (+ `notificationButtonName`), `NotificationCenter` (+ `defaultNotificationTab`), `NotificationTaskItem`, `NotificationUpdateItem`. DSM pages: Buttons → Notification Button; Indicators → Badge, Tooltip; Navigation → Tabs; Patterns → Notification Center.
+- **Decided by Tony (1–2 Dec 2026):**
+  - the bell number is the total of **unread** notifications; the My tasks tab keeps a persistent count of **open** tasks; reading or "Mark all as read" never resolves a task
+  - badge on the button's top-right corner (covers a small arc of the focus ring; accepted); ringing bell when something is unread
+  - panel kept simple: no settings icon (deferred), no summary line, context hidden by default, "Mark all as read" in the header
+  - count unavailable → the dot (never a zero), name "Notifications, unread count unavailable"
+  - announce new Critical tasks while the panel is open (polite live region)
+  - Icon Button focus ring stays flush (no change); `color/status/danger/emphasis` approved
+  - Critical/High stay in the Notification Center; an in-context Banner for Critical items is **deferred**
+- **Verified:** `npm test` 22/22 (new contrast pairings for every new component in all four themes); browser suite (see Verification below) with 64 new checks: badge sizes and tokens, tooltip 1.4.13 behavior, tab keyboard model, button geometry and names, panel semantics, focus order and return, mark all as read, live announcements, error/loading/unavailable states, 375px modal sheet (inert background, focus containment).
+- **Not verified:** screen-reader output (VoiceOver, NVDA), forced-colors mode, Safari/Firefox, real touch devices.
+- **Known limits:** the Notification Button stays 40 × 40 on touch like Icon Button (no 44px floor); the Figma list max height (440) is capped further by the viewport in code; the DSM demo data is fictional.
+
 ### Card and Data Table, 1 Dec 2026
 
 Requested by Tony after the density pilot.
@@ -16,7 +35,7 @@ Requested by Tony after the density pilot.
 - **Data Table:** designed in Figma first (`Components / Tables`: Header cell, Cell, Actions cell, Header row, Row, Data Table, Stacked item, usage and review frames), then built: semantic table with caption, labelled scroll region, sortable headers with aria-sort, row header column, row actions, density row heights (exactly 32/48/64 with the divider inside the row), stacked items below 640px of container width, empty state. Not built: selection, pagination, inline editing, sticky columns.
 - **Foundations / Density & Responsive:** the Card and Data Table drafts are replaced by live instances.
 - **Verified:** `npm test` 22/22; browser suite 483/483 (30 Card, 23 Data Table checks new). Parity 392 / `0xf698e1c6` (see figma-sync.md for the in-progress tokens left out).
-- **Open:** Badge, Tooltip, Tab and Notification Center tokens appeared in Figma during this work and are not synced; the 1 Dec rollout list below still applies.
+- **Open:** the 1 Dec rollout list below still applies. (The Badge, Tooltip, Tab and Notification tokens that appeared during this work were synced on 2 Dec with their components.)
 
 ### Density & Responsive pilot, 1 Dec 2026
 
