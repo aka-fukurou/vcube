@@ -21,6 +21,8 @@ import { RadioPage } from './pages/RadioPage';
 import { DensityResponsivePage } from './pages/DensityResponsivePage';
 import { CardPage } from './pages/CardPage';
 import { DataTablePage } from './pages/DataTablePage';
+import { BadgePage, TabsPage, TooltipPage } from './pages/IndicatorPages';
+import { NotificationButtonPage, NotificationCenterPage } from './pages/NotificationPages';
 
 /** Mirrors the Figma file: Foundations, then Component / Buttons, Forms, Menus and Branding. */
 const NAV = [
@@ -35,7 +37,7 @@ const NAV = [
       { id: 'foundations/themes', label: 'Themes' },
     ],
   },
-  { group: 'Buttons', items: [{ id: 'buttons/button', label: 'Button' }, { id: 'buttons/icon-button', label: 'Icon Button' }, { id: 'buttons/text-button', label: 'Text Button' }] },
+  { group: 'Buttons', items: [{ id: 'buttons/button', label: 'Button' }, { id: 'buttons/icon-button', label: 'Icon Button' }, { id: 'buttons/text-button', label: 'Text Button' }, { id: 'buttons/notification-button', label: 'Notification Button' }] },
   {
     group: 'Forms',
     items: [
@@ -50,6 +52,9 @@ const NAV = [
   { group: 'Branding', items: [{ id: 'branding/logo-container', label: 'Logo Container' }] },
   { group: 'Cards', items: [{ id: 'cards/card', label: 'Card' }] },
   { group: 'Tables', items: [{ id: 'tables/data-table', label: 'Data Table' }] },
+  { group: 'Indicators', items: [{ id: 'indicators/badge', label: 'Badge' }, { id: 'indicators/tooltip', label: 'Tooltip' }] },
+  { group: 'Navigation', items: [{ id: 'navigation/tabs', label: 'Tabs' }] },
+  { group: 'Patterns', items: [{ id: 'patterns/notifications', label: 'Notification Center' }] },
 ];
 
 const PAGES: Record<string, () => JSX.Element> = {
@@ -72,6 +77,11 @@ const PAGES: Record<string, () => JSX.Element> = {
   'branding/logo-container': LogoContainerPage,
   'cards/card': CardPage,
   'tables/data-table': DataTablePage,
+  'buttons/notification-button': NotificationButtonPage,
+  'indicators/badge': BadgePage,
+  'indicators/tooltip': TooltipPage,
+  'navigation/tabs': TabsPage,
+  'patterns/notifications': NotificationCenterPage,
 };
 
 const TITLES: Record<string, string> = Object.fromEntries(NAV.flatMap((s) => s.items.map((i) => [i.id, i.label])));
