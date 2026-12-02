@@ -1,5 +1,5 @@
 {
-  "$description": "Tier 3. Colors alias semantic tokens (one documented exception: logo-container.backing.background aliases color.white). Sizes are raw px dimensions. Covers Button, Icon Button, Text Button, Action Menu, Logo Container and the form controls in Figma.",
+  "$description": "Tier 3. Colors alias semantic tokens (one documented exception: logo-container.backing.background aliases color.white). Sizes are raw px dimensions. Covers Button, Icon Button, Text Button, Action Menu, Logo Container and the form controls in Figma, plus Badge, Tooltip, Tabs and the Notification Button / Notification Center pattern.",
   "$extensions": {
     "vcube": {
       "tier": "component",
@@ -680,6 +680,138 @@
         "$type": "color",
         "$value": "{color.text.secondary}"
       }
+    }
+  },
+  "badge": {
+    "accent": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.action.primary.background}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.action.primary.text}"
+      }
+    },
+    "attention": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.status.danger.emphasis}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.on-action}"
+      }
+    },
+    "cutout": {
+      "$type": "color",
+      "$value": "{color.surface.default}"
+    },
+    "neutral": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.status.neutral.icon}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.on-action}"
+      }
+    },
+    "size": {
+      "count": {
+        "$type": "dimension",
+        "$value": "18px"
+      },
+      "dot": {
+        "$type": "dimension",
+        "$value": "8px"
+      }
+    }
+  },
+  "notification-button": {
+    "background": {
+      "expanded": {
+        "$type": "color",
+        "$value": "{color.surface.selected}"
+      }
+    },
+    "foreground": {
+      "expanded": {
+        "$type": "color",
+        "$value": "{color.action.secondary.text}"
+      }
+    }
+  },
+  "notification-center": {
+    "background": {
+      "$type": "color",
+      "$value": "{color.surface.raised}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.subtle}"
+    },
+    "list": {
+      "max-height": {
+        "$type": "dimension",
+        "$value": "440px"
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "400px"
+    }
+  },
+  "notification-item": {
+    "background": {
+      "hover": {
+        "$type": "color",
+        "$value": "{color.surface.subtle}"
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.focus.ring}"
+    }
+  },
+  "tab": {
+    "background": {
+      "hover": {
+        "$type": "color",
+        "$value": "{color.surface.subtle}"
+      }
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{color.border.subtle}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.focus.ring}"
+    },
+    "indicator": {
+      "$type": "color",
+      "$value": "{color.action.primary.background}"
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.text.secondary}"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      }
+    }
+  },
+  "tooltip": {
+    "background": {
+      "$type": "color",
+      "$value": "{color.text.primary}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.surface.default}"
     }
   }
 }

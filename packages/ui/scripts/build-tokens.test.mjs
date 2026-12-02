@@ -90,7 +90,7 @@ test('semantic pairings meet WCAG contrast in all four combinations', () => {
   assert.deepEqual(failures, []);
 });
 
-// ---------- Component tier (synced from Figma 1 Dec 2026: 128 component tokens)
+// ---------- Component tier (synced from Figma 1 Dec 2026: 128 component tokens; 153 with Badge, Tooltip, Tabs and Notifications, 2 Dec 2026)
 
 test('component tokens: colors alias semantic tokens, sizes are raw px or density aliases, one named primitive exception', () => {
   const aliasOfPrimitive = [];
@@ -105,7 +105,7 @@ test('component tokens: colors alias semantic tokens, sizes are raw px or densit
   }
   assert.deepEqual(aliasOfPrimitive, ['logo-container.backing.background']);
   assert.deepEqual([...COMPONENT_PRIMITIVE_ALIASES], ['logo-container.backing.background']);
-  assert.equal(t.component.size, 128);
+  assert.equal(t.component.size, 153);
 });
 
 test('a component color that aliases a primitive outside the exception list is rejected', () => {
@@ -225,6 +225,30 @@ const COMPONENT_PAIRS = [
   ['radio.selected.background.default', SURFACE, 3],
   ['radio.dot.default', 'radio.selected.background.default', 3],
   ['radio-group.error.icon', SURFACE, 3],
+  // Badge (text inside the filled badge; the filled body against the surfaces it sits on)
+  ['badge.neutral.text', 'badge.neutral.background', 4.5],
+  ['badge.accent.text', 'badge.accent.background', 4.5],
+  ['badge.attention.text', 'badge.attention.background', 4.5],
+  ...['badge.neutral.background', 'badge.accent.background', 'badge.attention.background'].flatMap((b) => [[b, SURFACE, 3], [b, 'color.canvas.default', 3], [b, 'notification-center.background', 3]]),
+  // Tooltip
+  ['tooltip.text', 'tooltip.background', 4.5],
+  ['tooltip.background', 'color.canvas.default', 3],
+  // Tabs (inside the Notification Center surface and on a page surface)
+  ...[SURFACE, 'notification-center.background'].flatMap((bg) => [
+    ['tab.text.default', bg, 4.5], ['tab.text.selected', bg, 4.5], ['tab.indicator', bg, 3], ['tab.focus', bg, 3],
+  ]),
+  ['tab.text.default', 'tab.background.hover', 4.5],
+  ['tab.text.selected', 'tab.background.hover', 4.5],
+  // Notification Button (expanded: brand-tinted fill)
+  ['notification-button.foreground.expanded', 'notification-button.background.expanded', 3],
+  ['button.focus.ring', 'notification-button.background.expanded', 3],
+  // Notification Center items (rest and hover)
+  ...['notification-center.background', 'notification-item.background.hover'].flatMap((bg) => [
+    ['color.text.primary', bg, 4.5], ['color.text.secondary', bg, 4.5], ['color.status.danger.text', bg, 4.5], ['color.status.warning.text', bg, 4.5],
+    ['color.feedback.error.text', bg, 4.5], ['color.status.danger.icon', bg, 3], ['color.status.warning.icon', bg, 3], ['color.feedback.error.icon', bg, 3],
+    ['notification-item.focus', bg, 3], ['text-button.text.default', bg, 4.5],
+  ]),
+  ['color.status.info.text', 'color.status.info.background', 4.5],
 ];
 
 test('every component pairing meets WCAG contrast in all four combinations', () => {
