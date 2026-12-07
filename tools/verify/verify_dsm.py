@@ -132,7 +132,7 @@ with sync_playwright() as p:
     # 5. Layout: narrow and wide, no page-level horizontal overflow
     for w in [320, 375, 390, 768, 1024, 1440]:
         page.set_viewport_size({'width': w, 'height': 900})
-        for route in ['overview', 'status', 'foundations/colors', 'foundations/typography', 'foundations/spacing-shape', 'foundations/themes', 'buttons/button', 'buttons/icon-button', 'buttons/text-button', 'forms/text-field', 'forms/select', 'forms/multi-select', 'forms/checkbox', 'forms/radio', 'menus/action-menu', 'branding/logo-container']:
+        for route in ['overview', 'status', 'foundations/colors', 'foundations/typography', 'foundations/spacing-shape', 'foundations/themes', 'buttons/button', 'buttons/icon-button', 'buttons/text-button', 'forms/text-field', 'forms/select', 'forms/multi-select', 'forms/checkbox', 'forms/radio', 'menus/action-menu', 'branding/logo-container', 'navigation/left-navigation']:
             page.goto(BASE + '#/' + route); page.wait_for_timeout(200)
             ov = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
             check(f'no horizontal page overflow at {w}px on {route}', ov <= 0, f'overflow {ov}px')
@@ -195,7 +195,7 @@ with sync_playwright() as p:
     page.set_viewport_size({'width': 1440, 'height': 900}); page.goto(BASE + '#/overview'); page.wait_for_timeout(300)
     nav = page.get_by_role('navigation', name='Manual')
     links = [a.inner_text() for a in nav.get_by_role('link').all()]
-    check('sidebar links follow the Figma pages', links == ['Overview', 'Figma sync status', 'Colors', 'Typography', 'Spacing & shape', 'Density & Responsive', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Notification Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'Action Menu', 'Logo Container', 'Card', 'Data Table', 'Badge', 'Tooltip', 'Tabs', 'Notification Center'], str(links))
+    check('sidebar links follow the Figma pages', links == ['Overview', 'Figma sync status', 'Colors', 'Typography', 'Spacing & shape', 'Density & Responsive', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Notification Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'Action Menu', 'Logo Container', 'Card', 'Data Table', 'Badge', 'Tooltip', 'Left Navigation', 'Tabs', 'Notification Center'], str(links))
     heads = [e.inner_text() for e in nav.locator('p').all()]
     check('sidebar groups: Foundations, Buttons, Forms, Menus, Branding, Cards, Tables, Indicators, Navigation, Patterns', heads == ['Foundations', 'Buttons', 'Forms', 'Menus', 'Branding', 'Cards', 'Tables', 'Indicators', 'Navigation', 'Patterns'], str(heads))
 
@@ -353,6 +353,8 @@ with sync_playwright() as p:
     table_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS)
     import notification_checks
     notification_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
+    import navigation_checks
+    navigation_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
 
     # density, responsive and touch targets (changes the stored density, so it runs last and resets to Comfortable)
     import density_checks

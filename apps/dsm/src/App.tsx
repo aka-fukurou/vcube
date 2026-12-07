@@ -23,6 +23,7 @@ import { CardPage } from './pages/CardPage';
 import { DataTablePage } from './pages/DataTablePage';
 import { BadgePage, TabsPage, TooltipPage } from './pages/IndicatorPages';
 import { NotificationButtonPage, NotificationCenterPage } from './pages/NotificationPages';
+import { LeftNavigationPage } from './pages/LeftNavigationPage';
 
 /** Mirrors the Figma file: Foundations, then Component / Buttons, Forms, Menus and Branding. */
 const NAV = [
@@ -53,7 +54,7 @@ const NAV = [
   { group: 'Cards', items: [{ id: 'cards/card', label: 'Card' }] },
   { group: 'Tables', items: [{ id: 'tables/data-table', label: 'Data Table' }] },
   { group: 'Indicators', items: [{ id: 'indicators/badge', label: 'Badge' }, { id: 'indicators/tooltip', label: 'Tooltip' }] },
-  { group: 'Navigation', items: [{ id: 'navigation/tabs', label: 'Tabs' }] },
+  { group: 'Navigation', items: [{ id: 'navigation/left-navigation', label: 'Left Navigation' }, { id: 'navigation/tabs', label: 'Tabs' }] },
   { group: 'Patterns', items: [{ id: 'patterns/notifications', label: 'Notification Center' }] },
 ];
 
@@ -80,6 +81,7 @@ const PAGES: Record<string, () => JSX.Element> = {
   'buttons/notification-button': NotificationButtonPage,
   'indicators/badge': BadgePage,
   'indicators/tooltip': TooltipPage,
+  'navigation/left-navigation': LeftNavigationPage,
   'navigation/tabs': TabsPage,
   'patterns/notifications': NotificationCenterPage,
 };
