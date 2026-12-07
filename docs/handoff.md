@@ -8,6 +8,23 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### Left Navigation, 7 Dec 2026
+
+Seven-phase project (discovery → IA → visual exploration → component engineering → validation → documentation → implementation), each phase approved by Tony; Phase 6 approved and Phase 7 started on 7 Dec 2026. Phase reports and the decision log are in [docs/navigation/](navigation/). Branch `claude/funny-cannon-kkeh2w`, stacked on `claude/trusting-fermi-fz07u4`.
+
+- **Figma:** `Components / Navigation` (`262:88`), section Left Navigation `782:571`: Rail Item `743:10564`, Page Item `743:10617`, Rail `749:10802`, Pages Panel `749:10803`, Left Navigation `749:11114` (Pages = Shown / Hidden / None), Powered by `777:2815`, Drawer Row `781:15357`, Menu Button `781:15430`. Validation boards `766:12059`; documentation in `_Documentation Framework`, section `792:30792` (five horizontal chapters).
+- **Tokens:** 23 `left-nav/*` component tokens, the semantic `color/surface/selected-hover` (brand/100 Light, brand/900 Dark) and two density tokens `density/table/cell/padding-x|-y` that were already in Figma. Text style **Label/Status strong** (Label/Status at 600). Parity 444 / `0xc489bc32`, equal in Figma and code. `Label/Control Large` exists in Figma from other work and is **not** synced.
+- **Code:** `LeftNavigation` (rail + Pages panel + mobile drawer), `RailItem`, `PageItem`, `DrawerRow`, `MenuButton`, `NavigationDrawer`, `PoweredBy`. DSM page Navigation → Left Navigation.
+- **Decided by Tony (Phases 2–6):**
+  - B1 rail + contextual Pages panel; Direction 2A (the current rail tab joins the panel); panel heading Heading/Group 14/20
+  - Global Dashboard, Internal Exchange and External Exchange stay separate destinations; route links only (no tab or menu roles)
+  - desktop (1024 px and up) shows the panel by default; tablet (768–1023 px) docks it like desktop, hidden by default, never as an overlay; below 768 px a modal drawer from a Menu Button
+  - the optional 3 px accent edge was tried and removed from the rail tab, the current page and the Drawer Row
+  - Powered by uses the light wordmark in Dark mode; Powered by is shown at 70 %
+- **Verified:** `npm test` 23/23 (contrast for every left-nav pairing in all four themes, Label/Status strong); browser suite 30 new checks: geometry, landmarks and `aria-current`, label weights, token fills and contrast tables in four themes, inset focus ring, Tab order, Hide/Show pages disclosure and focus, Pages = None, the 767/768/1023/1024 breakpoints, docked tablet panel, drawer modality (inert page, scroll lock, focus on the current page, Tab containment, Escape and focus return, link closes, resize closes), no overflow from 320 to 1440 px.
+- **Not verified:** screen-reader output (VoiceOver, NVDA), forced-colors mode, Safari/Firefox, real touch devices.
+- **Known limits:** the current rail tab is 1.08:1 against the rail (accepted at Gate 4: weight, icon color and the join carry the state); the unused `left-nav/*/item/indicator` tokens stay (Gate 6 left open, default no action); the library is not published.
+
 ### Notification Button and Notification Center, 2 Dec 2026
 
 Figma first (Phase 1, approved by Tony on 2 Dec 2026 after two revision rounds), then code. Branch `claude/trusting-fermi-fz07u4`, stacked on `claude/practical-feynman-vi4cei` (PR #5).

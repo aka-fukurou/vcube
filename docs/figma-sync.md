@@ -33,11 +33,15 @@ Pages: Cover, Foundations, Component / Buttons, Components / Branding, Component
 | Semantic | `VariableCollectionId:7:182` | Light (`7:3`), Dark (`7:4`) | 81 |
 | Component | `VariableCollectionId:7:259` | Value (`7:5`) | 153 |
 
-Text styles (13): Title/Page (Bold 36/47), Title/Page Compact (Semi Bold 24/32), Heading/Section, Heading/Group, Body/Reading, Body/Compact, Label/Control, Label/Control underline, Label/Status, Data/Value, Data/Value strong, Data/Metric, Meta/Default. Effect styles: Elevation/Overlay, Elevation/Modal, Focus/Ring.
+Text styles (14 in code): Title/Page (Bold 36/47), Title/Page Compact (Semi Bold 24/32), Heading/Section, Heading/Group, Body/Reading, Body/Compact, Label/Control, Label/Control underline, Label/Status, Label/Status strong, Data/Value, Data/Value strong, Data/Metric, Meta/Default. Effect styles: Elevation/Overlay, Elevation/Modal, Focus/Ring.
 
 Every variable carries web code syntax `var(--vc-…)`. Color primitives and the Brand collection are hidden from publishing and have no scopes. The library is **not published** yet.
 
 ## Last sync
+
+**7 Dec 2026, Left Navigation**, Figma → code, baseline `{"count":444,"fnv":"0xc489bc32"}`: Semantic 84 (+`color/surface/selected-hover`), Density 21 (+`density/table/cell/padding-x`, `-y`, already in Figma), Component 176 (+23 `left-nav/*`). Text style Label/Status strong added to code; `Label/Control Large` (Figma only, from other work) is not synced. Verified equal in Figma and `npm run figma:checksum`. Nodes: section Left Navigation `782:571` on `Components / Navigation` (Rail Item `743:10564`, Page Item `743:10617`, Rail `749:10802`, Pages Panel `749:10803`, Left Navigation `749:11114`, Powered by `777:2815`, Drawer Row `781:15357`, Menu Button `781:15430`).
+
+Previous baselines:
 
 **2 Dec 2026, Notification Button and Notification Center**, Figma → code, baseline `{"count":418,"fnv":"0xbd67f886"}`: Semantic 81 (+`color/status/danger/emphasis`), Component 153 (+25: `badge/*`, `tooltip/*`, `tab/*`, `notification-button/*`, `notification-center/*`, `notification-item/*`). Verified equal in Figma and `npm run figma:checksum`. Nodes:
 
@@ -47,8 +51,6 @@ Every variable carries web code syntax `var(--vc-…)`. Color primitives and the
 | Page `Components / Navigation`: Tabs/Tab, Tabs | `262:88` (`262:138`, `262:139`) |
 | Notification Button (page `Component / Buttons`) | `263:344` |
 | Page `Patterns / Notifications`: Task item, Update item, Notification Center, prototype, examples, documentation | `267:459` (`267:733`, `267:815`, `268:1142`, `272:660`, `275:1986`, `277:3643`) |
-
-Previous baselines:
 
 **1 Dec 2026, Card and Data Table**, Figma → code, baseline `{"count":392,"fnv":"0xf698e1c6"}`: the density pilot plus `radius/16`, `radius/large`, `color/border/on-raised` (used by Card) and the effect style Elevation/Raised (`shadow-raised`). Verified equal in Figma and `npm run figma:checksum`.
 
