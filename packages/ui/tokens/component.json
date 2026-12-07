@@ -813,5 +813,121 @@
       "$type": "color",
       "$value": "{color.surface.default}"
     }
+  },
+  "left-nav": {
+    "rail": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.canvas.default}"
+      },
+      "item": {
+        "background": {
+          "current": {
+            "$type": "color",
+            "$value": "{color.surface.default}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.surface.subtle}"
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{color.surface.selected-hover}"
+          }
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{color.focus.ring}"
+        },
+        "icon": {
+          "current": {
+            "$type": "color",
+            "$value": "{color.brand.strong}"
+          },
+          "default": {
+            "$type": "color",
+            "$value": "{color.text.secondary}"
+          }
+        },
+        "indicator": {
+          "$type": "color",
+          "$value": "{color.brand.accent}"
+        },
+        "text": {
+          "current": {
+            "$type": "color",
+            "$value": "{color.text.primary}"
+          },
+          "default": {
+            "$type": "color",
+            "$value": "{color.text.secondary}"
+          }
+        }
+      }
+    },
+    "panel": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.surface.default}"
+      },
+      "item": {
+        "background": {
+          "current": {
+            "$type": "color",
+            "$value": "{color.surface.selected}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.surface.subtle}"
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{color.surface.selected-hover}"
+          }
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{color.focus.ring}"
+        },
+        "indicator": {
+          "$type": "color",
+          "$value": "{color.brand.accent}"
+        },
+        "text": {
+          "current": {
+            "$type": "color",
+            "$value": "{color.text.primary}"
+          },
+          "default": {
+            "$type": "color",
+            "$value": "{color.text.primary}"
+          }
+        }
+      },
+      "powered-by": {
+        "wordmark": {
+          "$type": "color",
+          "$value": "{color.brand.strong}"
+        },
+        "wordmark-secondary": {
+          "$type": "color",
+          "$value": "{color.text.secondary}"
+        }
+      },
+      "title": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "toggle": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.border.subtle}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.text.secondary}"
+        }
+      }
+    }
   }
 }
