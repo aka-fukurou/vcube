@@ -39,6 +39,10 @@ Every variable carries web code syntax `var(--vc-…)`. Color primitives and the
 
 ## Last sync
 
+**7 Dec 2026, Avatar**, Figma → code, baseline `{"count":452,"fnv":"0x76e8e538"}`: Semantic 92 (+8 `color/identity/{teal,violet,magenta,forest}/{background,text}`). Nothing else changed in variables; the Avatar components bind existing tokens. Text style `Label/Control Large` (18/24, 500) is now synced as `type.label.control-large` (it binds existing primitives). Verified equal in Figma and `npm run figma:checksum`. Nodes: page `Components / Avatar` `840:45` (Avatar `840:136`, Avatar/Identity `841:81`, Avatar/Group `841:136`), Avatar Button `844:1691` on `Components / Buttons`, Data Table/Cell content/Person `845:79959` on `Components / Tables`, Select/Option `95:734` and Multi-select/Option `455:56281` (Show avatar), Action Menu/Surface `168:1573` (Show identity header). Documentation `859:33530`, decision log `824:32845` (both in `_Documentation Framework`, section 14).
+
+Previous baselines:
+
 **7 Dec 2026, Left Navigation**, Figma → code, baseline `{"count":444,"fnv":"0xc489bc32"}`: Semantic 84 (+`color/surface/selected-hover`), Density 21 (+`density/table/cell/padding-x`, `-y`, already in Figma), Component 176 (+23 `left-nav/*`). Text style Label/Status strong added to code; `Label/Control Large` (Figma only, from other work) is not synced. Verified equal in Figma and `npm run figma:checksum`. Nodes: section Left Navigation `782:571` on `Components / Navigation` (Rail Item `743:10564`, Page Item `743:10617`, Rail `749:10802`, Pages Panel `749:10803`, Left Navigation `749:11114`, Powered by `777:2815`, Drawer Row `781:15357`, Menu Button `781:15430`).
 
 Previous baselines:

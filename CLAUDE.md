@@ -60,9 +60,9 @@ npm run verify           # browser suite against the preview (needs Python Playw
 ```
 packages/ui/tokens/           token source (DTCG JSON), provisional
 packages/ui/scripts/          build-tokens.mjs, tests, figma-checksum.mjs
-packages/ui/src/              Button, IconButton, TextButton, ActionMenu, LogoContainer, TextField, Select, MultiSelect, Checkbox, Radio, Card, DataTable, Badge, Tooltip, Tabs, NotificationButton, NotificationCenter, LeftNavigation (RailItem, PageItem, DrawerRow, MenuButton, NavigationDrawer, PoweredBy), ThemeScope, DensityScope, styles.css; generated/ is build output
+packages/ui/src/              Button, IconButton, TextButton, ActionMenu, LogoContainer, TextField, Select, MultiSelect, Checkbox, Radio, Card, DataTable, Badge, Tooltip, Tabs, NotificationButton, NotificationCenter, Avatar (AvatarGroup, AvatarIdentity, AvatarButton, PersonCell), LeftNavigation (RailItem, PageItem, DrawerRow, MenuButton, NavigationDrawer, PoweredBy), ThemeScope, DensityScope, styles.css; generated/ is build output
 apps/dsm/                     Design System Manual (Vite + React)
 tools/verify/                 Playwright browser verification
-docs/                         handoff.md, navigation/ (Left Navigation phases and decision log), tokens.md, figma-sync.md, deploy.md, audit-2026-12-01.md, density-responsive-proposal.md, figma-snapshots/
+docs/                         handoff.md, navigation/ (Left Navigation phases and decision log), avatar/ (Avatar phases and decision log), tokens.md, figma-sync.md, deploy.md, audit-2026-12-01.md, density-responsive-proposal.md, figma-snapshots/
 .github/workflows/dsm.yml     validate on PR, deploy DSM to GitHub Pages from main
 ```
