@@ -17,6 +17,7 @@ import { cx } from '../../utils/cx';
 import { portalScopeAttributes } from '../../theme/portalScope';
 import { useAnchoredPosition } from '../../utils/useAnchoredPosition';
 import { ErrorRow, HelperRow, RequiredMark } from '../shared/FieldParts';
+import { Avatar, type AvatarProps } from '../Avatar/Avatar';
 
 /*
  * Select (Figma "Component / Forms → Select"): a single-selection field for choosing one value from a short,
@@ -44,7 +45,17 @@ import { ErrorRow, HelperRow, RequiredMark } from '../shared/FieldParts';
  * Highlighted (2 px inset ring + subtle fill, keyboard active descendant) and Selected (tint + check, the
  * committed value) are independent: they can be on different rows or on the same row.
  */
-export interface SelectOption { value: string; label: string; disabled?: boolean }
+export interface SelectOption {
+  value: string;
+  label: string;
+  disabled?: boolean;
+  /**
+   * Figma "Show avatar" (Select/Option): a leading X-small Avatar, for user and assignee pickers. Custom popup only
+   * (a native list cannot draw it). The label is the person's visible name, so the avatar is decorative. Do not set
+   * `name` or `size` here: they come from the option.
+   */
+  avatar?: Omit<AvatarProps, 'name' | 'size' | 'decorative'>;
+}
 
 export interface SelectProps {
   /** Visible label and accessible name. */
@@ -300,6 +311,7 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
                       onClick={() => { if (o.disabled) return; commit(o.value); closeList(); trigger.current?.focus(); }}
                       className={optionClass}
                     >
+                      {o.avatar ? <Avatar {...o.avatar} name={o.label} size="xs" decorative /> : null}
                       <span className="min-w-0 flex-1 wrap-anywhere">{o.label}</span>
                       <span aria-hidden className="inline-flex size-5 shrink-0 items-center justify-center text-select-option-check">
                         {o.value === current ? <Glyph src={checkIcon} width={17.59} height={13.41} size={20} /> : null}

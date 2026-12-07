@@ -139,6 +139,23 @@
           }
         }
       },
+      "control-large": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.18}",
+          "lineHeight": "{font.line-height.24}",
+          "fontWeight": "{font.weight.500}",
+          "letterSpacing": "0px"
+        },
+        "$description": "Initials in the Large (48) Avatar. Label/Control at 18/24.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Label/Control Large",
+            "tabularNumbers": false
+          }
+        }
+      },
       "status": {
         "$type": "typography",
         "$value": {

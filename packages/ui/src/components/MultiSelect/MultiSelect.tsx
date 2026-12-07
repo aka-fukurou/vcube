@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { Avatar, type AvatarProps } from '../Avatar/Avatar';
 import cancelIcon from '../../assets/cancel.svg';
 import checkIcon from '../../assets/check.svg';
 import { Glyph } from '../../utils/Glyph';
@@ -46,7 +47,16 @@ import { TextButton } from '../TextButton/TextButton';
  *    clears only the query and keeps focus in the search field
  *  - result counts and the no-results message are announced from polite live regions
  */
-export interface MultiSelectOption { value: string; label: string; disabled?: boolean }
+export interface MultiSelectOption {
+  value: string;
+  label: string;
+  disabled?: boolean;
+  /**
+   * Figma "Show avatar" (Multi-select/Option): an X-small Avatar between the checkbox and the label, for user pickers.
+   * The label is the person's visible name, so the avatar is decorative. Do not set `name` or `size` here.
+   */
+  avatar?: Omit<AvatarProps, 'name' | 'size' | 'decorative'>;
+}
 
 export interface MultiSelectProps {
   label: string;
@@ -310,6 +320,7 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(funct
                           <Glyph src={checkIcon} width={17.59} height={13.41} size={16} className="invisible text-checkbox-mark group-aria-selected/opt:visible group-aria-disabled/opt:text-checkbox-mark-disabled" />
                         </span>
                       </span>
+                      {o.avatar ? <span className="shrink-0 pt-1"><Avatar {...o.avatar} name={o.label} size="xs" decorative /></span> : null}
                       <span className="min-w-0 flex-1 pt-1 wrap-anywhere">{o.label}</span>
                     </li>
                   );

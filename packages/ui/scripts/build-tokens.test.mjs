@@ -396,3 +396,62 @@ test('generated CSS: one block per density, component tier re-declared on densit
   assert.match(css, /@media \(min-width: 48rem\)/);
   assert.match(css, /@media \(min-width: 64rem\)/);
 });
+
+// ---------- Avatar (Figma "Components / Avatar", synced 7 Dec 2026: 8 semantic color/identity/* tokens; parity 452 / 0x76e8e538)
+
+const IDENTITY_HUES = ['teal', 'violet', 'magenta', 'forest'];
+
+test('identity tint tokens alias hue primitives only, and never the brand slot (they must not change with the brand)', () => {
+  for (const mode of ['light', 'dark']) {
+    for (const h of IDENTITY_HUES) {
+      for (const part of ['background', 'text']) {
+        const tok = t.semantic[mode].get(`color.identity.${h}.${part}`);
+        assert.ok(tok, `color.identity.${h}.${part} (${mode})`);
+        assert.match(tok.value, new RegExp(`^\\{color\\.${h}\\.\\d+\\}$`), `${h}.${part} ${mode}`);
+      }
+    }
+  }
+  const vcube = COMBOS.filter((c) => c.brand === 'vcube');
+  const custom = COMBOS.filter((c) => c.brand === 'custom');
+  for (const [a, b] of vcube.map((c, i) => [c, custom[i]])) {
+    for (const h of IDENTITY_HUES) for (const part of ['background', 'text']) {
+      assert.equal(resolve(t, `color.identity.${h}.${part}`, a).value, resolve(t, `color.identity.${h}.${part}`, b).value, `${h}.${part} differs by brand`);
+    }
+  }
+});
+
+test('Avatar pairings meet WCAG contrast in all four combinations', () => {
+  const pairs = [
+    ...IDENTITY_HUES.map((h) => [`color.identity.${h}.text`, `color.identity.${h}.background`, 4.5]),
+    // Neutral initials and the person icon (icon is a 3:1 graphic, held to the text bar)
+    ['color.text.secondary', 'color.surface.subtle', 4.5],
+    // AI avatar: sparkle icon and the text label on the info tint
+    ['color.status.info.icon', 'color.status.info.background', 3],
+    ['color.status.info.text', 'color.status.info.background', 4.5],
+    // Avatar Button: name and role on the pressed / hover fill, focus ring on the fills it can sit on
+    ['color.text.primary', 'color.surface.subtle', 4.5],
+    ['color.text.secondary', 'color.surface.subtle', 4.5],
+    ['color.text.primary', 'notification-button.background.expanded', 4.5],
+    ['color.text.secondary', 'notification-button.background.expanded', 4.5],
+    ['color.border.strong', 'color.surface.subtle', 3],
+    ['button.focus.ring', 'color.surface.default', 3],
+    ['button.focus.ring', 'color.surface.subtle', 3],
+  ];
+  const failures = [];
+  for (const c of COMBOS) {
+    for (const [fg, bg, min] of pairs) {
+      const r = ratio(resolve(t, fg, c).value, resolve(t, bg, c).value);
+      if (r < min) failures.push(`${c.brand}-${c.appearance}: ${fg} on ${bg} = ${r.toFixed(2)} < ${min}`);
+    }
+  }
+  assert.deepEqual(failures, []);
+});
+
+test('Avatar utilities exist for every tint and the Large initials style is synced from Figma', () => {
+  const have = new Set();
+  for (const [p] of t.semantic.light) for (const u of utilitiesFor(p, 'semantic')) have.add(u.name);
+  for (const h of IDENTITY_HUES) for (const u of [`bg-identity-${h}`, `text-identity-${h}`]) assert.ok(have.has(u), u);
+  const l = t.typography.get('type.label.control-large');
+  assert.equal(l.extensions.figmaTextStyle, 'Label/Control Large');
+  assert.deepEqual([l.value.fontSize, l.value.lineHeight, l.value.fontWeight], ['{font.size.18}', '{font.line-height.24}', '{font.weight.500}']);
+});
