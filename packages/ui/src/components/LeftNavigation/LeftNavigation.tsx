@@ -149,10 +149,10 @@ export function LeftNavigation(props: LeftNavigationProps) {
 
   return (
     <>
-      <div data-vc-component="left-navigation" data-pages={pages ? (shown ? 'shown' : 'hidden') : 'none'} className={cx('flex h-full pr-3 max-md:hidden', className)}>
-        <nav aria-label={text.navigation} className="flex h-full w-20 shrink-0 flex-col gap-1 overflow-x-hidden overflow-y-auto bg-left-nav-rail pt-2 pb-1">
+      <div data-vc-component="left-navigation" data-pages={pages ? (shown ? 'shown' : 'hidden') : 'none'} className={cx('flex h-full max-md:hidden', pages && shown && 'pr-3', className)}>
+        <nav aria-label={text.navigation} className="flex h-full w-24 shrink-0 flex-col gap-1 overflow-x-hidden overflow-y-auto bg-left-nav-rail pt-2 pb-1">
           {pages && !shown ? (
-            <div className="flex h-10 w-20 shrink-0 items-center justify-center">
+            <div className="flex h-10 w-24 shrink-0 items-center justify-center">
               <IconButton
                 ref={showButton}
                 aria-label={text.showPages}

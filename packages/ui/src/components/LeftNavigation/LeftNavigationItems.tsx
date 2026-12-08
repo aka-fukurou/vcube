@@ -15,8 +15,8 @@ import { Badge } from '../Badge/Badge';
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children'>;
 
 /* ---------------------------------------------------------------------------------------------------------- */
-/* Rail Item (743:10564): 80 × 64. A 72 × 64 tab (radius/container), icon 24 over a Label/Status label.          */
-/* Current: the tab grows to 76 and meets the rail edge, radius/large on the left, Label/Status strong, with     */
+/* Rail Item (743:10564): 96 × 64. An 88 × 64 tab (radius/container), icon 24 over a Label/Status label.          */
+/* Current: the tab grows to 92 and meets the rail edge, radius/large on the left, Label/Status strong, with     */
 /* two 12 × 12 inverse corners so it joins the Pages panel.                                                      */
 /* ---------------------------------------------------------------------------------------------------------- */
 export interface RailItemProps extends LinkProps {
@@ -39,7 +39,7 @@ export const RailItem = forwardRef<HTMLAnchorElement, RailItemProps>(function Ra
 ) {
   const isCurrent = current !== false;
   return (
-    <li className="relative flex h-16 w-20 shrink-0 pl-1" data-vc-component="left-nav-rail-item" data-current={isCurrent || undefined}>
+    <li className="relative flex h-16 w-24 shrink-0 pl-1" data-vc-component="left-nav-rail-item" data-current={isCurrent || undefined}>
       <a
         ref={ref}
         href={href}
@@ -49,8 +49,8 @@ export const RailItem = forwardRef<HTMLAnchorElement, RailItemProps>(function Ra
           'flex h-16 cursor-pointer flex-col items-center justify-center gap-1 no-underline select-none',
           'transition-colors duration-100 focus-visible:focus-ring-inset focus-visible:outline-left-nav-rail-item',
           isCurrent
-            ? 'w-19 rounded-l-large pr-1 bg-left-nav-rail-item-current'
-            : 'w-18 rounded-container hover:bg-left-nav-rail-item-hover active:bg-left-nav-rail-item-pressed',
+            ? 'w-23 rounded-l-large pr-1 bg-left-nav-rail-item-current'
+            : 'w-22 rounded-container hover:bg-left-nav-rail-item-hover active:bg-left-nav-rail-item-pressed',
           className,
         )}
         {...rest}

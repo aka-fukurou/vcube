@@ -89,13 +89,13 @@ export function LeftNavigationPage() {
       <Section title="Parts" intro="Every part is a link or a plain button. Current items change both weight and background; color is never the only signal.">
         <div className="grid gap-4 @min-[56rem]:grid-cols-2 [&>*]:min-w-0">
           <Card className="flex gap-6 bg-canvas" data-testid="ln-parts-rail">
-            <ul className="m-0 flex w-20 list-none flex-col gap-1 bg-left-nav-rail p-0 py-4">
+            <ul className="m-0 flex w-24 list-none flex-col gap-1 bg-left-nav-rail p-0 py-4">
               <RailItem href={ROUTE} icon={DASHBOARD} label="Dashboard" tabIndex={-1} />
               <RailItem href={ROUTE} icon={PUBLIC} label="External" name="External Exchange" current="true" tabIndex={-1} />
               <RailItem href={ROUTE} icon={BAR} label="Analytics" tabIndex={-1} />
             </ul>
             <div className="flex flex-col justify-center gap-2 type-body-compact">
-              <p><strong>Rail Item</strong>: 80 × 64. The current tab reaches the rail edge and joins the Pages panel.</p>
+              <p><strong>Rail Item</strong>: 96 × 64. The current tab reaches the rail edge and joins the Pages panel.</p>
               <p><strong>Menu Button</strong>: 44 × 44, below 768 px only.</p>
               <MenuButton expanded={false} tabIndex={-1} />
             </div>
@@ -183,7 +183,7 @@ const menu = useRef<HTMLButtonElement>(null);
           'Landmarks: the rail is <nav aria-label="Main">; the panel is <nav aria-label="External Exchange pages">. Items are links in lists. No tab, tablist or menu roles.',
           'The current page has aria-current="page". Its destination in the rail has aria-current="true" (the page itself is in the panel). Shortened rail labels keep the full name: “Internal” is announced as “Internal Exchange”.',
           'Tab moves through the rail, then the panel. Enter follows a link; Enter or Space toggles Show/Hide pages and the drawer rows.',
-          'Targets: rail items are 72 × 64; page items are at least density/menu/item/min-height and never below input/target/min-size (44 px with a coarse pointer).',
+          'Targets: rail items are 96 × 64 (the tab inside is 88 × 64); page items are at least density/menu/item/min-height and never below input/target/min-size (44 px with a coarse pointer).',
           'Focus is a 2 px outline inside the item (focus-ring-inset), so it is not clipped by the rail and survives forced-colors mode.',
           'Still to check by a person: screen-reader output (VoiceOver, NVDA), forced-colors mode, real touch devices.',
         ]} />

@@ -25,3 +25,6 @@ Local draft (not committed). Moves into the project documentation framework (`do
 | 7 Dec 2026 | 5 | Accent edge removed from Rail Item, Page Item and Drawer Row; M1 accepted risk | **Approved** by Tony |
 | 7 Dec 2026 | 6 | Gate 5 closed. Documentation built as Extended doc `792:30793` in `_Documentation Framework` (section `792:30792`); masters stay on Components / Navigation until cleanup | Waiting for Gate 6 |
 | 7 Dec 2026 | 6 | Left Navigation doc re-laid out as five horizontal chapter columns (was one long page), per Tony | Done |
+| 8 Dec 2026 | Rail width | Rail width audit (rail-width-audit.md): Tony chose the **96 px rail** and accepted that Page header actions wrap below the title at 768 px. Selected-tab centring rule not adopted (width only) | **Approved** by Tony (Phase 2, Phase 3) |
+| 8 Dec 2026 | Rail width | Figma: Rail Item 96 (tab 88 / 92, corners at x 84), Rail 96, Left Navigation Shown 332 / Hidden 96 / None 96; Page Template Desktop and Tablet re-pointed to the local Left Navigation set; 12 doc strings updated. Library not published | **Approved** by Tony (Phase 3) |
+| 8 Dec 2026 | Rail width | Code: rail items w-24 (tab w-22, current w-23); the 12 px gap after the rail now applies only with the Pages panel shown (Figma has none for Hidden / None). Checks 582/582 | Waiting for Phase 4 approval |

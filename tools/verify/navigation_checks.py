@@ -38,8 +38,8 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
           roles: document.querySelectorAll(q.nav + ' [role=tab], ' + q.nav + ' [role=tablist], ' + q.nav + ' [role=menu], ' + q.nav + ' [role=menuitem]').length,
           last: items[items.length - 1].getBoundingClientRect().bottom, railBottom: r.getBoundingClientRect().bottom }; }""",
         {'nav': nav, 'rail': rail, 'panel': panel})
-    check('Left Navigation 1440: rail 80 px + Pages panel 224 px, shown by default (Pages = Shown)', s['pages'] == 'shown' and s['rail'] == 80 and s['panel'] == 224 and not s['hidden'], str(s))
-    check('Left Navigation: Rail Item 80 × 64, tab 72 × 64; the current tab is 76 wide and reaches the rail edge', s['item'] == [80, 64] and s['tab'] == [72, 64] and s['curTab'] == [76, 64], str([s['item'], s['tab'], s['curTab']]))
+    check('Left Navigation 1440: rail 96 px + Pages panel 224 px, shown by default (Pages = Shown)', s['pages'] == 'shown' and s['rail'] == 96 and s['panel'] == 224 and not s['hidden'], str(s))
+    check('Left Navigation: Rail Item 96 × 64, tab 88 × 64; the current tab is 92 wide and reaches the rail edge', s['item'] == [96, 64] and s['tab'] == [88, 64] and s['curTab'] == [92, 64], str([s['item'], s['tab'], s['curTab']]))
     check('Left Navigation: landmarks "Main" and "External Exchange pages"; no tab, tablist or menu roles', s['railName'] == 'Main' and s['panelName'] == 'External Exchange pages' and s['roles'] == 0, str(s))
     check('Left Navigation: current page aria-current="page"; its destination in the rail aria-current="true"', s['pageCur'] == [['Orders', 'page']] and s['curLabel'] == 'External' and s['curAria'] == 'true', str([s['pageCur'], s['curAria']]))
     check('Left Navigation: shortened rail labels keep the full name (Internal → "Internal Exchange"); Settings pinned to the bottom',
@@ -100,6 +100,13 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
                     p && !p.hidden ? Math.round(ws.getBoundingClientRect().left - p.getBoundingClientRect().right) : null]; }""", {'nav': nav, 'panel': panel})
     check('Breakpoints: panel shown from 1024 px, docked and hidden from 768 to 1023 px, drawer below 768 px (Menu Button only there)',
           res[1024][:2] == ['shown', False] and res[1023][:2] == ['hidden', False] and res[900][:2] == ['hidden', False] and res[768][:2] == ['hidden', False] and res[767][:2] == ['off', True], str(res))
+    # Rail width 96 px on both sides of each breakpoint; with the panel hidden there is no gap (Figma Pages = Hidden)
+    edge = {}
+    for w in (768, 1023, 1024):
+        go(w)
+        edge[w] = page.evaluate("(q) => { const r = document.querySelector(q.rail).getBoundingClientRect(), ws = document.querySelector('[data-testid=ln-workspace]').getBoundingClientRect(), p = document.querySelector(q.panel);\n            return [Math.round(r.width), p && !p.hidden ? Math.round(ws.left - p.getBoundingClientRect().right) : Math.round(ws.left - r.right)]; }", {'rail': rail, 'panel': panel})
+    check('Rail is 96 px wide at 768, 1023 and 1024 px; panel hidden: the workspace touches the rail (0 gap); panel shown: 12 px gap',
+          edge[768] == [96, 0] and edge[1023] == [96, 0] and edge[1024] == [96, 12], str(edge))
     go(900)
     page.get_by_role('button', name='Show pages').click(); page.wait_for_timeout(150)
     gap = page.evaluate("(q) => { const ws = document.querySelector('[data-testid=ln-workspace]').getBoundingClientRect(), p = document.querySelector(q).getBoundingClientRect(); return [Math.round(ws.left - p.right), ws.left >= p.right]; }", panel)
