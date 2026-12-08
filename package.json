@@ -1,0 +1,13 @@
+{
+  "name": "vcube",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VantageCube page template: consistent navigation, header and flexible content area.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node scripts/build.mjs && node tests/e2e.mjs"
+  },
+  "license": "UNLICENSED"
+}

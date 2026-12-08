@@ -1,0 +1,252 @@
+/*
+ * VCube design tokens for the page template.
+ * Source: VCube Design System (Figma file 1OLnZ429JTxcZNLf3Ch1U9), variable collections
+ * Primitives, Semantic (Light / Dark), Responsive, Density and Input.
+ * Names follow the Figma variable names with "/" replaced by "-".
+ */
+:root {
+  /* Primitives: space (px / 4) and radius */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-full: 9999px;
+
+  /* Typography (Inter). Style names from the Figma text styles. */
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --type-title-page-size: 36px;          --type-title-page-line: 47px;
+  --type-title-compact-size: 24px;       --type-title-compact-line: 32px;
+  --type-heading-section-size: 18px;     --type-heading-section-line: 24px;
+  --type-heading-group-size: 14px;       --type-heading-group-line: 20px;
+  --type-body-reading-size: 16px;        --type-body-reading-line: 24px;
+  --type-body-compact-size: 14px;        --type-body-compact-line: 20px;
+  --type-label-control-size: 14px;       --type-label-control-line: 20px;
+  --type-label-status-size: 12px;        --type-label-status-line: 16px;
+  --type-meta-size: 12px;                --type-meta-line: 16px;
+
+  /* Responsive (Desktop mode values). Breakpoints are used literally in media queries:
+     Tablet 768, Desktop 1024, Wide 1440. Container max width 1440. */
+  --responsive-grid-margin: 32px;
+  --responsive-grid-gutter: 24px;
+  --responsive-container-max-width: 1440px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-wide: 1440px;
+
+  /* Input: pointer targets. Touch mode is applied under pointer: coarse and below 768. */
+  --input-target-min-size: 24px;
+
+  /* Density: Comfortable (default) */
+  --density-control-height-sm: 32px;
+  --density-control-height-md: 40px;
+  --density-control-height-lg: 48px;
+  --density-control-padding-x-sm: 12px;
+  --density-control-padding-x-md: 16px;
+  --density-table-row-min-height: 48px;
+  --density-table-cell-padding-x: 12px;
+  --density-table-cell-padding-y: 12px;
+  --density-card-padding: 16px;
+  --density-card-gap: 12px;
+  --density-layout-component-gap: 12px;
+  --density-layout-section-gap: 24px;
+
+  /* Layout constants for the page template */
+  --header-height: 64px;
+  --shell-gap: 16px;          /* gap between the header and the navigation / workspace (D14) */
+  --shell-margin: 16px;       /* right and bottom margin around the workspace */
+  --rail-width: 80px;
+  --pages-panel-width: 224px;
+  --nav-to-workspace-gap: 12px;
+  --border-width-default: 1px;
+  --border-width-strong: 2px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Semantic colours: Light */
+  color-scheme: light;
+  --color-canvas-default: #f2f7fe;
+  --color-surface-default: #ffffff;
+  --color-surface-subtle: #e5edf7;
+  --color-surface-raised: #ffffff;
+  --color-surface-selected: #f2f7ff;
+  --color-surface-selected-hover: #dce9ff;
+  --color-text-primary: #1d2a3a;
+  --color-text-secondary: #576980;
+  --color-text-disabled: #93a7c0;
+  --color-text-link: #0258d5;
+  --color-text-on-action: #ffffff;
+  --color-border-subtle: #cdd9e8;
+  --color-border-default: #7189a7;
+  --color-border-strong: #46576c;
+  --color-border-on-raised: #cdd9e8;
+  --color-action-primary-background: #0258d5;
+  --color-action-primary-background-hover: #0047ac;
+  --color-action-primary-background-pressed: #003784;
+  --color-action-primary-text: #ffffff;
+  --color-action-secondary-text: #0258d5;
+  --color-action-secondary-border: #0258d5;
+  --color-action-ghost-background-hover: #e5edf7;
+  --color-action-ghost-background-pressed: #cdd9e8;
+  --color-action-ghost-text-hover: #1d2a3a;
+  --color-focus-ring: #1574fe;
+  --color-status-info-background: #f2f7ff;
+  --color-status-info-text: #003784;
+  --color-status-info-border: #0258d5;
+  --color-status-success-background: #f2f9f1;
+  --color-status-success-text: #003b18;
+  --color-status-success-border: #005a28;
+  --color-status-warning-background: #fff6e4;
+  --color-status-warning-text: #684000;
+  --color-status-warning-border: #ac7600;
+  --color-status-danger-background: #fff4f1;
+  --color-status-danger-text: #900e00;
+  --color-status-danger-border: #cd4c36;
+  --elevation-shadow-ambient: #0f141c1f;
+  --elevation-shadow-key: #0f141c29;
+  --scrim: rgb(0 0 0 / 0.45);
+}
+
+/* Semantic colours: Dark. Applied by [data-theme="dark"], or by the system setting
+   when no explicit theme is set. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas-default: #0d1825;
+  --color-surface-default: #1d2a3a;
+  --color-surface-subtle: #2e3c4e;
+  --color-surface-raised: #2e3c4e;
+  --color-surface-selected: #00153a;
+  --color-surface-selected-hover: #00255b;
+  --color-text-primary: #f2f7fe;
+  --color-text-secondary: #b7c6d9;
+  --color-text-disabled: #576980;
+  --color-text-link: #9bc2ff;
+  --color-text-on-action: #0d1825;
+  --color-border-subtle: #2e3c4e;
+  --color-border-default: #7189a7;
+  --color-border-strong: #b7c6d9;
+  --color-border-on-raised: #46576c;
+  --color-action-primary-background: #9bc2ff;
+  --color-action-primary-background-hover: #bdd7ff;
+  --color-action-primary-background-pressed: #dce9ff;
+  --color-action-primary-text: #0d1825;
+  --color-action-secondary-text: #9bc2ff;
+  --color-action-secondary-border: #9bc2ff;
+  --color-action-ghost-background-hover: #cdd9e8;
+  --color-action-ghost-background-pressed: #f2f7fe;
+  --color-focus-ring: #9bc2ff;
+  --color-status-info-background: #00153a;
+  --color-status-info-text: #bdd7ff;
+  --color-status-info-border: #609dff;
+  --color-status-success-background: #001e09;
+  --color-status-success-text: #a1cea6;
+  --color-status-success-border: #6db27b;
+  --color-status-warning-background: #261100;
+  --color-status-warning-text: #ffe2a9;
+  --color-status-warning-border: #fbc02d;
+  --color-status-danger-background: #340100;
+  --color-status-danger-text: #fdd0c3;
+  --color-status-danger-border: #eb9580;
+  /* Much darker shadow so it reads against the dark canvas (D14) */
+  --elevation-shadow-ambient: #000000d9;
+  --elevation-shadow-key: #000000;
+  --scrim: rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+    --color-canvas-default: #0d1825;
+    --color-surface-default: #1d2a3a;
+    --color-surface-subtle: #2e3c4e;
+    --color-surface-raised: #2e3c4e;
+    --color-surface-selected: #00153a;
+    --color-surface-selected-hover: #00255b;
+    --color-text-primary: #f2f7fe;
+    --color-text-secondary: #b7c6d9;
+    --color-text-disabled: #576980;
+    --color-text-link: #9bc2ff;
+    --color-text-on-action: #0d1825;
+    --color-border-subtle: #2e3c4e;
+    --color-border-default: #7189a7;
+    --color-border-strong: #b7c6d9;
+    --color-border-on-raised: #46576c;
+    --color-action-primary-background: #9bc2ff;
+    --color-action-primary-background-hover: #bdd7ff;
+    --color-action-primary-background-pressed: #dce9ff;
+    --color-action-primary-text: #0d1825;
+    --color-action-secondary-text: #9bc2ff;
+    --color-action-secondary-border: #9bc2ff;
+    --color-action-ghost-background-hover: #cdd9e8;
+    --color-action-ghost-background-pressed: #f2f7fe;
+    --color-focus-ring: #9bc2ff;
+    --color-status-info-background: #00153a;
+    --color-status-info-text: #bdd7ff;
+    --color-status-info-border: #609dff;
+    --color-status-success-background: #001e09;
+    --color-status-success-text: #a1cea6;
+    --color-status-success-border: #6db27b;
+    --color-status-warning-background: #261100;
+    --color-status-warning-text: #ffe2a9;
+    --color-status-warning-border: #fbc02d;
+    --color-status-danger-background: #340100;
+    --color-status-danger-text: #fdd0c3;
+    --color-status-danger-border: #eb9580;
+    --elevation-shadow-ambient: #000000d9;
+    --elevation-shadow-key: #000000;
+    --scrim: rgb(0 0 0 / 0.6);
+  }
+}
+
+/* Density modes */
+:root[data-density="compact"] {
+  --density-control-height-sm: 28px;
+  --density-control-height-md: 32px;
+  --density-control-height-lg: 40px;
+  --density-control-padding-x-sm: 8px;
+  --density-control-padding-x-md: 12px;
+  --density-table-row-min-height: 32px;
+  --density-table-cell-padding-x: 8px;
+  --density-table-cell-padding-y: 4px;
+  --density-card-padding: 12px;
+  --density-card-gap: 8px;
+  --density-layout-component-gap: 8px;
+  --density-layout-section-gap: 16px;
+}
+:root[data-density="spacious"] {
+  --density-control-height-sm: 40px;
+  --density-control-height-md: 48px;
+  --density-control-height-lg: 56px;
+  --density-control-padding-x-sm: 16px;
+  --density-control-padding-x-md: 20px;
+  --density-table-row-min-height: 64px;
+  --density-table-cell-padding-x: 16px;
+  --density-table-cell-padding-y: 16px;
+  --density-card-padding: 24px;
+  --density-card-gap: 16px;
+  --density-layout-component-gap: 16px;
+  --density-layout-section-gap: 32px;
+}
+
+/* Responsive modes: Tablet and Mobile margins and gutters */
+@media (max-width: 1023.98px) {
+  :root { --responsive-grid-margin: 24px; --responsive-grid-gutter: 24px; }
+}
+@media (max-width: 767.98px) {
+  :root { --responsive-grid-margin: 16px; --responsive-grid-gutter: 16px; --header-height: 64px; }
+}
+
+/* Input: Touch mode. Driven by the input device, not only by width. */
+@media (pointer: coarse), (max-width: 767.98px) {
+  :root { --input-target-min-size: 44px; }
+}
