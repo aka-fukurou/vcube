@@ -19,6 +19,11 @@ const COMPONENTS: Row[] = [
   { name: 'Multi-select', figma: 'Component / Forms', node: '136:3471', repo: 'packages/ui/src/components/MultiSelect', status: 'Built this sync', note: 'Reuses the Select tokens plus multi-select/list/max-height.' },
   { name: 'Checkbox', figma: 'Component / Forms', node: '120:2217', repo: 'packages/ui/src/components/Checkbox', status: 'Built this sync', note: `Unchecked, checked, indeterminate. ${tokenCount('checkbox.')} tokens.` },
   { name: 'Radio and Radio Group', figma: 'Component / Forms', node: '123:2757', repo: 'packages/ui/src/components/Radio', status: 'Built this sync', note: `${tokenCount('radio.') + tokenCount('radio-group.')} tokens.` },
+  { name: 'Badge', figma: 'Components / Indicators', node: '260:68', repo: 'packages/ui/src/components/Badge', status: 'Built this sync', note: `Dot or Count; Neutral, Accent, Attention; cutout. ${tokenCount('badge.')} tokens.` },
+  { name: 'Tooltip', figma: 'Components / Indicators', node: '260:70', repo: 'packages/ui/src/components/Tooltip', status: 'Built this sync', note: `Hover and focus label (WCAG 1.4.13). ${tokenCount('tooltip.')} tokens.` },
+  { name: 'Tabs', figma: 'Components / Navigation', node: '262:139', repo: 'packages/ui/src/components/Tabs', status: 'Built this sync', note: `Tab list, tab with optional count, panel. ${tokenCount('tab.')} tokens.` },
+  { name: 'Notification Button', figma: 'Component / Buttons', node: '263:344', repo: 'packages/ui/src/components/NotificationButton', status: 'Built this sync', note: `Unread count badge, dot when unavailable. ${tokenCount('notification-button.')} tokens.` },
+  { name: 'Notification Center', figma: 'Patterns / Notifications', node: '268:1142', repo: 'packages/ui/src/components/NotificationCenter', status: 'Built this sync', note: `Task and Update items, five content states, mobile sheet. ${tokenCount('notification-center.') + tokenCount('notification-item.')} tokens.` },
 ];
 
 function StatusBadge({ s }: { s: Status }) {

@@ -19,7 +19,7 @@ Figma is the design source of truth for token **values**. The JSON in `packages/
 
 The earlier QA specimens (`8:46`) and verification results (`16:45`) are no longer in the file.
 
-Pages: Cover, Foundations, Component / Buttons, Components / Branding, Component / Forms, Components / Menus, _Foundations QA. The DSM navigation mirrors the component pages (Buttons, Forms, Menus, Branding).
+Pages: Cover, Foundations, Component / Buttons, Components / Branding, Component / Forms, Components / Menus, Components / Cards, Components / Tables, Components / Indicators, Components / Navigation, Patterns / Notifications, _Foundations QA. The DSM navigation mirrors the component pages (Buttons, Forms, Menus, Branding, Cards, Tables, Indicators, Navigation, Patterns).
 
 ### Variable collections
 
@@ -30,8 +30,8 @@ Pages: Cover, Foundations, Component / Buttons, Components / Branding, Component
 | Input | `VariableCollectionId:188:78` | Pointer (default), Touch | 1 |
 | Primitives | `VariableCollectionId:7:45` | Value (`7:0`) | 138 (matches code; includes the unused `color/magenta/*` ramp, kept on purpose as an alternative test brand) |
 | Brand | `VariableCollectionId:7:170` | VCube (`7:1`), Custom (`7:2`) | 11 |
-| Semantic | `VariableCollectionId:7:182` | Light (`7:3`), Dark (`7:4`) | 80 |
-| Component | `VariableCollectionId:7:259` | Value (`7:5`) | 128 |
+| Semantic | `VariableCollectionId:7:182` | Light (`7:3`), Dark (`7:4`) | 81 |
+| Component | `VariableCollectionId:7:259` | Value (`7:5`) | 153 |
 
 Text styles (13): Title/Page (Bold 36/47), Title/Page Compact (Semi Bold 24/32), Heading/Section, Heading/Group, Body/Reading, Body/Compact, Label/Control, Label/Control underline, Label/Status, Data/Value, Data/Value strong, Data/Metric, Meta/Default. Effect styles: Elevation/Overlay, Elevation/Modal, Focus/Ring.
 
@@ -39,11 +39,22 @@ Every variable carries web code syntax `var(--vc-…)`. Color primitives and the
 
 ## Last sync
 
+**2 Dec 2026, Notification Button and Notification Center**, Figma → code, baseline `{"count":418,"fnv":"0xbd67f886"}`: Semantic 81 (+`color/status/danger/emphasis`), Component 153 (+25: `badge/*`, `tooltip/*`, `tab/*`, `notification-button/*`, `notification-center/*`, `notification-item/*`). Verified equal in Figma and `npm run figma:checksum`. Nodes:
+
+| What | Node |
+| --- | --- |
+| Page `Components / Indicators`: Badge, Tooltip | `260:45` (sets `260:68`, `260:70`) |
+| Page `Components / Navigation`: Tabs/Tab, Tabs | `262:88` (`262:138`, `262:139`) |
+| Notification Button (page `Component / Buttons`) | `263:344` |
+| Page `Patterns / Notifications`: Task item, Update item, Notification Center, prototype, examples, documentation | `267:459` (`267:733`, `267:815`, `268:1142`, `272:660`, `275:1986`, `277:3643`) |
+
+Previous baselines:
+
 **1 Dec 2026, Card and Data Table**, Figma → code, baseline `{"count":392,"fnv":"0xf698e1c6"}`: the density pilot plus `radius/16`, `radius/large`, `color/border/on-raised` (used by Card) and the effect style Elevation/Raised (`shadow-raised`). Verified equal in Figma and `npm run figma:checksum`.
 
 - **Card** was designed in Figma by another author (page `Components / Cards` `207:45`, set `215:80`, Card/Header `233:1347`, Card/Footer `211:62`); code follows it, API as written in its description.
 - **Data Table** was built in Figma for this change (page `Components / Tables` `262:45`: Header cell `262:75`, Cell `262:80`, Actions cell `262:81`, Header row `263:350`, Row `264:117`, Data Table `264:118`, Stacked item `264:236`, usage `267:816`, review `267:835`). It binds semantic and density variables directly, like Card, so it adds no variables.
-- **Not synced on purpose:** while this was being built, someone added Badge, Tooltip, Tab and Notification Center tokens to the Component collection (23+ variables). They belong to work in progress elsewhere; the next sync should pick them up with their components. Until then, Figma's checksum differs from `npm run figma:checksum` by exactly those variables.
+- **Not synced on purpose (then):** Badge, Tooltip, Tab and Notification Center tokens were in progress elsewhere; synced on 2 Dec 2026 (above).
 
 Previous baselines:
 

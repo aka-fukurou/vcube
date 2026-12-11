@@ -280,6 +280,11 @@
         "icon": {
           "$type": "color",
           "$value": "{color.red.300}"
+        },
+        "emphasis": {
+          "$type": "color",
+          "$value": "{color.red.300}",
+          "$description": "Strong danger fill for small filled indicators that carry text (Badge Attention). red/600 measured 4.48:1 with white text."
         }
       }
     },
