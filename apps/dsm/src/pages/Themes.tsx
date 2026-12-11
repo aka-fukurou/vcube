@@ -28,7 +28,7 @@ export function Themes() {
   const bg = byPath.get('button.primary.background.default')!;
   return (
     <>
-      <PageHeader title="Themes" intro="Brand and appearance are independent. The same specimen and the same library Button in all four combinations at once, each inside a ThemeScope; the header controls switch the rest of the manual." />
+      <PageHeader title="Themes" intro="Brand and appearance are independent. The same specimen and the same library Button in all four combinations at once, each inside a ThemeScope; the top bar controls switch the rest of the manual." />
       <Section title="Four combinations">
         <div className="grid gap-4 @min-[56rem]:grid-cols-2 @min-[90rem]:grid-cols-4">
           {COMBOS.map((c) => (
@@ -50,7 +50,7 @@ export function Themes() {
         </div>
       </Section>
       <Section title="Trace: primary button background" intro="Component → semantic → brand slot → primitive, from the token source. The last column is read back from the library Button rendered in each panel above.">
-        <div className="overflow-x-auto rounded-container border border-subtle">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[56rem] border-collapse text-left">
             <thead className="bg-surface-subtle">
               <tr>{['Combination', 'Component', 'Semantic', 'Brand slot', 'Primitive', 'Token value', 'Browser applies'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr>

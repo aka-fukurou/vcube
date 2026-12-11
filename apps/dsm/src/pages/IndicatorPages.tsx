@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Badge, IconButton, Tabs, Tooltip, type BadgeAppearance } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, Segmented, TokenTable, Toggle } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 import starIcon from '../assets/star.svg';
 
 /* ---------------------------------------------------------------- Badge */
@@ -14,13 +14,13 @@ export function BadgePage() {
     <>
       <PageHeader title="Badge" intro={<>A small, non-interactive indicator attached to another element. Mirrors <FigmaLink node="260:68">Components / Indicators → Badge</FigmaLink>. It is hidden from assistive technology: the element it belongs to must say the same thing in its accessible name.</>} />
       <Section title="Try it">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-40 items-center justify-center" data-testid="badge-demo">
             <Badge type={type} appearance={appearance} count={count} cutout={cutout} />
           </Card>
           <Card className="flex flex-col gap-3">
-            <Segmented label="Type" value={type} options={[{ value: 'count', label: 'Count' }, { value: 'dot', label: 'Dot' }]} onChange={setType} labelAlways />
-            <Segmented label="Appearance" value={appearance} options={[{ value: 'neutral', label: 'Neutral' }, { value: 'accent', label: 'Accent' }, { value: 'attention', label: 'Attention' }]} onChange={setAppearance} labelAlways />
+            <OptionSelect label="Type" value={type} options={[{ value: 'count', label: 'Count' }, { value: 'dot', label: 'Dot' }]} onChange={setType} />
+            <OptionSelect label="Appearance" value={appearance} options={[{ value: 'neutral', label: 'Neutral' }, { value: 'accent', label: 'Accent' }, { value: 'attention', label: 'Attention' }]} onChange={setAppearance} />
             <label className="flex flex-col gap-1">
               <span className="type-label-control">Count</span>
               <input type="number" min={0} value={count} onChange={(e) => setCount(Number(e.target.value))} className="h-9 rounded-control border border-default bg-surface px-3 type-body-compact text-primary focus-visible:focus-ring" />

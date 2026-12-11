@@ -24,16 +24,20 @@ const COMPONENTS: Row[] = [
   { name: 'Tabs', figma: 'Components / Navigation', node: '262:139', repo: 'packages/ui/src/components/Tabs', status: 'Built this sync', note: `Tab list, tab with optional count, panel. ${tokenCount('tab.')} tokens.` },
   { name: 'Notification Button', figma: 'Component / Buttons', node: '263:344', repo: 'packages/ui/src/components/NotificationButton', status: 'Built this sync', note: `Unread count badge, dot when unavailable. ${tokenCount('notification-button.')} tokens.` },
   { name: 'Notification Center', figma: 'Patterns / Notifications', node: '268:1142', repo: 'packages/ui/src/components/NotificationCenter', status: 'Built this sync', note: `Task and Update items, five content states, mobile sheet. ${tokenCount('notification-center.') + tokenCount('notification-item.')} tokens.` },
+  { name: 'Card', figma: 'Components / Cards', node: '215:80', repo: 'packages/ui/src/components/Card', status: 'In code', note: 'Outlined and Elevated, with Header, Title, Header actions, Body and Footer. Synced radius/16, radius/large, color/border/on-raised and Elevation/Raised.' },
+  { name: 'Data Table', figma: 'Components / Tables', node: '264:118', repo: 'packages/ui/src/components/DataTable', status: 'In code', note: 'Semantic table, density rows, stacked items below 640 px of container width. Not built: selection, pagination, inline editing, sticky columns.' },
+  { name: 'Left Navigation', figma: 'Components / Navigation', node: '749:11114', repo: 'packages/ui/src/components/LeftNavigation', status: 'In code', note: `Rail, Pages panel and mobile drawer; 96 px rail. ${tokenCount('left-nav.')} tokens.` },
+  { name: 'Avatar', figma: 'Components / Avatar', node: '840:45', repo: 'packages/ui/src/components/Avatar', status: 'In code', note: 'Avatar, Group, Identity, Avatar Button and Person cell. 8 semantic color/identity tokens and the Label/Control Large text style.' },
 ];
 
-function StatusBadge({ s }: { s: Status }) {
+function SyncBadge({ s }: { s: Status }) {
   const cls = s === 'Built this sync' ? 'border-status-info bg-status-info text-status-info' : 'border-status-success bg-status-success text-status-success';
   return <span className={`inline-flex items-center rounded-pill border px-2 py-0.5 type-label-status ${cls}`}>{s}</span>;
 }
 
 function ComponentTable({ rows }: { rows: Row[] }) {
   return (
-    <div className="overflow-x-auto rounded-container border border-subtle">
+    <div className="relative overflow-x-auto rounded-container border border-subtle">
       <table className="w-full min-w-[52rem] border-collapse text-left">
         <thead className="bg-surface-subtle"><tr>{['Component', 'Figma', 'Code', 'Status', 'Notes'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
         <tbody>
@@ -42,7 +46,7 @@ function ComponentTable({ rows }: { rows: Row[] }) {
               <th scope="row" className="px-3 py-2 text-left type-heading-group">{r.name}</th>
               <td className="px-3 py-2 type-body-compact"><FigmaLink node={r.node}>{r.figma}</FigmaLink></td>
               <td className="px-3 py-2 type-data-value wrap-anywhere">{r.repo}</td>
-              <td className="px-3 py-2"><StatusBadge s={r.status} /></td>
+              <td className="px-3 py-2"><SyncBadge s={r.status} /></td>
               <td className="px-3 py-2 type-body-compact">{r.note}</td>
             </tr>
           ))}
@@ -55,16 +59,39 @@ function ComponentTable({ rows }: { rows: Row[] }) {
 export function SyncStatusPage() {
   return (
     <>
-      <PageHeader title="Figma sync status" intro={<>What exists in the <a className="rounded-small text-link underline underline-offset-2 focus-visible:focus-ring" href="https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=3-107" target="_blank" rel="noreferrer">V2 Figma file</a> and where each piece stands in code, as of 1 Dec 2026. Figma is the authority for values and component properties.</>} />
+      <PageHeader title="Figma sync status" intro={<>What exists in the <a className="rounded-small text-link underline underline-offset-2 focus-visible:focus-ring" href="https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=3-107" target="_blank" rel="noreferrer">V2 Figma file</a> and where each piece stands in code, as of 7 Dec 2026. Figma is the authority for values and component properties.</>} />
       <Section title="Components">
         <ComponentTable rows={COMPONENTS} />
       </Section>
-      <Section title="Foundations">
+      <Section title="Foundations" intro="Parity is a count and a hash of every variable, computed the same way in Figma and in code (npm run figma:checksum).">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
+          <table className="w-full min-w-[36rem] border-collapse text-left">
+            <thead className="bg-surface-subtle"><tr>{['Sync', 'Variables', 'Checksum'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
+            <tbody>
+              {[
+                ['30 Nov 2026, foundations', '230', '0x7701c773'],
+                ['1 Dec 2026, components', '357', '0x79cc39f7'],
+                ['1 Dec 2026, density and responsive', '389', '0xe69089c7'],
+                ['1 Dec 2026, Card and Data Table', '392', '0xf698e1c6'],
+                ['2 Dec 2026, Notifications', '418', '0xbd67f886'],
+                ['7 Dec 2026, Left Navigation', '444', '0xc489bc32'],
+                ['7 Dec 2026, Avatar (current baseline)', '452', '0x76e8e538'],
+              ].map((r) => (
+                <tr key={r[0]} className="border-t border-subtle bg-surface">
+                  <th scope="row" className="px-3 py-2 text-left type-heading-group">{r[0]}</th>
+                  <td className="px-3 py-2 type-data-value">{r[1]}</td>
+                  <td className="px-3 py-2 type-data-value">{r[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <Card>
           <ul className="flex list-disc flex-col gap-2 pl-5 type-body-compact">
-            <li><strong className="type-heading-group">Variables:</strong> 357 in Figma and in code (checksum 0x79cc39f7). The 230 variables from 30 Nov are unchanged; 127 were added (4 semantic, 123 component).</li>
-            <li><strong className="type-heading-group">Page titles:</strong> Title/Page is Inter Bold 36/47 and Title/Page Compact is Inter Semi Bold 24/32, both as approved. New text style Label/Control underline (Inter Medium 14/20, underlined) for the Text Button.</li>
-            <li><strong className="type-heading-group">Focus/Ring effect:</strong> Figma draws a fixed white 2px gap; code draws a 2px outline with a 2px offset, so the gap shows the surface. Flagged for a design decision.</li>
+            <li><strong className="type-heading-group">Text and effect styles</strong> are not in the checksum; they are compared by hand. <code className="type-data-value">Label/Control Large</code> is synced with Avatar.</li>
+            <li><strong className="type-heading-group">Page titles:</strong> Title/Page is Inter Bold 36/47 and Title/Page Compact is Inter Semi Bold 24/32, both approved.</li>
+            <li><strong className="type-heading-group">Focus/Ring effect:</strong> Figma draws a fixed white 2px gap; code draws a 2px outline with a 2px offset, so the gap shows the surface. Decided: Figma binds the gap to color/surface/default.</li>
+            <li><strong className="type-heading-group">Figma library:</strong> not published yet.</li>
           </ul>
         </Card>
       </Section>
@@ -74,6 +101,8 @@ export function SyncStatusPage() {
           'Component / Buttons → Buttons: Button, Icon Button, Text Button.',
           'Component / Forms → Forms: Text Field, Select, Multi-select, Checkbox, Radio.',
           'Components / Menus → Menus.',
+          'Components / Cards, Tables, Avatar, Indicators and Navigation, and Patterns / Notifications → the groups of the same name.',
+          'Not in code: Components / Side panel, Templates / Page Template and the exploration pages. See the component index.',
           'Components / Branding → Branding.',
         ]} />
       </Section>

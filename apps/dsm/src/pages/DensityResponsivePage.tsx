@@ -13,7 +13,7 @@ import {
   type InputMode,
   type ResponsiveMode,
 } from '@vcube/ui';
-import { Card, Code, FigmaLink, Notes, PageHeader, Section, Segmented, useActiveDensity } from '../components';
+import { Card, Code, FigmaLink, Notes, PageHeader, Section, OptionSelect, useActiveDensity } from '../components';
 import { byPath } from '../lib/tokens';
 
 const RESPONSIVE: ResponsiveMode[] = ['mobile', 'tablet', 'desktop'];
@@ -144,9 +144,9 @@ function Playground() {
   return (
     <Card className="flex min-w-0 flex-col gap-4">
       <div className="flex flex-wrap gap-x-6 gap-y-3" role="group" aria-label="Preview modes">
-        <Segmented labelAlways label="Preview density" value={density} options={[{ value: 'inherit', label: `Page (${DENSITY_LABEL[pageDensity]})` }, ...DENSITIES.map((d) => ({ value: d, label: DENSITY_LABEL[d] }))]} onChange={setDensity} />
-        <Segmented labelAlways label="Responsive" value={responsive} options={RESPONSIVE.map((r) => ({ value: r, label: RESPONSIVE_LABEL[r] }))} onChange={setResponsive} />
-        <Segmented labelAlways label="Input" value={input} options={(['pointer', 'touch'] as InputMode[]).map((i) => ({ value: i, label: INPUT_LABEL[i] }))} onChange={setInput} />
+        <OptionSelect label="Preview density" value={density} options={[{ value: 'inherit', label: `Page (${DENSITY_LABEL[pageDensity]})` }, ...DENSITIES.map((d) => ({ value: d, label: DENSITY_LABEL[d] }))]} onChange={setDensity} />
+        <OptionSelect label="Responsive" value={responsive} options={RESPONSIVE.map((r) => ({ value: r, label: RESPONSIVE_LABEL[r] }))} onChange={setResponsive} />
+        <OptionSelect label="Input" value={input} options={(['pointer', 'touch'] as InputMode[]).map((i) => ({ value: i, label: INPUT_LABEL[i] }))} onChange={setInput} />
       </div>
       <div ref={ref}>
         <Frame responsive={responsive} density={density} input={input} testId="dr-preview">
@@ -170,7 +170,7 @@ function Playground() {
 
 function Table({ head, rows, testId, minWidth = '40rem' }: { head: ReactNode[]; rows: ReactNode[][]; testId?: string; minWidth?: string }) {
   return (
-    <div className="overflow-x-auto rounded-container border border-subtle" tabIndex={0} role="region" aria-label={typeof head[0] === 'string' ? `${head[0]} table` : 'Table'}>
+    <div className="relative overflow-x-auto rounded-container border border-subtle" tabIndex={0} role="region" aria-label={typeof head[0] === 'string' ? `${head[0]} table` : 'Table'}>
       <table className="w-full border-collapse text-left" style={{ minWidth }} data-testid={testId}>
         <thead className="bg-surface-subtle">
           <tr>{head.map((h, i) => <th key={i} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr>
@@ -210,7 +210,7 @@ export function DensityResponsivePage() {
       </Section>
 
       <Section title="The three densities">
-        <div className="grid gap-4 @min-[48rem]:grid-cols-3">
+        <div className="grid gap-6 @min-[48rem]:grid-cols-3">
           {[
             ['Compact', 'Data-heavy, expert, repeated work on a mouse and keyboard: dense tables, filter bars, side-by-side comparisons, long operational shifts.', 'Controls 28/32/40px; tighter gaps. On touch devices, controls still grow to 44px.'],
             ['Comfortable (default)', 'Most screens: forms, dashboards, mixed mouse, keyboard and touch use.', 'Controls 32/40/48px; the approved V2 spacing.'],
@@ -227,7 +227,7 @@ export function DensityResponsivePage() {
 
       <Section
         title="Interactive example"
-        intro="Every element below is a library component or a density / responsive token. Choose a preview density, a responsive mode and an input type; the measurements are read from the rendered page. The header's Density control sets the whole manual, and the preview inherits it unless you override it here, the same way a DensityScope overrides an app-level density."
+        intro="Every element below is a library component or a density / responsive token. Choose a preview density, a responsive mode and an input type; the measurements are read from the rendered page. The manual itself runs at the page density (Comfortable unless a reader’s stored preference says otherwise), and the preview inherits it unless you override it here, the same way a DensityScope overrides an app-level density."
       >
         <Playground />
       </Section>

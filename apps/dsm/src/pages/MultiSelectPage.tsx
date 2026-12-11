@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button, MultiSelect, type MultiSelectOption } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, Segmented, TokenTable, Toggle } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 
 const FACILITIES: MultiSelectOption[] = [
   { value: 'boston', label: 'Boston' }, { value: 'canton', label: 'Canton' }, { value: 'providence', label: 'Providence' },
@@ -33,7 +33,7 @@ export function MultiSelectPage() {
     <>
       <PageHeader title="Multi-select" intro={<>Choose any number of options from a short list, for dashboard filters (applies immediately) and form fields (a draft; the parent form owns Save). Mirrors <FigmaLink node="136:3471">Component / Forms → Multi-select</FigmaLink> and uses the exported React component <code>MultiSelect</code> from <code>@vcube/ui</code>.</>} />
       <Section title="Try it" intro="Enter, Space or Down open the panel. Down, Up, Home and End move focus (never selection); Space toggles and the panel stays open; Escape closes and returns focus; Tab leaves; a click outside closes. The trigger shows a summary, and Clear sits beside it as its own button.">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-72 flex-col justify-start">
             <MultiSelect
               label="Facilities"
@@ -56,7 +56,7 @@ export function MultiSelectPage() {
             <p className="mt-3 type-meta-default text-secondary" aria-live="polite" data-testid="ms-value">Selected: {value.length ? value.join(', ') : 'none'}</p>
           </Card>
           <Card className="flex flex-col gap-3">
-            <Segmented label="Size" value={size} options={[{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }]} onChange={setSize} labelAlways />
+            <OptionSelect label="Size" value={size} options={[{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }]} onChange={setSize} />
             <Toggle label="Searchable" checked={searchable} onChange={setSearchable} />
             <Toggle label="Required" checked={required} onChange={setRequired} />
             <Toggle label="Error" checked={error} onChange={setError} />
@@ -69,7 +69,7 @@ export function MultiSelectPage() {
           <div className="max-w-[20rem]">
             <MultiSelect label="Facilities" options={FACILITIES} value={filter} onValueChange={setFilter} emptyLabel="All facilities" formatSummary={(s) => (s.length === 1 ? s[0].label : `${s.length} facilities selected`)} clearable clearLabel="Clear facility filter" />
           </div>
-          <div className="overflow-x-auto rounded-container border border-subtle">
+          <div className="relative overflow-x-auto rounded-container border border-subtle">
             <table className="w-full min-w-[24rem] border-collapse text-left" data-testid="ms-table">
               <thead className="bg-surface-subtle"><tr>{['Order', 'Facility', 'Item'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
               <tbody>{shown.map((o) => <tr key={o.id} className="border-t border-subtle bg-surface"><td className="px-3 py-2 type-data-value-strong">{o.id}</td><td className="px-3 py-2 type-body-compact">{FACILITIES.find((f) => f.value === o.fac)?.label}</td><td className="px-3 py-2 type-body-compact">{o.item}</td></tr>)}</tbody>

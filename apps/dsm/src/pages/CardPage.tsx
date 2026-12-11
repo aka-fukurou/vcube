@@ -14,7 +14,7 @@ import {
   ThemeScope,
   type CardAppearance,
 } from '@vcube/ui';
-import { Card as Panel, Code, FigmaLink, Notes, PageHeader, Section, Segmented, Toggle } from '../components';
+import { Card as Panel, Code, FigmaLink, Notes, PageHeader, Section, OptionSelect, Toggle } from '../components';
 
 /** A realistic body: excess inventory offered for exchange. Long values on purpose. */
 function ExcessBody() {
@@ -77,8 +77,8 @@ function Playground() {
   return (
     <Panel className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-x-6 gap-y-3" role="group" aria-label="Card options">
-        <Segmented labelAlways label="Appearance" value={appearance} options={[{ value: 'outlined', label: 'Outlined' }, { value: 'elevated', label: 'Elevated' }]} onChange={setAppearance} />
-        <Segmented labelAlways label="Title size" value={size} options={[{ value: 'md', label: 'Default' }, { value: 'lg', label: 'Large' }]} onChange={setSize} />
+        <OptionSelect label="Appearance" value={appearance} options={[{ value: 'outlined', label: 'Outlined' }, { value: 'elevated', label: 'Elevated' }]} onChange={setAppearance} />
+        <OptionSelect label="Title size" value={size} options={[{ value: 'md', label: 'Default' }, { value: 'lg', label: 'Large' }]} onChange={setSize} />
       </div>
       <div className="flex flex-wrap gap-x-5 gap-y-2">
         <Toggle label="Show header" checked={header} onChange={setHeader} />
@@ -182,6 +182,18 @@ export function CardPage() {
             'as="section" or as="article" makes the card a landmark named by its title. Use it for cards that are a meaningful region; keep the default div in dense grids to avoid many landmarks.',
             'Header actions are top-aligned with the title and never shrink; the title wraps. Footer content wraps to a new row at narrow widths.',
             'Elevated keeps a transparent 1px border, so the card outline still shows in Windows forced-colors mode.',
+          ]}
+        />
+      </Section>
+
+      <Section title="Keyboard and accessibility">
+        <Notes
+          items={[
+            'The base card is not interactive, so it is never a tab stop. Interactive content inside it (a link, a button, an Action Menu) keeps its own focus ring and name.',
+            'Card.Title renders a heading (h3 by default). Set `as` so the page outline stays correct; the visual size never decides the level.',
+            'as="section" or as="article" turns the card into a landmark named by its title. Use it only for meaningful regions, so a dense grid does not produce many landmarks.',
+            'The Elevated card keeps a transparent 1 px border, so its outline still shows in Windows forced-colors mode.',
+            'Dividers use border/subtle (Outlined) or border/on-raised (Elevated), so they stay visible in Dark.',
           ]}
         />
       </Section>

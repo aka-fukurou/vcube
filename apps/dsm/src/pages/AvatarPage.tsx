@@ -3,7 +3,7 @@ import {
   ActionMenu, ActionMenuItem, Avatar, AvatarButton, AvatarGroup, AvatarIdentity, DataTable, MultiSelect, PersonCell, Select,
   type AvatarSize, type DataTableColumn,
 } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, Segmented, TokenTable, Toggle } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 
 /** Flat illustrations, not photographs of real people (fictional demo data). */
 const art = (bg: string, fg: string) =>
@@ -25,6 +25,8 @@ const PEOPLE = [
   { name: 'Sam Whitaker', role: 'Carrier relations', id: 'u-1006' },
   { name: 'Ahmed Haddad', role: 'Warehouse supervisor', id: 'u-1007' },
 ];
+/** Group members carry only what Avatar accepts: a name and a color key. Passing the whole person would put their id and role on the DOM node. */
+const MEMBERS = PEOPLE.map((p) => ({ name: p.name, colorKey: p.id }));
 
 interface Row { id: string; order: string; assignee: { name: string; role: string; ai?: boolean } | null }
 const ROWS: Row[] = [
@@ -44,7 +46,7 @@ function Playground() {
   const [tint, setTint] = useState(false);
   const [name, setName] = useState('Priya Raman');
   return (
-    <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+    <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
       <Card className="flex min-h-40 items-center justify-center">
         <Avatar
           data-testid="avatar-demo"
@@ -58,8 +60,8 @@ function Playground() {
         />
       </Card>
       <Card className="flex flex-col gap-3">
-        <Segmented labelAlways label="Size" value={size} options={SIZES.map((s) => ({ value: s.id, label: String(s.px) }))} onChange={setSize} />
-        <Segmented labelAlways label="Content" value={content} options={[{ value: 'initials', label: 'Initials' }, { value: 'image', label: 'Image' }, { value: 'icon', label: 'Icon' }, { value: 'ai', label: 'AI' }]} onChange={setContent} />
+        <OptionSelect label="Size" value={size} options={SIZES.map((s) => ({ value: s.id, label: String(s.px) }))} onChange={setSize} />
+        <OptionSelect label="Content" value={content} options={[{ value: 'initials', label: 'Initials' }, { value: 'image', label: 'Image' }, { value: 'icon', label: 'Icon' }, { value: 'ai', label: 'AI' }]} onChange={setContent} />
         <label className="flex flex-col gap-1">
           <span className="type-label-control">Name</span>
           <input value={name} onChange={(e) => setName(e.target.value)} className="h-9 rounded-control border border-default bg-surface px-3 type-body-compact text-primary focus-visible:focus-ring" />
@@ -153,10 +155,10 @@ export function AvatarPage() {
         <Card className="flex flex-col gap-4" data-testid="avatar-groups">
           {(['xs', 'sm', 'md'] as const).map((s) => (
             <div key={s} className="flex flex-wrap items-center gap-8">
-              <AvatarGroup size={s} label="3 participants" items={PEOPLE.slice(0, 3)} data-testid={`avatar-group-${s}-3`} />
-              <AvatarGroup size={s} label="4 participants" items={PEOPLE.slice(0, 4)} data-testid={`avatar-group-${s}-4`} />
-              <AvatarGroup size={s} label="7 participants" items={PEOPLE} total={7} data-testid={`avatar-group-${s}-7`} />
-              <AvatarGroup size={s} label="120 participants" items={PEOPLE.slice(0, 4)} total={120} data-testid={`avatar-group-${s}-120`} />
+              <AvatarGroup size={s} label="3 participants" items={MEMBERS.slice(0, 3)} data-testid={`avatar-group-${s}-3`} />
+              <AvatarGroup size={s} label="4 participants" items={MEMBERS.slice(0, 4)} data-testid={`avatar-group-${s}-4`} />
+              <AvatarGroup size={s} label="7 participants" items={MEMBERS} total={7} data-testid={`avatar-group-${s}-7`} />
+              <AvatarGroup size={s} label="120 participants" items={MEMBERS.slice(0, 4)} total={120} data-testid={`avatar-group-${s}-120`} />
             </div>
           ))}
         </Card>

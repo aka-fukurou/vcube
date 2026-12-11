@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button, type ButtonSize, type ButtonVariant } from '@vcube/ui';
-import { Card, Code, FigmaLink, MaskIcon, Notes, PageHeader, Section, Segmented, comboLabel, useActiveTheme } from '../components';
+import { Card, Code, FigmaLink, MaskIcon, Notes, PageHeader, Section, OptionSelect, comboLabel, useActiveTheme } from '../components';
 import { byPath, valueIn } from '../lib/tokens';
 import { contrast, toHex } from '../lib/color';
 import { settled } from '../lib/settled';
@@ -85,8 +85,8 @@ export function ButtonPage() {
   return (
     <>
       <PageHeader title="Button" intro={<>The action control, imported from the same public entry point the VantageCube dashboard will use: <code>import {'{'} Button {'}'} from '@vcube/ui'</code>. Mirrors the Figma component <FigmaLink node="39:393">Component / Buttons → Button</FigmaLink>: three types, three sizes, five states and optional leading and trailing icons.</>} />
-      <Section title="Try it" intro="Hover, press, Tab to focus, then Enter or Space to activate. Switch Brand and Appearance in the header: the same instance restyles with no prop or class change.">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+      <Section title="Try it" intro="Hover, press, Tab to focus, then Enter or Space to activate. Switch Brand and Appearance in the top bar: the same instance restyles with no prop or class change.">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-40 flex-col items-start justify-center gap-4">
             <Button
               ref={ref}
@@ -103,8 +103,8 @@ export function ButtonPage() {
             <p className="type-meta-default text-secondary" aria-live="polite">Activated {clicks} {clicks === 1 ? 'time' : 'times'}</p>
           </Card>
           <Card className="flex flex-col gap-3">
-            <Segmented label="Type" value={variant} options={VARIANTS.map((v) => ({ value: v.value, label: v.label }))} onChange={setVariant} labelAlways />
-            <Segmented label="Size" value={size} options={SIZES.map((s) => ({ value: s.value, label: s.label }))} onChange={setSize} labelAlways />
+            <OptionSelect label="Type" value={variant} options={VARIANTS.map((v) => ({ value: v.value, label: v.label }))} onChange={setVariant} />
+            <OptionSelect label="Size" value={size} options={SIZES.map((s) => ({ value: s.value, label: s.label }))} onChange={setSize} />
             <label className="flex flex-col gap-1">
               <span className="type-label-control">Label</span>
               <input value={label} onChange={(ev) => setLabel(ev.target.value)} className="h-9 rounded-control border border-default bg-surface px-3 type-body-compact text-primary focus-visible:focus-ring" />
@@ -125,7 +125,7 @@ export function ButtonPage() {
         </div>
       </Section>
       <Section title="Types and sizes" intro="Every combination, rendered by the library Button. Small 32, medium 40 and large 48 px minimum height. Hover, press and Tab onto any of them to see the other states.">
-        <div className="overflow-x-auto rounded-container border border-subtle">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[40rem] border-collapse text-left">
             <thead className="bg-surface-subtle">
               <tr>
@@ -179,7 +179,7 @@ export function ButtonPage() {
         </Card>
       </Section>
       <Section title="Contrast by type" intro="Measured for the active theme. Text needs 4.5:1 (WCAG 1.4.3) and the secondary border and focus ring 3:1 (1.4.11); disabled controls are exempt. Secondary and ghost sit on color/surface/default here.">
-        <div className="overflow-x-auto rounded-container border border-subtle">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[48rem] border-collapse text-left">
             <thead className="bg-surface-subtle">
               <tr>{['Type', 'State', 'Foreground', 'Background', 'Ratio'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr>

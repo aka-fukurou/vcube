@@ -34,7 +34,7 @@ export function Typography() {
     <>
       <PageHeader title="Typography" intro="Inter, retained from V1. Core data never goes below 14/20, labels and metadata never below 12/16. Sizes are in rem so browser and OS text settings scale everything." />
       <Section title="Scale" intro="Each role is a Tailwind utility (type-*) generated from the typography tokens, which mirror the Figma text styles.">
-        <div className="overflow-x-auto rounded-container border border-subtle">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[56rem] border-collapse text-left">
             <thead className="bg-surface-subtle">
               <tr>{['Role (utility)', 'Sample', 'Size / line', 'Weight', 'Numbers', 'Use'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr>

@@ -4,4 +4,4 @@
 
 /* Anchored jumps and focus rings clear the sticky 4rem header on desktop. */
 html { scroll-padding-top: 1rem; }
-@media (min-width: 64rem) { html { scroll-padding-top: 5rem; } }
+@media (min-width: 64rem) { html { scroll-padding-top: 6rem; } }

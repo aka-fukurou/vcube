@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { DrawerRow, LeftNavigation, LogoContainer, MenuButton, PageItem, PoweredBy, RailItem, type LeftNavDestination } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, Segmented, TokenTable } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, OptionSelect, TokenTable } from '../components';
 import { VantageCubeLogo } from '../lib/artwork';
 import dashboardIcon from '../assets/dashboard.svg';
 import swapIcon from '../assets/swap-horiz.svg';
@@ -116,12 +116,11 @@ export function LeftNavigationPage() {
       </Section>
       <Section title="Demo controls">
         <Card>
-          <Segmented
+          <OptionSelect
             label="Current destination"
             value={dest}
             options={DESTINATIONS.map((d) => ({ value: d.id, label: d.shortLabel ?? d.label }))}
             onChange={(v) => { setDest(v); setPage(DESTINATIONS.find((d) => d.id === v)?.pages?.[0]?.id); }}
-            labelAlways
           />
         </Card>
       </Section>

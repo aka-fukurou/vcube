@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { TextButton, type ButtonSize } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, Segmented, TokenTable, Toggle } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 
 const SIZES: { value: ButtonSize; label: string }[] = [{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }, { value: 'large', label: 'Large' }];
 const FILTERS = ['In transit', 'Requested', 'WH-201'];
@@ -14,12 +14,12 @@ export function TextButtonPage() {
     <>
       <PageHeader title="Text Button" intro={<>A label-only quiet action: action-colored text, an underline on hover and press, and a keyboard ring. Mirrors <FigmaLink node="84:273">Component / Buttons → Text Button</FigmaLink> and uses the exported React component <code>TextButton</code> from <code>@vcube/ui</code>.</>} />
       <Section title="Try it" intro="Hover for the underline, press and hold for the pressed color, Tab for the ring.">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-40 flex-col items-start justify-center gap-4">
             <TextButton size={size} disabled={disabled} data-testid="text-button-demo">Clear filters</TextButton>
           </Card>
           <Card className="flex flex-col gap-3">
-            <Segmented label="Size" value={size} options={SIZES} onChange={setSize} labelAlways />
+            <OptionSelect label="Size" value={size} options={SIZES} onChange={setSize} />
             <Toggle label="Disabled" checked={disabled} onChange={setDisabled} />
           </Card>
         </div>

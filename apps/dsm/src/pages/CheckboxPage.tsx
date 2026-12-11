@@ -34,7 +34,7 @@ export function CheckboxPage() {
     <>
       <PageHeader title="Checkbox" intro={<>An independent on/off selection for filter options and table rows. Mirrors <FigmaLink node="120:2217">Component / Forms → Checkbox</FigmaLink> and uses the exported React component <code>Checkbox</code> from <code>@vcube/ui</code>.</>} />
       <Section title="Try it" intro="Click the box or the label, or Tab to it and press Space (Enter does not toggle). Hover, press and Tab show the other states.">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-40 flex-col items-start justify-center gap-4">
             <Checkbox label={label} helperText={helper ? 'Optional helper text' : undefined} disabled={disabled} indeterminate={mixed} checked={checked} onChange={(e) => { setChecked(e.target.checked); setMixed(false); }} data-testid="checkbox-demo" />
             <p className="type-meta-default text-secondary" aria-live="polite">{mixed ? 'Mixed' : checked ? 'Checked' : 'Unchecked'}</p>
@@ -77,7 +77,7 @@ export function CheckboxPage() {
         </Card>
       </Section>
       <Section title="Transfer Orders table" intro="The header checkbox is derived: selecting some rows makes it mixed, activating a mixed header selects every eligible row, and activating it again clears them. Row checkboxes are named for their row. Clicking the order number opens details; clicking a checkbox only changes selection. The delivered order is not eligible.">
-        <div className="overflow-x-auto rounded-container border border-subtle">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[36rem] border-collapse text-left" data-testid="orders-table">
             <thead className="bg-surface-subtle">
               <tr>

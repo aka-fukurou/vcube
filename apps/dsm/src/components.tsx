@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useState, type HTMLAttributes, type ReactNode } from 'react';
-import { cx, type Theme, type Density, BRAND_LABEL, APPEARANCE_LABEL } from '@vcube/ui';
+import { cx, Select, type Theme, type Density, BRAND_LABEL, APPEARANCE_LABEL } from '@vcube/ui';
 import { byPath, comboKey, intendedPair, valueIn } from './lib/tokens';
 import { contrast, toHex } from './lib/color';
+import { BY_ID, STATUS_LABEL, slugify, type DocStatus } from './lib/docs';
 
 /* ---------- Theme context */
 export const ThemeContext = createContext<Theme>({ brand: 'vcube', appearance: 'light' });
@@ -11,20 +12,71 @@ export const useActiveDensity = () => useContext(DensityContext);
 export const comboLabel = (t: Theme) => `${BRAND_LABEL[t.brand]} · ${APPEARANCE_LABEL[t.appearance]}`;
 
 /* ---------- Layout primitives */
-export function PageHeader({ title, intro }: { title: string; intro?: ReactNode }) {
+/** The id of the page being rendered, so sections can build their own deep links. */
+export const PageContext = createContext<string>('overview');
+
+const STATUS_CLASS: Record<DocStatus, string> = {
+  approved: 'border-status-success bg-status-success text-status-success',
+  'open-items': 'border-status-warning bg-status-warning text-status-warning',
+  review: 'border-status-info bg-status-info text-status-info',
+};
+
+/** A word in a chip. The state is carried by the label, never by color alone. */
+export function StatusBadge({ status }: { status: DocStatus }) {
+  return <span data-doc-status={status} className={cx('inline-flex items-center whitespace-nowrap rounded-pill border px-2 py-0.5 type-label-status', STATUS_CLASS[status])}>{STATUS_LABEL[status]}</span>;
+}
+
+function Fact({ k, children }: { k: string; children: ReactNode }) {
   return (
-    <header className="mb-8 flex flex-col gap-2">
+    <div className="grid gap-x-3 gap-y-0.5 border-t border-subtle py-3 first:border-t-0 first:pt-0 last:pb-0 @min-[40rem]:grid-cols-[8rem_minmax(0,1fr)]">
+      <dt className="type-meta-default text-secondary">{k}</dt>
+      <dd className="type-body-compact wrap-anywhere">{children}</dd>
+    </div>
+  );
+}
+
+export function PageHeader({ title, intro }: { title: string; intro?: ReactNode }) {
+  const doc = BY_ID.get(useContext(PageContext));
+  const facts = doc && (doc.summary || doc.use || doc.avoid || doc.exports || doc.source || doc.figma);
+  return (
+    <header className="mb-14 flex flex-col gap-5">
+      {doc?.status && (
+        <div className="-mb-1" data-testid="doc-status">
+          <StatusBadge status={doc.status} />
+        </div>
+      )}
       <h1 className="type-title-page-compact md:type-title-page">{title}</h1>
       {intro && <p className="type-body-reading max-w-[72ch] text-secondary">{intro}</p>}
+      {doc?.status && doc.statusNote && <p className="type-body-compact max-w-[72ch] border-l-2 border-default pl-4 text-secondary" data-testid="doc-status-note"><strong className="type-label-control text-primary">Review note. </strong>{doc.statusNote}</p>}
+      {facts && (
+        <div className="mt-3 max-w-[72ch] rounded-container border border-subtle bg-surface p-6" data-testid="at-a-glance">
+          <h2 className="mb-4 type-heading-group">At a glance</h2>
+          <dl className="flex flex-col">
+            {doc.summary && <Fact k="What it is">{doc.summary}</Fact>}
+            {doc.use && <Fact k="Use it for">{doc.use}</Fact>}
+            {doc.avoid && <Fact k="Avoid">{doc.avoid}</Fact>}
+            {doc.exports && <Fact k="Import"><code className="type-data-value">{doc.exports}</code> from <code className="type-data-value">@vcube/ui</code></Fact>}
+            {doc.source && <Fact k="Source"><code className="type-data-value">{doc.source}</code></Fact>}
+            {doc.figma && <Fact k="Figma"><FigmaLink node={doc.figma.node}>{doc.figma.label}</FigmaLink></Fact>}
+          </dl>
+        </div>
+      )}
     </header>
   );
 }
 
 export function Section({ title, intro, children, id }: { title: string; intro?: ReactNode; children: ReactNode; id?: string }) {
+  const page = useContext(PageContext);
+  const slug = id ?? slugify(title);
   return (
-    <section id={id} className="mb-12 flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <h2 className="type-heading-section">{title}</h2>
+    <section id={slug} data-doc-section data-doc-title={title} aria-labelledby={`${slug}-h`} className="mb-16 flex scroll-mt-4 flex-col gap-6 border-t border-subtle pt-10 lg:scroll-mt-24">
+      <div className="flex flex-col gap-2">
+        <h2 id={`${slug}-h`} tabIndex={-1} className="group type-heading-section outline-none">
+          {title}
+          <a href={`#/${page}/${slug}`} className="ml-2 rounded-small px-1 text-secondary no-underline opacity-0 hover:text-link focus-visible:opacity-100 focus-visible:focus-ring group-hover:opacity-100 [@media(hover:none)]:opacity-100">
+            <span aria-hidden>#</span><span className="sr-only">Link to section: {title}</span>
+          </a>
+        </h2>
         {intro && <p className="type-body-compact max-w-[80ch] text-secondary">{intro}</p>}
       </div>
       {children}
@@ -33,7 +85,7 @@ export function Section({ title, intro, children, id }: { title: string; intro?:
 }
 
 export function Card({ children, className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...rest} className={cx('rounded-container border border-subtle bg-surface p-4', className)}>{children}</div>;
+  return <div {...rest} className={cx('rounded-container border border-subtle bg-surface p-6', className)}>{children}</div>;
 }
 
 export function Code({ children }: { children: string }) {
@@ -44,30 +96,12 @@ export function Code({ children }: { children: string }) {
   );
 }
 
-export function Provisional() {
+/* ---------- Option select: one demo setting (size, type, state...) chosen with the approved Select (native popup, Small) */
+export function OptionSelect<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-pill border border-status-warning bg-status-warning px-2 py-0.5 type-label-status text-status-warning">
-      <span aria-hidden className="inline-block size-1.5 rounded-pill bg-[var(--vc-color-status-warning-icon)]" />
-      Provisional: pending DSM review
-    </span>
-  );
-}
-
-/* ---------- Segmented control (native radios, so arrow keys and Tab work) */
-export function Segmented<T extends string>({ label, value, options, onChange, labelAlways }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; labelAlways?: boolean }) {
-  return (
-    <fieldset className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-      <legend className="sr-only">{label}</legend>
-      <span aria-hidden className={cx('type-meta-default text-secondary', !labelAlways && 'hidden sm:inline')}>{label}</span>
-      <div className="flex flex-wrap rounded-control border border-default bg-surface p-0.5">
-        {options.map((o) => (
-          <label key={o.value} className={cx('relative flex min-h-9 cursor-pointer items-center rounded-small px-2.5 type-label-control sm:px-3 has-[:focus-visible]:focus-ring', value === o.value ? 'bg-action-primary text-on-action' : 'text-secondary hover:text-primary')}>
-            <input className="sr-only" type="radio" name={label} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} />
-            {o.label}
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <div className="w-52 max-w-full">
+      <Select size="small" label={label} value={value} options={options} onValueChange={(v) => onChange(v as T)} />
+    </div>
   );
 }
 
@@ -211,7 +245,7 @@ export function MaskIcon({ src, width, height, className }: { src: string; width
 export function Notes({ items }: { items: ReactNode[] }) {
   return (
     <Card>
-      <ul className="flex list-disc flex-col gap-1 pl-5 type-body-compact">
+      <ul className="flex list-disc flex-col gap-2 pl-5 type-body-compact">
         {items.map((n, i) => <li key={i}>{n}</li>)}
       </ul>
     </Card>
@@ -223,7 +257,7 @@ export type ContrastPair = [string, string, string, number, string];
 export function ContrastTable({ pairs, testId }: { pairs: ContrastPair[]; testId?: string }) {
   const theme = useActiveTheme();
   return (
-    <div className="overflow-x-auto rounded-container border border-subtle">
+    <div className="relative overflow-x-auto rounded-container border border-subtle">
       <table className="w-full min-w-[52rem] border-collapse text-left" data-testid={testId}>
         <thead className="bg-surface-subtle">
           <tr>{['Pair', 'Foreground', 'Background', 'Ratio'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr>
@@ -250,7 +284,7 @@ export function ContrastTable({ pairs, testId }: { pairs: ContrastPair[]; testId
 export function TokenTable({ paths }: { paths: string[] }) {
   const theme = useActiveTheme();
   return (
-    <div className="overflow-x-auto rounded-container border border-subtle">
+    <div className="relative overflow-x-auto rounded-container border border-subtle">
       <table className="w-full min-w-[44rem] border-collapse text-left">
         <thead className="bg-surface-subtle"><tr>{['Figma token', 'Tailwind', 'Value'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
         <tbody>

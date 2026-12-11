@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { IconButton } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, Segmented, TokenTable, Toggle } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 import starIcon from '../assets/star.svg';
 
 const Star = () => <MaskIcon src={starIcon} width={16.6667} height={15.8333} />;
@@ -15,7 +15,7 @@ export function IconButtonPage() {
     <>
       <PageHeader title="Icon Button" intro={<>A fixed 40 × 40 circular target holding a 20px glyph or a tabular number. Mirrors <FigmaLink node="54:217">Component / Buttons → Icon Button</FigmaLink> and uses the exported React component <code>IconButton</code> from <code>@vcube/ui</code>.</>} />
       <Section title="Try it" intro="Hover, press, Tab to focus, then Enter or Space. Every instance needs a purpose-specific accessible name; the glyph or figure is never the name.">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-40 flex-col items-start justify-center gap-4">
             {type === 'icon'
               ? <IconButton aria-label={name} icon={<Star />} disabled={disabled} onClick={() => setClicks((n) => n + 1)} data-testid="icon-button-demo" />
@@ -23,7 +23,7 @@ export function IconButtonPage() {
             <p className="type-meta-default text-secondary" aria-live="polite">Activated {clicks} {clicks === 1 ? 'time' : 'times'}</p>
           </Card>
           <Card className="flex flex-col gap-3">
-            <Segmented label="Type" value={type} options={[{ value: 'icon', label: 'Icon' }, { value: 'number', label: 'Number' }]} onChange={(v) => { setType(v); setName(v === 'icon' ? 'Add to favorites' : 'Open match 01'); }} labelAlways />
+            <OptionSelect label="Type" value={type} options={[{ value: 'icon', label: 'Icon' }, { value: 'number', label: 'Number' }]} onChange={(v) => { setType(v); setName(v === 'icon' ? 'Add to favorites' : 'Open match 01'); }} />
             <label className="flex flex-col gap-1">
               <span className="type-label-control">Accessible name (aria-label)</span>
               <input value={name} onChange={(e) => setName(e.target.value)} className="h-9 rounded-control border border-default bg-surface px-3 type-body-compact text-primary focus-visible:focus-ring" />

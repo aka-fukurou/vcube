@@ -5,6 +5,9 @@ ARIA state, keyboard behavior, token-driven colors in the four themes, and focus
 """
 
 
+from header_controls import pick
+
+
 def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
     V = 'vcube-light'
     ring = "() => { const s = getComputedStyle(document.activeElement); return [s.outlineStyle, s.outlineWidth, s.outlineOffset]; }"
@@ -36,7 +39,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         tg = page.get_by_test_id('icon-button-toggle')
         kb(tg); a0 = tg.get_attribute('aria-pressed'); page.keyboard.press('Enter'); a1 = tg.get_attribute('aria-pressed'); page.keyboard.press('Space'); a2 = tg.get_attribute('aria-pressed')
         check('Icon Button toggle: aria-pressed flips on Enter and on Space', [a0, a1, a2] == ['false', 'true', 'false'], str([a0, a1, a2]))
-        page.locator('label', has_text='Number').click(); page.wait_for_timeout(150)
+        pick(page, 'Number', 'Type'); page.wait_for_timeout(150)
         nb = css(page.get_by_test_id('icon-button-demo'), ['fontVariantNumeric', 'fontWeight', 'fontSize'])
         check('Icon Button number type: tabular figures, Data/Value strong (600, 14px)', nb[0] == 'tabular-nums' and nb[1] == '600' and nb[2] == '14px', str(nb))
         page.get_by_label('Disabled').check(); page.wait_for_timeout(200)
@@ -48,11 +51,11 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         tb = page.get_by_test_id('text-button-demo')
         sizes = {}
         for sz, h in [('Small', 32), ('Medium', 40), ('Large', 48)]:
-            page.locator('fieldset label', has_text=sz).first.click(); page.wait_for_timeout(120)
+            pick(page, sz, 'Size'); page.wait_for_timeout(120)
             r = tb.evaluate("(e) => { const b = e.getBoundingClientRect(); return [Math.round(b.height * 10) / 10, b.width]; }")
             sizes[sz] = r
         check('Text Button heights: small 32, medium 40, large 48; at least 44px wide', [sizes['Small'][0], sizes['Medium'][0], sizes['Large'][0]] == [32, 40, 48] and all(v[1] >= 44 for v in sizes.values()), str(sizes))
-        page.locator('fieldset label', has_text='Medium').first.click()
+        pick(page, 'Medium', 'Size')
         base = css(tb, ['textDecorationLine', 'color', 'fontWeight', 'fontSize'])
         check('Text Button at rest: no underline, text-button/text/default, Label/Control (500, 14px)', base[0] == 'none' and to_hex(base[1]) == EXP[V]['--vc-text-button-text-default'] and base[2] == '500' and base[3] == '14px', str(base))
         tb.hover(); page.wait_for_timeout(200)
@@ -175,9 +178,9 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         f = page.get_by_test_id('tf-demo')
         tgeo = f.evaluate("(e) => { const field = e.closest('[data-vc-part=field]'); const s = getComputedStyle(field); const lab = document.querySelector('label[for=\"' + e.id + '\"]'); return [Math.round(field.getBoundingClientRect().height), s.borderTopLeftRadius, s.paddingLeft, lab ? lab.textContent : null, e.getAttribute('aria-describedby') ? 1 : 0]; }")
         check('Text Field (medium): 48px input, 6px radius, 12px side padding, <label for> names it, helper in aria-describedby', tgeo == [48, '6px', '12px', 'Email address', 1], str(tgeo))
-        page.locator('fieldset label', has_text='Small').first.click(); page.wait_for_timeout(100)
+        pick(page, 'Small', 'Size'); page.wait_for_timeout(100)
         check('Text Field (small): 40px input', f.evaluate("(e) => Math.round(e.closest('[data-vc-part=field]').getBoundingClientRect().height)") == 40)
-        page.locator('fieldset label', has_text='Medium').first.click()
+        pick(page, 'Medium', 'Size')
         clear = lambda: page.get_by_role('button', name='Clear Email address')
         check('Text Field: no Clear button without a value', clear().count() == 0)
         f.click(); f.type('abc'); page.wait_for_timeout(120)
@@ -213,7 +216,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         page.get_by_role('checkbox', name='Disabled', exact=True).uncheck()
         em = page.get_by_test_id('tf-email')
         em.fill('nope'); page.get_by_role('heading', name='Validation example').click(); page.wait_for_timeout(150)
-        check('Text Field validation: invalid on blur shows the correction without moving focus', em.get_attribute('aria-invalid') == 'true' and 'complete email address' in page.locator('[data-vc-part=error]').nth(1).inner_text())
+        check('Text Field validation: invalid on blur shows the correction without moving focus', em.get_attribute('aria-invalid') == 'true' and 'complete email address' in em.evaluate("(e) => (e.getAttribute('aria-describedby') || '').split(' ').map((i) => (document.getElementById(i) || {}).textContent || '').join(' ')"))
         em.fill('name@example.com'); page.wait_for_timeout(120)
         check('Text Field validation: the error clears as soon as the value is valid', em.get_attribute('aria-invalid') is None)
         for b, a in COMBOS:
@@ -224,9 +227,9 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
 
     def _sec_select():
         go('forms/select')
-        nat = page.locator('select').first
-        check('Select (native): a styled <select> named by its <label for>, placeholder is a hidden disabled first option', nat.evaluate("(e) => [e.tagName, document.querySelector('label[for=\"' + e.id + '\"]') !== null, e.options[0].value === '' && e.options[0].disabled && e.options[0].hidden]") == ['SELECT', True, True])
         form = page.locator('section').filter(has_text='Required form field')
+        nat = form.locator('select').first  # the page's own option Selects come first in the page, so scope to the form field
+        check('Select (native): a styled <select> named by its <label for>, placeholder is a hidden disabled first option', nat.evaluate("(e) => [e.tagName, document.querySelector('label[for=\"' + e.id + '\"]') !== null, e.options[0].value === '' && e.options[0].disabled && e.options[0].hidden]") == ['SELECT', True, True])
         page.get_by_role('button', name='Request transfer').click(); page.wait_for_timeout(120)
         check('Select (native, required): Request transfer with nothing chosen shows the error, aria-invalid and aria-describedby', nat.get_attribute('aria-invalid') == 'true' and 'Select a destination facility' in form.locator('[data-vc-part=error]').inner_text() and nat.get_attribute('aria-describedby') is not None)
         nat.select_option('wh-300'); page.wait_for_timeout(120)
@@ -264,7 +267,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         check('Select (custom): hover moves the highlight but never selects', st_filter.get_attribute('aria-activedescendant') == o4.get_attribute('id') and o4.get_attribute('aria-selected') == 'false')
         o4.click(); page.wait_for_timeout(250)
         check('Select (custom): clicking a row commits and closes', st_filter.inner_text() == 'Received' and lb.count() == 0)
-        st_filter.click(); page.wait_for_timeout(250); page.mouse.click(700, 120); page.wait_for_timeout(200)
+        st_filter.click(); page.wait_for_timeout(250); page.mouse.click(700, 40); page.wait_for_timeout(200)
         check('Select (custom): a click outside closes without a change', lb.count() == 0 and st_filter.inner_text() == 'Received')
         for b, a in COMBOS:
             set_theme(page, b, a); st_filter.click(); page.wait_for_timeout(250); k = f'{b}-{a}'
@@ -323,9 +326,9 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
             set_theme(page, b, a); trig.click(); page.wait_for_timeout(250); k = f'{b}-{a}'
             pn = page.locator('[data-vc-component=multi-select-panel]')
             d = pn.evaluate("(e) => { const s = getComputedStyle(e); return [e.dataset.vcBrand, e.dataset.vcAppearance, s.backgroundColor]; }")
-            bx = page.get_by_role('option').nth(0).locator('span').nth(1).evaluate("(e) => getComputedStyle(e).backgroundColor")
+            bx = page.locator('[role=option]').nth(0).locator('span').nth(1).evaluate("(e) => getComputedStyle(e).backgroundColor")
             check(f'Multi-select {k}: panel carries the scope; fill = select-list/background, selected box = checkbox/selected fill', d[0] == b and d[1] == a and to_hex(d[2]) == EXP[k]['--vc-select-list-background'] and to_hex(bx) == EXP[k]['--vc-checkbox-selected-background-default'], str([d, bx]))
-            mark = page.get_by_role('option').nth(0).locator('span[aria-hidden]').last.evaluate("(e) => [getComputedStyle(e).visibility, getComputedStyle(e).backgroundColor]")
+            mark = page.locator('[role=option]').nth(0).locator('span[aria-hidden]').last.evaluate("(e) => [getComputedStyle(e).visibility, getComputedStyle(e).backgroundColor]")
             check(f'Multi-select {k}: the checkmark on a selected row is visible in checkbox/mark/default', mark[0] == 'visible' and to_hex(mark[1]) == EXP[k]['--vc-checkbox-mark-default'], str(mark))
             page.keyboard.press('Escape'); page.wait_for_timeout(100)
         set_theme(page, 'vcube', 'light')
@@ -339,7 +342,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         check('Multi-select (searchable): focus goes to the labelled search field, which is not a combobox and sits outside the listbox', page.evaluate("document.activeElement.getAttribute('aria-label')") == 'Search facilities' and srch.evaluate("(e) => e.closest('[role=listbox]') === null && e.getAttribute('role') === null"))
         page.get_by_role('option', name='Boston', exact=True).click(); page.wait_for_timeout(120)
         srch.fill('cant'); page.wait_for_timeout(200)
-        check('Multi-select (searchable): the query hides options (Boston hidden but still selected) and the count is announced', page.get_by_role('option').count() == 1 and page.get_by_role('option').first.inner_text().strip() == 'Canton' and 'Boston' in mt.inner_text() and '1 facility available' in page.locator('[role=status]').filter(has_text='available').first.inner_text())
+        check('Multi-select (searchable): the query hides options (Boston hidden but still selected) and the count is announced', page.locator('[role=option]').count() == 1 and page.locator('[role=option]').first.inner_text().strip() == 'Canton' and 'Boston' in mt.inner_text() and '1 facility available' in page.locator('[role=status]').filter(has_text='available').first.inner_text())
         page.get_by_role('option', name='Canton').click(); page.wait_for_timeout(120)
         check('Multi-select (searchable): selecting Canton while Boston is hidden counts both ("2 selected")', '2 selected' in mt.inner_text(), mt.inner_text())
         srch.fill('xyz'); page.wait_for_timeout(200)

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ActionMenu, ActionMenuItem, DataTable, DensityScope, DENSITIES, DENSITY_LABEL, type DataTableColumn, type DataTableSort } from '@vcube/ui';
-import { Card as Panel, Code, FigmaLink, Notes, PageHeader, Section, Segmented } from '../components';
+import { Card as Panel, Code, FigmaLink, Notes, PageHeader, Section, OptionSelect } from '../components';
 
 interface Order { id: string; origin: string; destination: string; cases: number; status: string; updated: string }
 
@@ -43,7 +43,7 @@ function Playground() {
   const [message, setMessage] = useState('');
   return (
     <Panel className="flex flex-col gap-4">
-      <Segmented labelAlways label="Container" value={width} options={[{ value: 'full', label: 'Full width' }, { value: 'narrow', label: '360px' }]} onChange={setWidth} />
+      <OptionSelect label="Container" value={width} options={[{ value: 'full', label: 'Full width' }, { value: 'narrow', label: '360px' }]} onChange={setWidth} />
       <div className="rounded-container bg-canvas p-4">
         <div style={{ maxWidth: width === 'narrow' ? 360 : undefined }}>
           <DataTable
@@ -119,6 +119,18 @@ export function DataTablePage() {
             'Status stays a word, never colour alone. Row action menus are named after the row.',
             'Below 640px of container width each row becomes a stacked item: identifier and actions, then every column as label / value. Set stackOnNarrow={false} for tables that must stay tabular (they then scroll inside their region).',
             'Not built yet: row selection, pagination, inline editing and sticky columns. They are separate patterns to add from Figma when they exist.',
+          ]}
+        />
+      </Section>
+
+      <Section title="Keyboard and accessibility">
+        <Notes
+          items={[
+            'Tab reaches the scroll region first (it is focusable and labelled), then each sort button and each row action in reading order. Wide tables scroll inside the region with the arrow keys, never the page.',
+            'Sort buttons activate with Enter or Space. The sorted column exposes aria-sort, and the change is announced politely.',
+            'The caption names the table; the row header (th scope="row") names each row for every cell announced.',
+            'Status is a word, never color alone. Rows are 32, 48 or 64 px by density, and the touch floor outranks them.',
+            'Stacked items below 640 px of container width keep every column as a label and value pair; no column is hidden.',
           ]}
         />
       </Section>

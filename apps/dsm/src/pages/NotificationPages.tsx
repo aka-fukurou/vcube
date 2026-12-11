@@ -9,7 +9,7 @@ import {
   type NotificationTask,
   type NotificationUpdate,
 } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, Segmented, TokenTable, Toggle } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 import inventoryIcon from '../assets/inventory-2.svg';
 import shippingIcon from '../assets/local-shipping.svg';
 import taskAltIcon from '../assets/task-alt.svg';
@@ -25,7 +25,7 @@ export function NotificationButtonPage() {
     <>
       <PageHeader title="Notification Button" intro={<>The single global entry point to the Notification Center: an Icon Button with a Badge on its top-right corner. Mirrors <FigmaLink node="263:344">Component / Buttons → Notification Button</FigmaLink>.</>} />
       <Section title="Try it" intro="The number is the total of unread notifications (tasks + updates). Hover or Tab to the button to see the tooltip.">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-40 flex-col items-center justify-center gap-4">
             <NotificationButton unread={unread} unavailable={unavailable} expanded={expanded} disabled={disabled} onClick={() => setExpanded((v) => !v)} data-testid="nb-demo" />
             <p className="type-meta-default text-secondary" data-testid="nb-name">Accessible name: “{notificationButtonName({ unread, unavailable })}”</p>
@@ -150,8 +150,8 @@ export function NotificationCenterPage() {
           </div>
           <div className="grid gap-4 px-4 pb-4 @min-[56rem]:grid-cols-2">
             <div className="flex flex-col gap-3">
-              <Segmented label="My tasks" value={tasksStatus} options={[{ value: 'ready', label: 'Items' }, { value: 'loading', label: 'Loading' }, { value: 'error', label: 'Error' }, { value: 'unavailable', label: 'Unavailable' }]} onChange={setTasksStatus} labelAlways />
-              <Segmented label="Updates" value={updatesStatus} options={[{ value: 'ready', label: 'Items' }, { value: 'loading', label: 'Loading' }, { value: 'error', label: 'Error' }, { value: 'unavailable', label: 'Unavailable' }]} onChange={setUpdatesStatus} labelAlways />
+              <OptionSelect label="My tasks" value={tasksStatus} options={[{ value: 'ready', label: 'Items' }, { value: 'loading', label: 'Loading' }, { value: 'error', label: 'Error' }, { value: 'unavailable', label: 'Unavailable' }]} onChange={setTasksStatus} />
+              <OptionSelect label="Updates" value={updatesStatus} options={[{ value: 'ready', label: 'Items' }, { value: 'loading', label: 'Loading' }, { value: 'error', label: 'Error' }, { value: 'unavailable', label: 'Unavailable' }]} onChange={setUpdatesStatus} />
             </div>
             <div className="flex flex-col gap-3">
               <Toggle label="No open tasks (updates only)" checked={onlyUpdates} onChange={setOnlyUpdates} />
@@ -186,7 +186,7 @@ export function NotificationCenterPage() {
           viewAllUpdatesHref={footer ? '#/patterns/notifications' : undefined}
         />
       </Section>
-      <Section title="Rules" intro="Decided with Tony, 1–2 Dec 2026. They live in the product layer; the components only render what they are given.">
+      <Section title="Rules" intro="Decided by the design owner, 1–2 Dec 2026. They live in the product layer; the components only render what they are given.">
         <Notes items={[
           'The bell counts unread notifications from both tabs. Opening the panel or switching tabs marks nothing as read; opening an item marks that item read.',
           '“My tasks 5” is the persistent count of open tasks. Reading never resolves a task: it stays until it is resolved, reassigned or cancelled.',

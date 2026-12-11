@@ -6,6 +6,9 @@ Task item 267:733, Update item 267:815). Called from verify_dsm.py; also runnabl
 """
 
 
+from header_controls import pick
+
+
 def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     def go(route, width=1440, height=900):
         page.set_viewport_size({'width': width, 'height': height})
@@ -206,7 +209,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     page.keyboard.press('Escape')
 
     # States: loading / error / unavailable never show a zero; the bell shows the dot.
-    page.locator('fieldset', has_text='My tasks').locator('label', has_text='Error').click(); page.wait_for_timeout(100)
+    pick(page, 'Error', 'My tasks'); page.wait_for_timeout(100)
     bell.click(); page.wait_for_timeout(250)
     es = [nc.locator('[data-vc-part=notification-state]').get_attribute('data-state'), nc.locator('[role=tab]').first.text_content(), bell.get_attribute('data-indicator'), bell.get_attribute('aria-label')]
     check('Error state: message and Try again; My tasks shows no count; the bell shows the dot ("unread count unavailable")',
@@ -215,7 +218,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     check('Try again reloads the list (back to items)', nc.locator('[data-vc-component=notification-task-item]').count() == 6)
     page.keyboard.press('Escape')
     for state in ('Loading', 'Unavailable'):
-        page.locator('fieldset', has_text='My tasks').locator('label', has_text=state).click(); page.wait_for_timeout(100)
+        pick(page, state, 'My tasks'); page.wait_for_timeout(100)
         bell.click(); page.wait_for_timeout(250)
         p = nc.locator('[data-vc-part=notification-state]')
         ok = p.get_attribute('data-state') == state.lower() and bell.get_attribute('data-indicator') == 'dot'
@@ -223,7 +226,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
             ok = ok and p.get_attribute('role') == 'status' and nc.locator('[data-vc-part=notification-list][aria-busy=true]').count() == 1
         check(f'{state} state: shown without a zero; the bell shows the dot' + ('; role="status" and aria-busy' if state == 'Loading' else ''), ok)
         page.keyboard.press('Escape')
-    page.locator('fieldset', has_text='My tasks').locator('label', has_text='Items').click()
+    pick(page, 'Items', 'My tasks')
     page.locator('label', has_text='No open tasks').click(); page.wait_for_timeout(100)
     page.get_by_role('button', name='Reset demo').click(); page.locator('label', has_text='No open tasks').click(); page.wait_for_timeout(100)
     bell.click(); page.wait_for_timeout(250)

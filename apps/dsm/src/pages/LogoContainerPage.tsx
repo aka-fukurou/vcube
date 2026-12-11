@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { APPEARANCES, APPEARANCE_LABEL, BRANDS, BRAND_LABEL, LogoContainer, ThemeScope } from '@vcube/ui';
-import { Card, Code, FigmaLink, Notes, PageHeader, Section, Segmented, comboLabel, useActiveTheme } from '../components';
+import { Card, Code, FigmaLink, Notes, PageHeader, Section, OptionSelect, comboLabel, useActiveTheme } from '../components';
 import { SampleCustomerLogo, SquareMark, VantageCubeLogo } from '../lib/artwork';
 import { byPath, valueIn } from '../lib/tokens';
 import { contrast } from '../lib/color';
@@ -45,7 +45,7 @@ export function LogoContainerPage() {
     <>
       <PageHeader title="Logo Container" intro={<>A logo slot for two placements, with swappable artwork. In a header it is one home link; in a card it is a static image. Mirrors <FigmaLink node="151:10097">Components / Branding → Logo Container</FigmaLink> and uses the exported React component <code>LogoContainer</code> from <code>@vcube/ui</code>.</>} />
       <Section title="Try it" intro="Switch the placement and swap the artwork. In the header, press Tab to reach the logo link (the keyboard focus ring shows only for keyboard focus) and Enter to follow it. In a card, nothing is focusable. Switch Appearance in the header and turn on Backing to see why dark surfaces need the plate.">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-56 flex-col justify-center gap-4 overflow-x-auto" data-testid="logo-stage">
             {placement === 'header' ? (
               <HeaderBar>
@@ -63,8 +63,8 @@ export function LogoContainerPage() {
             <p className="type-meta-default text-secondary">{ART[art].label} · ratio {ART[art].ratio}. {ART[art].note}</p>
           </Card>
           <Card className="flex flex-col gap-3">
-            <Segmented label="Placement" value={placement} options={[{ value: 'header', label: 'Header' }, { value: 'card', label: 'Card' }]} onChange={setPlacement} labelAlways />
-            <Segmented label="Artwork" value={art} options={[{ value: 'vantagecube', label: 'VantageCube' }, { value: 'customer', label: 'Customer' }, { value: 'square', label: 'Square' }]} onChange={setArt} labelAlways />
+            <OptionSelect label="Placement" value={placement} options={[{ value: 'header', label: 'Header' }, { value: 'card', label: 'Card' }]} onChange={setPlacement} />
+            <OptionSelect label="Artwork" value={art} options={[{ value: 'vantagecube', label: 'VantageCube' }, { value: 'customer', label: 'Customer' }, { value: 'square', label: 'Square' }]} onChange={setArt} />
             <label className="flex items-center gap-2 type-label-control">
               <input type="checkbox" checked={backing} onChange={(e) => setBacking(e.target.checked)} className="size-4 accent-[var(--vc-color-action-primary-background)] focus-visible:focus-ring" />
               Backing surface
@@ -110,7 +110,7 @@ export function LogoContainerPage() {
         </div>
       </Section>
       <Section title="Sizing and focus" intro={`Tokens and measurements for ${comboLabel(theme)}.`}>
-        <div className="overflow-x-auto rounded-container border border-subtle">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[40rem] border-collapse text-left">
             <thead className="bg-surface-subtle"><tr>{['Figma token', 'Value'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
             <tbody>
@@ -138,7 +138,7 @@ export function LogoContainerPage() {
         <Code>{`import { LogoContainer } from '@vcube/ui';
 
 // Header: one home link, first tab stop in the header. Named "<brandName> home"; the image inside has alt="".
-<LogoContainer placement="header" brandName="Genova Bio Solutions" homeHref="/" logo="/branding/logo.svg" />
+<LogoContainer placement="header" brandName="Example Customer" homeHref="/" logo="/branding/logo.svg" />
 
 // Card: static. Give the image alt text only if nothing nearby names the company.
 <LogoContainer placement="card" logo={<MyInlineSvg />} logoAlt="VantageCube" />
@@ -165,7 +165,7 @@ export function LogoContainerPage() {
           'No dark-surface VantageCube asset exists. Backing surface is the stopgap; confirm it or supply an approved dark wordmark.',
           'The Figma Focus/Ring effect has a hard-coded white 2px gap. On the dark themes the ring against that white gap measures 1.82:1 and 1.73:1, below 3:1. The code ring has no white band, so it is not affected, but the Figma style should bind the gap to the surface.',
           'logo-container/backing/background aliases the primitive color/white. This is the one approved exception to the rule that component colors alias semantic tokens (decided 1 Dec 2026).',
-          'The Genova Bio Solutions logo in the Figma review frames is a raster with an embedded white background. It is not reproduced here; the customer example above is a neutral placeholder.',
+          'The customer logo in the Figma review frames is a raster with an embedded white background. It is not reproduced here; the customer example above is a neutral placeholder.',
           'The VantageCube logo fills are bound to primitives in Figma, so a primitive change would recolor the logo. Consider unbinding to keep approved colors fixed.',
         ]} />
       </Section>
