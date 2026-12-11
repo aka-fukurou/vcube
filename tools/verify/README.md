@@ -20,6 +20,7 @@
 - Left Navigation (`navigation_checks.py`, or `run_navigation.py` on its own): rail and panel geometry, landmarks and `aria-current`, label weights, token fills and contrast in four themes, inset focus ring, Tab order, Hide/Show pages disclosure and focus, Pages = None, the 767/768/1023/1024 px breakpoints, the docked tablet panel, and the mobile drawer (modal, inert page, focus on the current page, Tab containment, Escape and focus return, closing on a link or on resize)
 - Card (`card_checks.py`): region spacing in every structure and density, dividers, outlined and elevated tokens in four themes, title styles, heading level and landmark name, 320px
 - Data Table (`table_checks.py`): table and region names, header and row-header scopes, tokens in four themes, sorting by mouse and keyboard with aria-sort and an announcement, numeric order, row actions, exact row heights per density, wrapping without clipping, stacked items in a narrow container, empty state, 320px
+- Documentation framework (`docs_checks.py`, or `run_docs.py` on its own): every page has one h1 and unique ids; review labels and the At a glance panel; `#/page/section` deep links (scroll, focus, reload, unknown section and page); the On this page rail (1440 px) and inline list (below 1280 px); skip link and focus on page change; token search; Brand, Appearance and Density controls and persistence; focusable named scroll regions; mobile menu; no horizontal overflow at 320 and 390 px
 - no console errors
 
 It also saves screenshots to `$SHOTS_DIR` (default `/tmp`).

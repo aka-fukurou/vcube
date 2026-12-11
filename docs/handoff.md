@@ -8,6 +8,16 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### Documentation site, 11 Dec 2026
+
+The DSM was extended into a browsable documentation site on `claude/youthful-ptolemy-kxx9o0`, built on the `integration/v2-design-system` merge (`e9136fd`: Notifications, Left Navigation and Avatar). Not merged, not published; Pages stays off. Authoring rules are in [dsm-authoring.md](dsm-authoring.md).
+
+- **Added:** a page registry (`apps/dsm/src/lib/docs.ts`) with a review label, note and "At a glance" facts for every page; deep links to sections (`#/page/section`) with permalinks; an "On this page" rail (from 1280 px) and inline list; pages Getting started, Component index (with the Figma pages that have no component in code), Guidelines (which component for which job, Figma and code differences), Accessibility, Tokens (tiers, naming, modes, search); a rewritten Overview; a refreshed Figma sync status (452 / `0x76e8e538`, with Card, Data Table, Left Navigation and Avatar); Keyboard and accessibility sections on Card and Data Table.
+- **Review labels** (Design approved, Approved with open items, Awaiting review) follow this file, not the author's judgment. Token values stay provisional on every page.
+- **Fixed in passing:** Avatar group demos passed `id` and `role` through to the avatar element (duplicate ids on the page); scrolling tables and code samples are now keyboard-focusable named regions; a customer name and a personal name were removed from page copy.
+- **Browser suite:** `docs_checks.py` added. Two existing checks were made layout-robust (the Action Menu opens below only if the trigger starts near the top of the viewport; Select options are "at least 32 px", since a narrower content column wraps more labels). Suite 649/649 on the production build (also served under a `/vcube/` subpath for the node-based checks).
+- **Open (not changed):** the Figma side-panel and page-template pages have no component in code; the Avatar page's user-picker triggers fail axe `label-content-name-mismatch` (4 nodes), and the Card page's demo section-card duplicates a landmark name (both predate this work).
+
 ### Avatar, 7 Dec 2026
 
 Seven-phase project (research → architecture → visual exploration → component engineering → validation → documentation → implementation), each phase approved by Tony; Gate 6 approved and Phase 7 started on 7 Dec 2026. Phase reports and the decision log are in [docs/avatar/](avatar/). Branch `claude/happy-allen-n3svgs`, stacked on `claude/funny-cannon-kkeh2w` (Left Navigation).

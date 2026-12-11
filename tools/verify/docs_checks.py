@@ -1,0 +1,103 @@
+"""Browser checks for the documentation framework: page registry and review labels, deep links to sections,
+the On this page navigation, keyboard use, theme and density controls, the focusable scroll regions, and mobile navigation.
+
+Called from verify_dsm.py; also runnable on its own through run_docs.py. Screen-reader output is NOT covered.
+"""
+import re
+
+PAGES_WITH_STATUS = ['buttons/button', 'cards/card', 'avatar/avatar', 'navigation/left-navigation', 'patterns/notifications', 'foundations/colors']
+
+
+def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
+    def go(route, width=1440, height=900):
+        page.set_viewport_size({'width': width, 'height': height})
+        page.goto('about:blank'); page.goto(BASE + '#/' + route); page.wait_for_load_state('networkidle'); page.wait_for_timeout(350)
+
+    # ------------------------------------------------------------------ Structure: every page is reachable, has one h1 and unique ids
+    go('overview')
+    hrefs = page.eval_on_selector_all('#manual-nav li a', 'els => els.map(a => a.getAttribute("href"))')
+    check('Docs: sidebar lists the documentation pages and every component page', len(hrefs) >= 31 and len(hrefs) == len(set(hrefs)), str(len(hrefs)))
+    bad = []
+    for h in hrefs:
+        page.goto('about:blank'); page.goto(BASE + h); page.wait_for_timeout(250)
+        info = page.evaluate("""() => { const ids = [...document.querySelectorAll('main [id]')].map(e => e.id); return [document.querySelectorAll('main h1').length, ids.length - new Set(ids).size, document.documentElement.scrollWidth - document.documentElement.clientWidth]; }""")
+        if info[0] != 1 or info[1] != 0 or info[2] > 1: bad.append((h, info))
+    check('Docs: every page has exactly one h1, no duplicate ids and no horizontal page overflow at 1440px', not bad, str(bad[:3]))
+
+    # ------------------------------------------------------------------ Review labels
+    for route in PAGES_WITH_STATUS:
+        go(route)
+        st = page.get_by_test_id('doc-status')
+        check(f'Docs: {route} shows a review label as text with its note', st.is_visible() and re.search(r'Design approved|Approved, open items|Awaiting review', st.inner_text()) is not None, st.inner_text() if st.count() else 'missing')
+    go('buttons/button')
+    glance = page.get_by_test_id('at-a-glance').inner_text()
+    check('Docs: component pages show At a glance with import, source and Figma link', 'Import' in glance and 'Source' in glance and 'Figma' in glance and page.get_by_test_id('at-a-glance').get_by_role('link').count() == 1, glance[:120])
+    check('Docs: sidebar tags are text and the nav link name stays the page name', page.locator('#manual-nav [data-nav-status]').count() > 10 and page.get_by_role('navigation', name='Manual').get_by_role('link', name='Button', exact=True).count() == 1)
+
+    # ------------------------------------------------------------------ Deep links
+    go('foundations/colors/primitive-ramps')
+    top = page.evaluate("document.getElementById('primitive-ramps').getBoundingClientRect().top")
+    check('Docs: #/page/section scrolls the section into view below the sticky header', 0 <= top < 200, str(top))
+    check('Docs: the deep link focuses the section heading and keeps the page title', page.evaluate("document.activeElement.id") == 'primitive-ramps-h' and page.locator('main h1').inner_text() == 'Colors')
+    page.reload(); page.wait_for_timeout(500)
+    top = page.evaluate("document.getElementById('primitive-ramps').getBoundingClientRect().top")
+    check('Docs: reloading a section URL keeps the section', 0 <= top < 200, str(top))
+    page.goto(BASE + '#/forms/select/no-such-section'); page.wait_for_timeout(300)
+    check('Docs: an unknown section still shows its page', page.locator('main h1').inner_text() == 'Select')
+    page.goto(BASE + '#/no-such-page'); page.wait_for_timeout(300)
+    check('Docs: an unknown page falls back to the overview', page.locator('main h1').inner_text() == 'VCube Design System Manual')
+    go('forms/select')
+    link = page.locator('main section h2 a').first
+    link.focus(); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+    check('Docs: a section permalink works from the keyboard and updates the address', re.search(r'#/forms/select/[a-z0-9-]+$', page.url) is not None, page.url)
+
+    # ------------------------------------------------------------------ On this page
+    go('avatar/avatar')
+    rail = page.get_by_test_id('toc-rail')
+    check('Docs: 1440px shows the On this page rail and hides the inline list', rail.is_visible() and not page.get_by_test_id('toc-inline').is_visible())
+    rail.locator('a').nth(3).click(); page.wait_for_timeout(400)
+    check('Docs: choosing an On this page link deep links and marks the current section', re.search(r'#/avatar/avatar/[a-z0-9-]+$', page.url) is not None and rail.locator('[aria-current="location"]').count() == 1, page.url)
+    go('avatar/avatar', 1100, 800)
+    check('Docs: 1100px shows the inline On this page list, not the rail', page.get_by_test_id('toc-inline').is_visible() and not page.get_by_test_id('toc-rail').is_visible())
+
+    # ------------------------------------------------------------------ Keyboard and controls
+    go('overview')
+    page.reload(); page.wait_for_timeout(300)
+    page.keyboard.press('Tab')
+    check('Docs: the first Tab stop is the skip link and Enter moves focus to the content', page.evaluate("document.activeElement.textContent") == 'Skip to content' and (page.keyboard.press('Enter') or True) and page.evaluate("document.activeElement.id") == 'main')
+    page.locator('#manual-nav a[href="#/foundations/tokens"]').click(); page.wait_for_timeout(300)
+    check('Docs: choosing a page moves focus to the content', page.evaluate("document.activeElement.id") == 'main')
+    page.get_by_label('Search tokens').fill('action-primary'); page.wait_for_timeout(200)
+    check('Docs: the token search returns matches', page.locator('main table').last.locator('tbody tr').count() > 0)
+    go('cards/card')
+    page.locator('header label', has_text=re.compile(r'^\s*Dark\s*$')).click(); page.locator('header label', has_text=re.compile(r'^\s*Custom\s*$')).click(); page.locator('header label', has_text=re.compile(r'^\s*Compact\s*$')).click()
+    got = page.evaluate("[document.documentElement.dataset.vcBrand, document.documentElement.dataset.vcAppearance, document.documentElement.dataset.vcDensity]")
+    check('Docs: Brand, Appearance and Density controls set their attributes on a section page', got == ['custom', 'dark', 'compact'], str(got))
+    page.reload(); page.wait_for_timeout(300)
+    got = page.evaluate("[document.documentElement.dataset.vcBrand, document.documentElement.dataset.vcAppearance, document.documentElement.dataset.vcDensity]")
+    check('Docs: the theme and density choice persists across a reload', got == ['custom', 'dark', 'compact'], str(got))
+    page.locator('header label', has_text=re.compile(r'^\s*VCube\s*$')).click(); page.locator('header label', has_text=re.compile(r'^\s*Light\s*$')).click(); page.locator('header label', has_text=re.compile(r'^\s*Comfortable\s*$')).click()
+
+    # ------------------------------------------------------------------ Scroll regions
+    go('guidelines', 390, 844)
+    regions = page.evaluate("[...document.querySelectorAll('main [data-scroll-region]')].map(e => [e.tabIndex, e.getAttribute('role'), e.getAttribute('aria-label')])")
+    labels = [r[2] for r in regions]
+    check('Docs: at 390px tables that scroll sideways are focusable named regions with unique names', len(regions) >= 1 and all(r[0] == 0 and r[1] == 'region' and r[2] for r in regions) and len(labels) == len(set(labels)), str(regions[:2]))
+
+    # ------------------------------------------------------------------ Mobile navigation and overflow
+    go('overview', 390, 844)
+    check('Docs: 390px hides the sidebar and shows Menu', not page.locator('#manual-nav').is_visible() and page.get_by_role('button', name='Menu', exact=True).is_visible())
+    page.get_by_role('button', name='Menu', exact=True).click(); page.wait_for_timeout(200)
+    page.locator('#manual-nav a[href="#/avatar/avatar"]').click(); page.wait_for_timeout(400)
+    check('Docs: choosing a page in the mobile menu closes it and shows the page', not page.locator('#manual-nav').is_visible() and page.locator('main h1').inner_text() == 'Avatar')
+    page.get_by_test_id('toc-inline').locator('summary').click()
+    page.get_by_test_id('toc-inline').locator('a').nth(2).click(); page.wait_for_timeout(400)
+    check('Docs: the inline On this page list deep links on a phone', re.search(r'#/avatar/avatar/[a-z0-9-]+$', page.url) is not None, page.url)
+    over = []
+    for w in (320, 390):
+        for route in ('overview', 'getting-started', 'guidelines', 'accessibility', 'foundations/tokens', 'components', 'status'):
+            go(route, w, 800)
+            o = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            if o > 1: over.append((w, route, o))
+    check('Docs: no page-level horizontal overflow at 320 and 390px on the documentation pages', not over, str(over))
+    go('overview')

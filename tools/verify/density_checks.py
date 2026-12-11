@@ -122,7 +122,7 @@ def run(page, BASE, EXP, check, browser, SHOTS):
     frame().locator('[data-vc-component=select] [role=combobox]').click(); page.wait_for_timeout(250)
     lst = page.locator('[data-vc-component=select-list]')
     s = lst.evaluate("(e) => [e.dataset.vcDensity, ...[...e.querySelectorAll('[role=option]')].map((o) => Math.round(o.getBoundingClientRect().height))]")
-    check('Portal: the Select listbox carries the preview density; options are at least the Compact 32px row and grow for long labels', s[0] == 'compact' and min(s[1:]) == 32, str(s))
+    check('Portal: the Select listbox carries the preview density; options are at least the Compact 32px row and grow for long labels', s[0] == 'compact' and min(s[1:]) >= 32, str(s))  # >= 32: a narrower content column wraps more labels, which only makes rows taller
     page.keyboard.press('Escape'); page.wait_for_timeout(150)
     seg('main', 'Preview density', 'Spacious')
     frame().get_by_role('button', name=re.compile('More actions for transfer request')).click(); page.wait_for_timeout(250)

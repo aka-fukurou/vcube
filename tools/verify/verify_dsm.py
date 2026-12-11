@@ -189,14 +189,14 @@ with sync_playwright() as p:
     page.set_viewport_size({'width': 1440, 'height': 900}); page.goto(BASE + '#/foundations/typography'); page.wait_for_timeout(300)
     check('1440px: left sidebar visible, Menu button hidden', page.locator('#manual-nav').is_visible() and not page.get_by_role('button', name='Menu', exact=True).is_visible())
     page.get_by_role('navigation', name='Manual').get_by_role('link', name='Colors').click(); page.wait_for_timeout(200)
-    check('1440px: sidebar link navigates and marks the current page', page.url.endswith('#/foundations/colors') and page.get_by_role('navigation', name='Manual').locator('[aria-current="page"]').inner_text() == 'Colors')
+    check('1440px: sidebar link navigates and marks the current page', page.url.endswith('#/foundations/colors') and page.get_by_role('navigation', name='Manual').locator('[aria-current="page"] span').first.inner_text() == 'Colors')
 
     # 7. Navigation mirrors the Figma pages
     page.set_viewport_size({'width': 1440, 'height': 900}); page.goto(BASE + '#/overview'); page.wait_for_timeout(300)
     nav = page.get_by_role('navigation', name='Manual')
-    links = [a.inner_text() for a in nav.get_by_role('link').all()]
-    check('sidebar links follow the Figma pages', links == ['Overview', 'Figma sync status', 'Colors', 'Typography', 'Spacing & shape', 'Density & Responsive', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Notification Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'Action Menu', 'Logo Container', 'Card', 'Data Table', 'Avatar', 'Badge', 'Tooltip', 'Left Navigation', 'Tabs', 'Notification Center'], str(links))
-    heads = [e.inner_text() for e in nav.locator('p').all()]
+    links = [a.locator('span').first.inner_text() for a in nav.locator('li a').all()]
+    check('sidebar links follow the documentation structure, then the Figma pages', links == ['Overview', 'Getting started', 'Component index', 'Guidelines', 'Accessibility', 'Figma sync status', 'Tokens', 'Colors', 'Typography', 'Spacing & shape', 'Density & Responsive', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Notification Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'Action Menu', 'Logo Container', 'Card', 'Data Table', 'Avatar', 'Badge', 'Tooltip', 'Left Navigation', 'Tabs', 'Notification Center'], str(links))
+    heads = [e.inner_text() for e in nav.locator('p:not([data-testid="nav-legend"])').all()]
     check('sidebar groups: Foundations, Buttons, Forms, Menus, Branding, Cards, Tables, Avatar, Indicators, Navigation, Patterns', heads == ['Foundations', 'Buttons', 'Forms', 'Menus', 'Branding', 'Cards', 'Tables', 'Avatar', 'Indicators', 'Navigation', 'Patterns'], str(heads))
 
     # 8. Button: three types x three sizes from the same component
@@ -238,6 +238,7 @@ with sync_playwright() as p:
     o = page.evaluate(ring)
     check('Action Menu trigger: keyboard focus ring is 2px solid', o == ['solid', '2px'], str(o))
     rows_before = page.evaluate("() => [...document.querySelectorAll('[data-testid=orders] li')].map(li => li.getBoundingClientRect().height)")
+    trig.evaluate("(e) => e.scrollIntoView({ block: 'start' })")  # the page header and At a glance panel push the demo down: start from the top of the viewport so the menu has room below
     page.keyboard.press('Enter'); page.wait_for_timeout(250)
     menu = page.get_by_role('menu')
     items = menu.get_by_role('menuitem')
@@ -357,6 +358,8 @@ with sync_playwright() as p:
     navigation_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
     import avatar_checks
     avatar_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
+    import docs_checks
+    docs_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
 
     # density, responsive and touch targets (changes the stored density, so it runs last and resets to Comfortable)
     import density_checks
