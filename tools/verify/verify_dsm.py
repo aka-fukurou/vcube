@@ -9,6 +9,7 @@ Expected values come from the token source via tools/verify/expected.mjs, so the
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pathlib import Path
+from header_controls import choose
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:4173/'
@@ -28,8 +29,8 @@ def to_hex(rgb):
     return '#' + ''.join(f'{int(x):02X}' for x in m.groups()) if m else rgb
 
 def set_theme(page, brand, appearance):
-    page.locator('header label', has_text=LABEL[brand]).click()
-    page.locator('header label', has_text=LABEL[appearance]).click()
+    choose(page, LABEL[brand])
+    choose(page, LABEL[appearance])
     page.wait_for_timeout(300)
 
 with sync_playwright() as p:

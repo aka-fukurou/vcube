@@ -33,6 +33,9 @@ CLIPPED = """(root) => [...root.querySelectorAll('[data-vc-component=button], [d
   .map((e) => (e.getAttribute('data-vc-component') || e.getAttribute('role') || e.tagName) + ':' + e.textContent.trim().slice(0, 20))"""
 
 
+from header_controls import choose
+
+
 def run(page, BASE, EXP, check, browser, SHOTS):
     exact = lambda s: re.compile(rf'^\s*{re.escape(s)}\s*$')
 
@@ -45,7 +48,7 @@ def run(page, BASE, EXP, check, browser, SHOTS):
         page.set_viewport_size({'width': width, 'height': 900}); page.goto(BASE + '#/' + route); page.wait_for_load_state('networkidle'); page.wait_for_timeout(250)
 
     def header_density(d):
-        seg('header', 'Density', DLABEL[d])
+        choose(page, DLABEL[d])
 
     frame = lambda: page.get_by_test_id('dr-preview')
 

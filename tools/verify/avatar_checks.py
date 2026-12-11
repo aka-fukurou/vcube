@@ -4,6 +4,8 @@ Avatar Button 844:1691; Data Table/Cell content/Person 845:79959; Select and Mul
 Called from verify_dsm.py; also runnable on its own through run_avatar.py. Screen-reader output and forced-colors mode are NOT covered.
 """
 
+from header_controls import choose
+
 ROUTE = 'avatar/avatar'
 SIZES = {'xs': 24, 'sm': 32, 'md': 40, 'lg': 48, 'xl': 64}
 
@@ -24,9 +26,9 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
           [x[0] for x in g] == [24, 32, 40, 48, 64] and all(x[0] == x[1] for x in g) and all(float(x[2].replace('px', '')) >= x[0] / 2 for x in g), str(g))
     sizes = {}
     for d in ('compact', 'comfortable', 'spacious'):
-        page.locator('header label', has_text=d.capitalize()).click(); page.wait_for_timeout(150)
+        choose(page, d.capitalize()); page.wait_for_timeout(150)
         sizes[d] = [x[0] for x in geom('[data-testid=avatar-sizes] [data-vc-component=avatar]')]
-    page.locator('header label', has_text='Comfortable').click()
+    choose(page, 'Comfortable')
     check('Avatar: density never changes the size (Compact, Comfortable and Spacious are identical)', sizes['compact'] == sizes['comfortable'] == sizes['spacious'] == [24, 32, 40, 48, 64], str(sizes))
 
     # ------------------------------------------------------------------ Type per size

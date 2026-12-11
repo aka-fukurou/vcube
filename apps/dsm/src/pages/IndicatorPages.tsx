@@ -14,7 +14,7 @@ export function BadgePage() {
     <>
       <PageHeader title="Badge" intro={<>A small, non-interactive indicator attached to another element. Mirrors <FigmaLink node="260:68">Components / Indicators → Badge</FigmaLink>. It is hidden from assistive technology: the element it belongs to must say the same thing in its accessible name.</>} />
       <Section title="Try it">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-40 items-center justify-center" data-testid="badge-demo">
             <Badge type={type} appearance={appearance} count={count} cutout={cutout} />
           </Card>

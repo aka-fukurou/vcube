@@ -15,7 +15,7 @@ export function Overview() {
         intro="The working reference for VCube V2, the design system for VantageCube, a B2B supply-chain exchange platform. It documents foundations, tokens and live components rendered from the same @vcube/ui library the dashboard will use. Switch Brand, Appearance and Density in the header and every example updates in place."
       />
       <Section title="What VCube is" intro="A white-label design system: one set of components whose look comes entirely from token values.">
-        <div className="grid gap-4 @min-[48rem]:grid-cols-3">
+        <div className="grid gap-6 @min-[48rem]:grid-cols-3">
           {[
             ['Tokens, not overrides', 'Primitives, a brand slot, semantic tokens and component tokens. Components bind component or semantic tokens only, so a theme changes values and never classes or props.'],
             ['Brand and appearance are independent', 'Brand (VCube, or the Custom test brand) and appearance (Light, Dark) combine into four themes. Density and responsive modes are separate settings again.'],
@@ -29,7 +29,7 @@ export function Overview() {
         </div>
       </Section>
       <Section title="Who it serves" intro="Three readers, each with a starting point.">
-        <div className="grid gap-4 @min-[48rem]:grid-cols-3">
+        <div className="grid gap-6 @min-[48rem]:grid-cols-3">
           <Card className="flex flex-col gap-2">
             <h3 className="type-heading-group">Designers</h3>
             <p className="type-body-compact">Check what a component does, which states exist and what is still under review. Figma holds the values; this manual shows them live in all four themes.</p>
@@ -48,7 +48,7 @@ export function Overview() {
         </div>
       </Section>
       <Section title="How Figma, code and this manual relate" intro="One direction of authority: Figma, then the token JSON, then the library, then this manual.">
-        <ol className="grid gap-4 @min-[48rem]:grid-cols-3">
+        <ol className="grid gap-6 @min-[48rem]:grid-cols-3">
           {[
             ['1. Figma file', 'VCube Design System V2 is the authority for token values and component properties. Values change here first.'],
             ['2. Code library', `packages/ui holds the token JSON (${tokens.length} variables, checked against Figma by checksum) and the React components in @vcube/ui.`],
@@ -65,7 +65,7 @@ export function Overview() {
         <p className="type-body-compact max-w-[80ch] text-secondary">A difference between Figma and code is a defect in one of them. Known differences that affect how you use a component are listed under <a className={link} href="#/guidelines/figma-and-code-differences">Guidelines → Figma and code differences</a>.</p>
       </Section>
       <Section title="Review status" intro={`Review labels follow the approvals recorded in the repository (docs/handoff.md, as of 8 Dec 2026), not this manual’s authors. Of ${components.length} components: ${by('approved')} design approved, ${by('open-items')} approved with open items, ${by('review')} awaiting review.`}>
-        <div className="grid gap-3 @min-[48rem]:grid-cols-3">
+        <div className="grid gap-6 @min-[48rem]:grid-cols-3">
           {(['approved', 'open-items', 'review'] as DocStatus[]).map((k) => (
             <Card key={k} className="flex flex-col items-start gap-2" data-status-legend={k}>
               <StatusBadge status={k} />
@@ -79,7 +79,7 @@ export function Overview() {
         </Card>
       </Section>
       <Section title="The library in numbers" intro="Counted from the generated token manifest and this manual’s registry.">
-        <div className="grid gap-4 @min-[48rem]:grid-cols-4">
+        <div className="grid gap-6 @min-[48rem]:grid-cols-4">
           {[
             ['Primitives', `${count('primitive')}`, 'Raw ramps, spacing, radius, borders, type sizes.'],
             ['Brand slot', `${count('brand')}`, 'brand/50–950 → blue (VCube) or forest (Custom).'],

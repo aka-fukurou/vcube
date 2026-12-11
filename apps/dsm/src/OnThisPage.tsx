@@ -16,27 +16,40 @@ export function useSections(page: string): SectionLink[] {
   return list;
 }
 
-const link = 'block rounded-small px-2 py-1.5 type-body-compact focus-visible:focus-ring';
+const link = 'block rounded-control px-3 py-2 type-body-compact focus-visible:focus-ring';
 
-/** Narrow and mid widths: a disclosure at the top of the page. Hidden from 1280px, where the rail shows. */
+/** Narrow and mid widths: a disclosure beside the status chip that opens a list. Hidden from 1536px, where the rail shows. */
 export function OnThisPageInline({ sections, page }: { sections: SectionLink[]; page: string }) {
   if (sections.length < 2) return null;
+  const close = (el: HTMLElement, refocus: boolean) => {
+    const d = el.closest('details');
+    d?.removeAttribute('open');
+    if (refocus) d?.querySelector('summary')?.focus();
+  };
   return (
-    <details className="mb-6 rounded-container border border-subtle bg-surface xl:hidden" data-testid="toc-inline">
-      <summary className="cursor-pointer rounded-container px-4 py-3 type-label-control focus-visible:focus-ring">On this page ({sections.length})</summary>
-      <ul className="flex flex-col gap-0.5 px-2 pb-3">
-        {sections.map((s) => <li key={s.id}><a className={`${link} text-link`} href={`#/${page}/${s.id}`}>{s.title}</a></li>)}
+    <details
+      className="group/toc relative min-[96rem]:hidden"
+      data-testid="toc-inline"
+      onKeyDown={(e) => { if (e.key === 'Escape') close(e.currentTarget, true); }}
+    >
+      <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-control px-3 py-2 type-label-control text-link focus-visible:focus-ring [&::-webkit-details-marker]:hidden">
+        On this page
+        <span aria-hidden className="type-meta-default text-secondary">({sections.length})</span>
+        <svg aria-hidden viewBox="0 0 16 16" className="size-4 transition-transform group-open/toc:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M4 6l4 4 4-4" /></svg>
+      </summary>
+      <ul className="absolute left-0 top-full z-30 sm:left-auto sm:right-0 mt-2 flex max-h-[60vh] w-72 max-w-[calc(100vw-2.5rem)] flex-col gap-0.5 overflow-y-auto rounded-container border border-subtle bg-surface p-2 shadow-overlay">
+        {sections.map((s) => <li key={s.id}><a className={`${link} text-primary hover:bg-surface-subtle`} href={`#/${page}/${s.id}`} onClick={(e) => close(e.currentTarget, false)}>{s.title}</a></li>)}
       </ul>
     </details>
   );
 }
 
-/** From 1280px: a sticky rail to the right of the content. */
+/** From 1536px: a sticky rail to the right of the content. */
 export function OnThisPageRail({ sections, page, current, inert }: { sections: SectionLink[]; page: string; current: string | null; inert?: boolean }) {
   if (sections.length < 2) return null;
   return (
-    <nav aria-label="On this page" inert={inert} data-testid="toc-rail" className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-56 shrink-0 overflow-y-auto border-l border-subtle px-3 py-8 xl:block">
-      <p className="mb-2 px-2 type-label-status text-secondary">On this page</p>
+    <nav aria-label="On this page" inert={inert} data-testid="toc-rail" className="sticky top-[5rem] hidden h-[calc(100dvh-5rem)] w-60 shrink-0 overflow-y-auto px-5 py-14 min-[96rem]:block">
+      <p className="mb-3 px-3 type-label-status text-secondary">On this page</p>
       <ul className="flex flex-col gap-0.5">
         {sections.map((s) => (
           <li key={s.id}>

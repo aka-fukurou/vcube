@@ -33,7 +33,7 @@ export function MultiSelectPage() {
     <>
       <PageHeader title="Multi-select" intro={<>Choose any number of options from a short list, for dashboard filters (applies immediately) and form fields (a draft; the parent form owns Save). Mirrors <FigmaLink node="136:3471">Component / Forms → Multi-select</FigmaLink> and uses the exported React component <code>MultiSelect</code> from <code>@vcube/ui</code>.</>} />
       <Section title="Try it" intro="Enter, Space or Down open the panel. Down, Up, Home and End move focus (never selection); Space toggles and the panel stays open; Escape closes and returns focus; Tab leaves; a click outside closes. The trigger shows a summary, and Clear sits beside it as its own button.">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-72 flex-col justify-start">
             <MultiSelect
               label="Facilities"

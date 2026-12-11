@@ -25,7 +25,7 @@ export function NotificationButtonPage() {
     <>
       <PageHeader title="Notification Button" intro={<>The single global entry point to the Notification Center: an Icon Button with a Badge on its top-right corner. Mirrors <FigmaLink node="263:344">Component / Buttons → Notification Button</FigmaLink>.</>} />
       <Section title="Try it" intro="The number is the total of unread notifications (tasks + updates). Hover or Tab to the button to see the tooltip.">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-40 flex-col items-center justify-center gap-4">
             <NotificationButton unread={unread} unavailable={unavailable} expanded={expanded} disabled={disabled} onClick={() => setExpanded((v) => !v)} data-testid="nb-demo" />
             <p className="type-meta-default text-secondary" data-testid="nb-name">Accessible name: “{notificationButtonName({ unread, unavailable })}”</p>

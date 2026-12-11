@@ -47,7 +47,7 @@ export function SpacingShape() {
         </div>
       </Section>
       <Section title="Borders">
-        <div className="grid gap-4 @min-[48rem]:grid-cols-3">
+        <div className="grid gap-6 @min-[48rem]:grid-cols-3">
           {[
             ['border border-subtle', 'border/subtle · 1px', 'Card edges, table dividers (decorative)'],
             ['border border-default', 'border/default · 1px', 'Input and control boundaries (≥ 3:1)'],

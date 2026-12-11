@@ -28,7 +28,7 @@ export function TextFieldPage() {
     <>
       <PageHeader title="Text Field" intro={<>A single-line text input with a label, optional icons, a Clear button, helper text and an error message. Mirrors <FigmaLink node="65:167">Component / Forms → Text Field</FigmaLink> and uses the exported React component <code>TextField</code> from <code>@vcube/ui</code>.</>} />
       <Section title="Try it" intro="Type to see Clear appear (only with a value, while the field or Clear has focus). Tab order is the input, Clear, then the trailing action. The decorative trailing icon gives its slot to Clear; the functional action never does.">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-48 flex-col justify-center">
             <TextField
               label={label}

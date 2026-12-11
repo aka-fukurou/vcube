@@ -213,7 +213,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         page.get_by_role('checkbox', name='Disabled', exact=True).uncheck()
         em = page.get_by_test_id('tf-email')
         em.fill('nope'); page.get_by_role('heading', name='Validation example').click(); page.wait_for_timeout(150)
-        check('Text Field validation: invalid on blur shows the correction without moving focus', em.get_attribute('aria-invalid') == 'true' and 'complete email address' in page.locator('[data-vc-part=error]').nth(1).inner_text())
+        check('Text Field validation: invalid on blur shows the correction without moving focus', em.get_attribute('aria-invalid') == 'true' and 'complete email address' in page.locator('main [data-vc-part=error]').nth(1).inner_text())
         em.fill('name@example.com'); page.wait_for_timeout(120)
         check('Text Field validation: the error clears as soon as the value is valid', em.get_attribute('aria-invalid') is None)
         for b, a in COMBOS:
@@ -224,7 +224,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
 
     def _sec_select():
         go('forms/select')
-        nat = page.locator('select').first
+        nat = page.locator('main select').first
         check('Select (native): a styled <select> named by its <label for>, placeholder is a hidden disabled first option', nat.evaluate("(e) => [e.tagName, document.querySelector('label[for=\"' + e.id + '\"]') !== null, e.options[0].value === '' && e.options[0].disabled && e.options[0].hidden]") == ['SELECT', True, True])
         form = page.locator('section').filter(has_text='Required form field')
         page.get_by_role('button', name='Request transfer').click(); page.wait_for_timeout(120)
@@ -264,7 +264,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         check('Select (custom): hover moves the highlight but never selects', st_filter.get_attribute('aria-activedescendant') == o4.get_attribute('id') and o4.get_attribute('aria-selected') == 'false')
         o4.click(); page.wait_for_timeout(250)
         check('Select (custom): clicking a row commits and closes', st_filter.inner_text() == 'Received' and lb.count() == 0)
-        st_filter.click(); page.wait_for_timeout(250); page.mouse.click(700, 120); page.wait_for_timeout(200)
+        st_filter.click(); page.wait_for_timeout(250); page.mouse.click(700, 40); page.wait_for_timeout(200)
         check('Select (custom): a click outside closes without a change', lb.count() == 0 and st_filter.inner_text() == 'Received')
         for b, a in COMBOS:
             set_theme(page, b, a); st_filter.click(); page.wait_for_timeout(250); k = f'{b}-{a}'
@@ -323,9 +323,9 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
             set_theme(page, b, a); trig.click(); page.wait_for_timeout(250); k = f'{b}-{a}'
             pn = page.locator('[data-vc-component=multi-select-panel]')
             d = pn.evaluate("(e) => { const s = getComputedStyle(e); return [e.dataset.vcBrand, e.dataset.vcAppearance, s.backgroundColor]; }")
-            bx = page.get_by_role('option').nth(0).locator('span').nth(1).evaluate("(e) => getComputedStyle(e).backgroundColor")
+            bx = page.locator('[role=option]').nth(0).locator('span').nth(1).evaluate("(e) => getComputedStyle(e).backgroundColor")
             check(f'Multi-select {k}: panel carries the scope; fill = select-list/background, selected box = checkbox/selected fill', d[0] == b and d[1] == a and to_hex(d[2]) == EXP[k]['--vc-select-list-background'] and to_hex(bx) == EXP[k]['--vc-checkbox-selected-background-default'], str([d, bx]))
-            mark = page.get_by_role('option').nth(0).locator('span[aria-hidden]').last.evaluate("(e) => [getComputedStyle(e).visibility, getComputedStyle(e).backgroundColor]")
+            mark = page.locator('[role=option]').nth(0).locator('span[aria-hidden]').last.evaluate("(e) => [getComputedStyle(e).visibility, getComputedStyle(e).backgroundColor]")
             check(f'Multi-select {k}: the checkmark on a selected row is visible in checkbox/mark/default', mark[0] == 'visible' and to_hex(mark[1]) == EXP[k]['--vc-checkbox-mark-default'], str(mark))
             page.keyboard.press('Escape'); page.wait_for_timeout(100)
         set_theme(page, 'vcube', 'light')
@@ -339,7 +339,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         check('Multi-select (searchable): focus goes to the labelled search field, which is not a combobox and sits outside the listbox', page.evaluate("document.activeElement.getAttribute('aria-label')") == 'Search facilities' and srch.evaluate("(e) => e.closest('[role=listbox]') === null && e.getAttribute('role') === null"))
         page.get_by_role('option', name='Boston', exact=True).click(); page.wait_for_timeout(120)
         srch.fill('cant'); page.wait_for_timeout(200)
-        check('Multi-select (searchable): the query hides options (Boston hidden but still selected) and the count is announced', page.get_by_role('option').count() == 1 and page.get_by_role('option').first.inner_text().strip() == 'Canton' and 'Boston' in mt.inner_text() and '1 facility available' in page.locator('[role=status]').filter(has_text='available').first.inner_text())
+        check('Multi-select (searchable): the query hides options (Boston hidden but still selected) and the count is announced', page.locator('[role=option]').count() == 1 and page.locator('[role=option]').first.inner_text().strip() == 'Canton' and 'Boston' in mt.inner_text() and '1 facility available' in page.locator('[role=status]').filter(has_text='available').first.inner_text())
         page.get_by_role('option', name='Canton').click(); page.wait_for_timeout(120)
         check('Multi-select (searchable): selecting Canton while Boston is hidden counts both ("2 selected")', '2 selected' in mt.inner_text(), mt.inner_text())
         srch.fill('xyz'); page.wait_for_timeout(200)

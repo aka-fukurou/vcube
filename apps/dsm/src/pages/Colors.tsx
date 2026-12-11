@@ -146,7 +146,7 @@ function Pairs() {
           <span className="type-meta-default text-secondary">error text on surface: <Ratio fg="color.feedback.error.text" bg="color.surface.default" /> · error border: <Ratio fg="color.feedback.error.border" bg="color.surface.default" min={3} /></span>
         </div>
       </div>
-      <div className="grid gap-4 @min-[48rem]:grid-cols-3">
+      <div className="grid gap-6 @min-[48rem]:grid-cols-3">
         <div className="flex flex-col gap-2">
           <h3 className="type-heading-group">Inventory condition</h3>
           <div className="flex flex-wrap gap-3"><Label fam="inventory.demand" shape="ring">Demand</Label><Label fam="inventory.excess" shape="square">Excess</Label></div>

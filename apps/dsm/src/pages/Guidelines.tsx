@@ -26,7 +26,7 @@ export function Guidelines() {
     <>
       <PageHeader title="Guidelines" intro="How to read this manual, which component to reach for, where Figma and code differ, and what is not covered yet." />
       <Section title="Review status" intro="Every foundation and component page carries one of three labels, shown under its title and in the sidebar. Labels follow the approvals recorded in the repository (docs/handoff.md, as of 8 Dec 2026).">
-        <div className="grid gap-3 @min-[48rem]:grid-cols-3">
+        <div className="grid gap-6 @min-[48rem]:grid-cols-3">
           {(['approved', 'open-items', 'review'] as DocStatus[]).map((k) => (
             <Card key={k} className="flex flex-col items-start gap-2">
               <StatusBadge status={k} />

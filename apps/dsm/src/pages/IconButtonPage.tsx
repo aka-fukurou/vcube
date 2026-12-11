@@ -15,7 +15,7 @@ export function IconButtonPage() {
     <>
       <PageHeader title="Icon Button" intro={<>A fixed 40 × 40 circular target holding a 20px glyph or a tabular number. Mirrors <FigmaLink node="54:217">Component / Buttons → Icon Button</FigmaLink> and uses the exported React component <code>IconButton</code> from <code>@vcube/ui</code>.</>} />
       <Section title="Try it" intro="Hover, press, Tab to focus, then Enter or Space. Every instance needs a purpose-specific accessible name; the glyph or figure is never the name.">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-40 flex-col items-start justify-center gap-4">
             {type === 'icon'
               ? <IconButton aria-label={name} icon={<Star />} disabled={disabled} onClick={() => setClicks((n) => n + 1)} data-testid="icon-button-demo" />

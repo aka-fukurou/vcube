@@ -34,7 +34,7 @@ export function SelectPage() {
     <>
       <PageHeader title="Select" intro={<>A single-selection field for choosing one value from a short, predefined list. Mirrors <FigmaLink node="95:681">Component / Forms → Select</FigmaLink> and uses the exported React component <code>Select</code> from <code>@vcube/ui</code>. Figma recommends the native popup wherever it meets the design, so that is the default; the custom popup is the select-only combobox.</>} />
       <Section title="Try it" intro="Native: the browser draws the list (always use it on touch devices). Custom: Enter, Space or Down open it; Up, Down, Home, End, Page Up and Page Down move the highlight; typing jumps by first letter; Enter or Space commits; Escape closes; Tab commits and moves on. Hover moves the highlight but never selects.">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-56 flex-col justify-start">
             <Select
               label="Destination facility"

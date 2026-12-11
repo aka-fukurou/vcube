@@ -4,6 +4,7 @@
 
 Same setup as verify_dsm.py (Python Playwright; set CHROME to use a preinstalled Chromium).
 """
+from header_controls import choose
 import json, os, re, subprocess, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -28,8 +29,8 @@ def to_hex(rgb):
     return '#' + ''.join(f'{int(x):02X}' for x in m.groups()) if m else rgb
 
 def set_theme(page, brand, appearance):
-    page.locator('header label', has_text=LABEL[brand]).click()
-    page.locator('header label', has_text=LABEL[appearance]).click()
+    choose(page, LABEL[brand])
+    choose(page, LABEL[appearance])
     page.wait_for_timeout(300)
 
 with sync_playwright() as p:

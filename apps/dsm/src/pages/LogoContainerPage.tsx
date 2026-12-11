@@ -45,7 +45,7 @@ export function LogoContainerPage() {
     <>
       <PageHeader title="Logo Container" intro={<>A logo slot for two placements, with swappable artwork. In a header it is one home link; in a card it is a static image. Mirrors <FigmaLink node="151:10097">Components / Branding → Logo Container</FigmaLink> and uses the exported React component <code>LogoContainer</code> from <code>@vcube/ui</code>.</>} />
       <Section title="Try it" intro="Switch the placement and swap the artwork. In the header, press Tab to reach the logo link (the keyboard focus ring shows only for keyboard focus) and Enter to follow it. In a card, nothing is focusable. Switch Appearance in the header and turn on Backing to see why dark surfaces need the plate.">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-56 flex-col justify-center gap-4 overflow-x-auto" data-testid="logo-stage">
             {placement === 'header' ? (
               <HeaderBar>

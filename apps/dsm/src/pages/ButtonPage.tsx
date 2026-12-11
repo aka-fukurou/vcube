@@ -86,7 +86,7 @@ export function ButtonPage() {
     <>
       <PageHeader title="Button" intro={<>The action control, imported from the same public entry point the VantageCube dashboard will use: <code>import {'{'} Button {'}'} from '@vcube/ui'</code>. Mirrors the Figma component <FigmaLink node="39:393">Component / Buttons → Button</FigmaLink>: three types, three sizes, five states and optional leading and trailing icons.</>} />
       <Section title="Try it" intro="Hover, press, Tab to focus, then Enter or Space to activate. Switch Brand and Appearance in the header: the same instance restyles with no prop or class change.">
-        <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+        <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-40 flex-col items-start justify-center gap-4">
             <Button
               ref={ref}

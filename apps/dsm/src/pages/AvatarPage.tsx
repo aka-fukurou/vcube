@@ -46,7 +46,7 @@ function Playground() {
   const [tint, setTint] = useState(false);
   const [name, setName] = useState('Priya Raman');
   return (
-    <div className="grid gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
+    <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
       <Card className="flex min-h-40 items-center justify-center">
         <Avatar
           data-testid="avatar-demo"

@@ -5,6 +5,8 @@ Called from verify_dsm.py; also runnable on its own through run_docs.py. Screen-
 """
 import re
 
+from header_controls import choose
+
 PAGES_WITH_STATUS = ['buttons/button', 'cards/card', 'avatar/avatar', 'navigation/left-navigation', 'patterns/notifications', 'foundations/colors']
 
 
@@ -52,13 +54,13 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     check('Docs: a section permalink works from the keyboard and updates the address', re.search(r'#/forms/select/[a-z0-9-]+$', page.url) is not None, page.url)
 
     # ------------------------------------------------------------------ On this page
-    go('avatar/avatar')
+    go('avatar/avatar', 1600, 900)
     rail = page.get_by_test_id('toc-rail')
-    check('Docs: 1440px shows the On this page rail and hides the inline list', rail.is_visible() and not page.get_by_test_id('toc-inline').is_visible())
+    check('Docs: 1600px shows the On this page rail and hides the inline list', rail.is_visible() and not page.get_by_test_id('toc-inline').is_visible())
     rail.locator('a').nth(3).click(); page.wait_for_timeout(400)
     check('Docs: choosing an On this page link deep links and marks the current section', re.search(r'#/avatar/avatar/[a-z0-9-]+$', page.url) is not None and rail.locator('[aria-current="location"]').count() == 1, page.url)
-    go('avatar/avatar', 1100, 800)
-    check('Docs: 1100px shows the inline On this page list, not the rail', page.get_by_test_id('toc-inline').is_visible() and not page.get_by_test_id('toc-rail').is_visible())
+    go('avatar/avatar', 1440, 900)
+    check('Docs: 1440px shows the inline On this page list, not the rail', page.get_by_test_id('toc-inline').is_visible() and not page.get_by_test_id('toc-rail').is_visible())
 
     # ------------------------------------------------------------------ Keyboard and controls
     go('overview')
@@ -70,13 +72,13 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     page.get_by_label('Search tokens').fill('action-primary'); page.wait_for_timeout(200)
     check('Docs: the token search returns matches', page.locator('main table').last.locator('tbody tr').count() > 0)
     go('cards/card')
-    page.locator('header label', has_text=re.compile(r'^\s*Dark\s*$')).click(); page.locator('header label', has_text=re.compile(r'^\s*Custom\s*$')).click(); page.locator('header label', has_text=re.compile(r'^\s*Compact\s*$')).click()
+    choose(page, 'Dark'); choose(page, 'Custom'); choose(page, 'Compact')
     got = page.evaluate("[document.documentElement.dataset.vcBrand, document.documentElement.dataset.vcAppearance, document.documentElement.dataset.vcDensity]")
     check('Docs: Brand, Appearance and Density controls set their attributes on a section page', got == ['custom', 'dark', 'compact'], str(got))
     page.reload(); page.wait_for_timeout(300)
     got = page.evaluate("[document.documentElement.dataset.vcBrand, document.documentElement.dataset.vcAppearance, document.documentElement.dataset.vcDensity]")
     check('Docs: the theme and density choice persists across a reload', got == ['custom', 'dark', 'compact'], str(got))
-    page.locator('header label', has_text=re.compile(r'^\s*VCube\s*$')).click(); page.locator('header label', has_text=re.compile(r'^\s*Light\s*$')).click(); page.locator('header label', has_text=re.compile(r'^\s*Comfortable\s*$')).click()
+    choose(page, 'VCube'); choose(page, 'Light'); choose(page, 'Comfortable')
 
     # ------------------------------------------------------------------ Scroll regions
     go('guidelines', 390, 844)
@@ -90,9 +92,15 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     page.get_by_role('button', name='Menu', exact=True).click(); page.wait_for_timeout(200)
     page.locator('#manual-nav a[href="#/avatar/avatar"]').click(); page.wait_for_timeout(400)
     check('Docs: choosing a page in the mobile menu closes it and shows the page', not page.locator('#manual-nav').is_visible() and page.locator('main h1').inner_text() == 'Avatar')
-    page.get_by_test_id('toc-inline').locator('summary').click()
-    page.get_by_test_id('toc-inline').locator('a').nth(2).click(); page.wait_for_timeout(400)
-    check('Docs: the inline On this page list deep links on a phone', re.search(r'#/avatar/avatar/[a-z0-9-]+$', page.url) is not None, page.url)
+    toc = page.get_by_test_id('toc-inline')
+    toc.locator('summary').click()
+    box = toc.locator('ul').bounding_box()
+    check('Docs: the inline On this page list opens as a popover that stays inside the viewport', toc.locator('ul').is_visible() and box['x'] >= 0 and box['x'] + box['width'] <= 390, str(box))
+    page.keyboard.press('Escape'); page.wait_for_timeout(100)
+    check('Docs: Escape closes the inline list and returns focus to its summary', not toc.locator('ul').is_visible() and page.evaluate("document.activeElement.tagName") == 'SUMMARY')
+    toc.locator('summary').click()
+    toc.locator('a').nth(2).click(); page.wait_for_timeout(400)
+    check('Docs: the inline On this page list deep links on a phone and closes', re.search(r'#/avatar/avatar/[a-z0-9-]+$', page.url) is not None and not toc.locator('ul').is_visible(), page.url)
     over = []
     for w in (320, 390):
         for route in ('overview', 'getting-started', 'guidelines', 'accessibility', 'foundations/tokens', 'components', 'status'):

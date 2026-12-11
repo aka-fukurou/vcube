@@ -210,7 +210,7 @@ export function DensityResponsivePage() {
       </Section>
 
       <Section title="The three densities">
-        <div className="grid gap-4 @min-[48rem]:grid-cols-3">
+        <div className="grid gap-6 @min-[48rem]:grid-cols-3">
           {[
             ['Compact', 'Data-heavy, expert, repeated work on a mouse and keyboard: dense tables, filter bars, side-by-side comparisons, long operational shifts.', 'Controls 28/32/40px; tighter gaps. On touch devices, controls still grow to 44px.'],
             ['Comfortable (default)', 'Most screens: forms, dashboards, mixed mouse, keyboard and touch use.', 'Controls 32/40/48px; the approved V2 spacing.'],
