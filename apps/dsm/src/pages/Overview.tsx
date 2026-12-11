@@ -25,7 +25,7 @@ export function Overview() {
       />
       <Section title="Status">
         <Card className="flex flex-col gap-2">
-          <p className="type-body-compact">Token values mirror the VCube Design System V2 Figma file exactly ({tokenStatus.source}). They are <strong className="type-heading-group">provisional</strong> until the typography, color ramps and themes are approved. This milestone covers foundations and one component (Button).</p>
+          <p className="type-body-compact">Token values mirror the VCube Design System V2 Figma file exactly ({tokenStatus.source}). They are <strong className="type-heading-group">provisional</strong> until the typography, color ramps and themes are approved. Components in code: Button, Action Menu and Logo Container. The rest of the Figma file (Icon Button, Text Button and the form controls) is listed on the Figma sync status page.</p>
         </Card>
       </Section>
       <Section title="Three tiers" intro="Components bind component or semantic tokens only. Primitives and the brand slot are never used directly.">

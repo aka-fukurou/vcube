@@ -8,52 +8,50 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
-### Update, 30 Nov 2026: palette and page-title revision (approved in Figma, code NOT yet synced)
+### Figma sync and components, 1 Dec 2026
 
-At Tony's request the V2 Figma file was revised, and **Tony approved the ramps, the green-400 anchor and the page titles on 30 Nov 2026**. Tony will run the sync to code himself in Claude Code. **The token JSON and React/Tailwind code have not been changed yet.** Everything needed is in [sync-2026-11-30.json](sync-2026-11-30.json), and the steps are under "Sync to code" below.
+Figma was re-read (read-only) and the code synced to it. Full findings, with Figma node links and repo paths, are in [audit-2026-12-01.md](audit-2026-12-01.md); nodes and the new baseline are in [figma-sync.md](figma-sync.md#last-sync).
 
-- **Typography decision (approved by Tony):** all V2 font sizes are approved **except the page titles**, which change as follows:
-  - **`Title/Page`:** new style, Inter **Bold 700, 36/47**, matching V1 Header 2. Main page heading where the page has room for a prominent title.
-  - **`Title/Page Compact`:** the previous 24/32 Semi Bold `Title/Page` style, renamed. Used for dense workspaces and layouts with less room for the heading.
-  - The old 20/28 `Title/Page compact` style is **retired** and was deleted from Figma once no layer used it.
-  - Code still has the old scale in `tokens/typography.json`.
-- **Palette (approved):** five primitive ramps were rebuilt around fixed anchors. Variables were updated in place, so every alias still resolves.
+- **Foundations:** Figma is now 357 variables (`0x79cc39f7`), code identical. The 230 variables from 30 Nov are unchanged; added 4 semantic and 123 component tokens, plus the text style `Label/Control underline`. The approved page titles match Figma exactly (Title/Page Bold 36/47, Title/Page Compact Semi Bold 24/32).
+- **Components in code:**
+  - **Button** synced to Figma: Primary, Secondary, Ghost × Small, Medium, Large, leading and trailing icons. API additive; default height 36 → 40px (migration note on the DSM Button page).
+  - **Action Menu** (Figma `Components / Menus`): trigger, surface, items; roving focus, Escape/Tab behavior, portal with flip and viewport containment, per the written Figma handoff.
+  - **Logo Container** (Figma `Components / Branding`): header (home link) and card (static) with swappable artwork.
+- **Also built, after Tony's go-ahead on 1 Dec 2026:** Icon Button, Text Button, Text Field (Clear, icons, trailing action, helper and error), Select (native default; custom select-only combobox), Multi-select (clear, search, summary), Checkbox (incl. indeterminate) and Radio + Radio Group. Every component in the Figma file is now in code, each with a DSM page, measured contrast and browser checks.
+- **DSM navigation** mirrors the Figma pages: Buttons, Forms (status only), Menus, Branding, plus a "Figma sync status" page.
+- **Decided:** the two component-tier allowances (raw px sizes; `logo-container/backing/background → color/white`) were approved on 1 Dec 2026 and are now written into `CLAUDE.md`.
+- **Decided on 1 Dec 2026:** build the remaining components; the Figma Focus/Ring gap should bind to `color/surface/default` (a Figma change; the code is unaffected); keep the white backing plate until a dark-surface wordmark exists; the compact mark and dark wordmark are deferred to the next iteration.
+- **Waiting for Tony:** the Action Menu details Figma leaves open (recommendation in the audit), and the open design questions on each new DSM page.
+- **Assets:** the VantageCube logo layers and menu icons were downloaded from Figma through an allowed host (`www.figma.com`, added to this environment's network allowlist). The Genova customer raster is not reproduced; the DSM uses neutral placeholders.
 
-  | Ramp | Fixed anchor |
-  | --- | --- |
-  | `color/neutral` (Tony's "grey") | 500 `#7189A7` |
-  | `color/blue` | 600 `#0258D5`; 500 `#1574FE` and 900 `#00255B` also kept exact |
-  | `color/green` | 400 `#0D813E` |
-  | `color/amber` (Tony's "yellow") | 400 `#FBC02D` |
-  | `color/red` | 700 `#BE230F` |
+### DSM publishing and responsive layout, 30 Nov 2026
 
-  - **Semantic changes, Dark mode only:** `color/status/success/border` and `color/feedback/success/border` move from `green/400` to `green/300`.
-  - **Contrast:** 95 pairings pass in all four themes.
-- **Figma is now ahead of the JSON:**
-  - Figma checksum: **230 variables, `0x7701c773`**. The JSON still produces the old baseline, 227 and `0x26c0979f`. Three new primitives account for the difference (below).
-  - Figma binds the new `Title/Page` style to three **new primitives**, `font/size/36`, `font/line-height/47` and `font/weight/700`. They need to be added to `primitives.json` too.
-- **Green anchor confirmed by Tony:** `#0D813E` stays at `green/400`. The anchor is dark (4.97:1 on white), so the six darker steps are tightly packed and light-mode success text (`green/800`) and icons (`green/600`) are very dark. Possible later refinement: use `green/600` for text and `green/400` for borders and icons in Light so the anchor shows. Not done, and not approved. Red has a milder version of this: danger icons use `red/600`, lighter than the `red/700` anchor.
+- The DSM now has a responsive layout (left sidebar from 1024px; below that a compact header, a Menu button that opens a full-screen section menu, and Brand/Appearance always in the header) and a GitHub Actions workflow that builds, tests and browser-verifies it on every PR and deploys it to GitHub Pages from `main`. See [deploy.md](deploy.md).
+- **Not live yet.** The workflow only exists on this branch, so the first deployment happens when it reaches `main` (merge #1, #2, then this PR, in that order), and only after **Settings → Pages → Source: GitHub Actions** is set. Whether the private repository can publish Pages depends on the plan; the fallback is a public `aka-fukurou/vcube-dsm` repository holding only the built site, which needs Tony's approval.
+- The "Provisional" badge now reads "pending DSM review": the ramps and page titles were approved in Figma on 30 Nov, and what remains is Tony's review of the synced themes in the DSM.
+
+### Synced to code, 30 Nov 2026
+
+The approved 30 Nov Figma revision is now in the token JSON, the generated CSS/Tailwind, the DSM and the verification suite. Figma was re-read first, read-only, and matched the spec exactly. Nodes and baseline are in [figma-sync.md](figma-sync.md#last-sync).
+
+- **Typography:**
+  - `Title/Page`: Inter Bold 700, 36/47. `Title/Page Compact`: Inter Semi Bold 600, 24/32 (the old `Title/Page` 24/32, renamed). The old 20/28 `Title/Page compact` is gone.
+  - New primitives `font.size.36`, `font.line-height.47`, `font.weight.700`.
+  - Choosing between the titles is a layout/density decision, not a breakpoint. The DSM page header uses `Title/Page`; the in-context specimen shows `Title/Page` in a 1200px frame and `Title/Page Compact` in a 360px frame.
+  - All other text styles in Figma equal the code scale (checked for size, line height, weight, family). No other typography differences.
+- **Palette:** 52 of the 55 ramp values changed in code (three were already equal). Anchors verified in Figma and code: neutral 500 `#7189A7`, blue 600 `#0258D5` (500 `#1574FE` and 900 `#00255B` kept), green 400 `#0D813E`, amber 400 `#FBC02D`, red 700 `#BE230F`.
+- **Semantic:** only Dark mode `color/status/success/border` and `color/feedback/success/border` changed, from `green/400` to `green/300`. They still meet 3:1 (5.75:1 on surface, 6.98:1 on their background) in VCube Dark and Custom Dark; Light is unchanged.
+- **Checks:** `npm run figma:checksum` gives 230 / `0x7701c773`, equal to Figma. The VCube Dark primary button background is now `#9BC2FF` (blue/300) in the trace test.
+- **Still pending design review (unchanged from before):** green and red are dark at their anchors, so Light success text uses `green/800` and icons `green/600`. A possible refinement is to use `green/600` for text and `green/400` for borders and icons in Light. Not done and not approved.
 - **Review specimens** on the `_Foundations QA` page:
   - [Primitive ramps](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=23-45) (`23:45`)
   - [Page titles](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=24-45) (`24:45`)
-- The earlier QA specimens (`8:46`, `16:45`) are no longer in the file.
-
-#### Sync to code (next step for Claude Code)
-
-On a feature branch, in this order. Values are in [sync-2026-11-30.json](sync-2026-11-30.json).
-
-1. Update the 55 primitive color values, add the three font primitives, change the two Dark success-border aliases, and update `type.title.page` and `type.title.page-compact` in `typography.json`.
-2. Change the hardcoded VCube Dark primary-button value in `build-tokens.test.mjs` from `#7DB3FF` to `#9BC2FF`. That is the only existing test that fails (checked on a scratch copy).
-3. `npm run tokens`, `npm test`, `npm run figma:checksum`. It must print **230 and `0x7701c773`**. Run the Figma snippet in [figma-sync.md](figma-sync.md) to confirm Figma still gives the same.
-4. Update DSM copy and specimens: the Typography page, the Colors page (anchor markers) and the "No Bold 700" rule.
-5. `npm run build`, `npm run preview` and `npm run verify`, then look at the screenshots in all four themes. The verification suite compares live colors with the JSON, so it should follow the new values.
-6. Update the baseline hash in figma-sync.md, delete `sync-2026-11-30.json`, and open a PR for Tony's review.
 
 ## What was actually completed
 
 ### Figma: [VCube Design System V2](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=3-107)
 
-- **Variables (227):** Primitives 135, Brand 11 (modes VCube and Custom), Semantic 76 (modes Light and Dark), Component 5. Each has scopes and `var(--vc-…)` web code syntax. Primitives and Brand are hidden from publishing.
+- **Variables (230):** Primitives 138, Brand 11 (modes VCube and Custom), Semantic 76 (modes Light and Dark), Component 5. Each has scopes and `var(--vc-…)` web code syntax. Primitives and Brand are hidden from publishing.
 - **Styles:** 12 text styles and 3 effect styles (Elevation/Overlay, Elevation/Modal, Focus/Ring).
 - **Foundations page sections:** Token architecture (with the primary-button trace through all four combinations), Color, Typography, Spacing & shape.
 - **Foundations QA page:** specimens in all four brand × appearance combinations, plus a verification-results section.
@@ -78,9 +76,9 @@ Node IDs and collection IDs are in [figma-sync.md](figma-sync.md).
 
 | Check | Result | How |
 | --- | --- | --- |
-| Figma ↔ JSON parity | Matched at `0x26c0979f` (227) until the 30 Nov revision. Figma is now 230 variables, `0x7701c773`, which equals the JSON with the sync spec applied (verified on a scratch copy) | `npm run figma:checksum` + snippet in figma-sync.md |
-| Unit tests | 7/7 | `npm test`: tier rules, brand anchors, button trace ×4, bypass rejection, meaning hues not from brand, mapping rules, WCAG contrast of 37 pairings ×4 |
-| Browser suite | 77/77 on the production build | `npm run verify`: all 183 color tokens ×4 combos, Button states, keyboard, focus ring, nested scopes, 375/768/1440 px, console |
+| Figma ↔ JSON parity | Matched at 357 variables, `0x79cc39f7`, after the 1 Dec sync (230 / `0x7701c773` on 30 Nov) | `npm run figma:checksum` + snippet in figma-sync.md |
+| Unit tests | 14/14 | `npm test`: tier rules, brand anchors, button trace ×4, bypass rejection, meaning hues not from brand, mapping rules, WCAG contrast of 37 pairings ×4 |
+| Browser suite | 374/374 on the production build and also served under a `/vcube/` subpath (1 Dec). 129/129 on 30 Nov | `npm run verify`: all 183 color tokens ×4 combos, Button states, keyboard, focus ring, nested scopes, 375/768/1440 px, console |
 | Visual review | Screenshots reviewed by Claude | Not a substitute for Tony's review |
 | **Not verified** | — | Screen reader output, Windows forced-colors mode, Safari/Firefox, real dashboard data density |
 
@@ -96,7 +94,7 @@ Node IDs and collection IDs are in [figma-sync.md](figma-sync.md).
 
 ## Waiting for Tony's review
 
-1. **Figma foundations:** the revised ramps and page titles were approved on 30 Nov. The four themes, once synced to code, still need Tony's review in the DSM, so token values stay provisional until then.
+1. **Figma foundations:** the revised ramps and page titles were approved on 30 Nov and are now synced. The four themes still need Tony's review in the DSM (including the new Page titles comparison), so token values stay provisional until then.
 2. **PR #1:** the DSM and the primary Button, the first interactive component.
 3. **Dark-mode primary button:** a light fill (brand/300) with dark text, rather than a saturated fill with white text. This was chosen to meet contrast; it needs a design call.
 4. **Info status color:** it uses the blue primitive ramp, the same hue family as the VCube brand, although it doesn't alias the brand slot. Decide whether it needs a distinct hue so it isn't confused with actions.
@@ -122,18 +120,12 @@ These came out of the audit and remain unanswered. They decide component states 
 ## Next implementation step (after approval)
 
 1. Apply Tony's review changes **in Figma first**. Then update the token JSON, run `npm run tokens`, `npm test`, and `npm run figma:checksum`, and compare with Figma. Update the baseline hash in figma-sync.md.
-2. Merge PR #1, then retarget this branch to `main`.
-3. Build **library 0.1** in Figma and code together, one component per PR, each with a DSM page and browser checks. Proposed order, driven by the first dashboard flow:
-   1. Status label + Inventory tag (meaning tokens, word + icon)
-   2. Quantity input (units, on hand vs available)
-   3. Data table row and cells (tabular data styles)
-   4. Key-value list
-   5. Side panel
-   6. Inline message
-   7. Select
-   8. Dialog
-   9. Toast
-4. Then **M3:** a readiness check of the library against the dashboard flow. Then **M4:** redesign the **internal exchange flow** in VantageCube Dashboard V2.
+2. Merge PR #1, then #2, then #4 (each retargets automatically); the first merge to `main` that contains `.github/workflows/dsm.yml` deploys the DSM. Set **Settings → Pages → Source: GitHub Actions** first ([deploy.md](deploy.md)).
+3. Decide the items in [audit-2026-12-01.md](audit-2026-12-01.md#decisions-needed).
+4. Review the new components in the DSM and settle the open questions at the end of each page.
+5. Then **M3:** a readiness check of the library against the dashboard flow, and **M4:** redesign the **internal exchange flow** in VantageCube Dashboard V2.
+
+Earlier chat proposals for the component order (status label, quantity input, data table row, key-value list, side panel, inline message, dialog, toast) are **not** in the Figma file and are not evidence of what exists; check Figma before building any of them.
 
 The proposed dashboard structure (one overview plus two work queues, excess and demand) is a **hypothesis**, not an approved decision.
 

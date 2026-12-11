@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadTokens, validate, resolve, utilitiesFor, toCssVar, COMBOS } from './build-tokens.mjs';
+import { loadTokens, validate, resolve, utilitiesFor, toCssVar, COMBOS, COMPONENT_PRIMITIVE_ALIASES } from './build-tokens.mjs';
 
 const t = loadTokens();
 
@@ -11,7 +11,7 @@ test('token source passes every tier rule', () => {
 test('primary button background resolves through all three tiers in every combination', () => {
   const expected = {
     'vcube-light': ['button.primary.background.default', 'color.action.primary.background', 'brand.600', 'color.blue.600', '#0258D5'],
-    'vcube-dark': ['button.primary.background.default', 'color.action.primary.background', 'brand.300', 'color.blue.300', '#7DB3FF'],
+    'vcube-dark': ['button.primary.background.default', 'color.action.primary.background', 'brand.300', 'color.blue.300', '#9BC2FF'],
     'custom-light': ['button.primary.background.default', 'color.action.primary.background', 'brand.600', 'color.forest.600', '#3C7817'],
     'custom-dark': ['button.primary.background.default', 'color.action.primary.background', 'brand.300', 'color.forest.300', '#9FD474'],
   };
@@ -87,4 +87,174 @@ test('semantic pairings meet WCAG contrast in all four combinations', () => {
     }
   }
   assert.deepEqual(failures, []);
+});
+
+// ---------- Component tier (synced from Figma 1 Dec 2026: 128 component tokens)
+
+test('component tokens: colors alias semantic tokens, sizes are raw px, one named primitive exception', () => {
+  const aliasOfPrimitive = [];
+  for (const [path, tok] of t.component) {
+    const isAlias = typeof tok.value === 'string' && /^\{.+\}$/.test(tok.value);
+    if (!isAlias) assert.match(String(tok.value), /^\d+(\.\d+)?px$/, `${path} must be an alias or a raw px dimension`);
+    if (tok.type === 'color') assert.ok(isAlias, `${path}: a color must be an alias`);
+    if (isAlias) {
+      const target = tok.value.slice(1, -1);
+      if (t.primitive.has(target)) aliasOfPrimitive.push(path);
+    }
+  }
+  assert.deepEqual(aliasOfPrimitive, ['logo-container.backing.background']);
+  assert.deepEqual([...COMPONENT_PRIMITIVE_ALIASES], ['logo-container.backing.background']);
+  assert.equal(t.component.size, 128);
+});
+
+test('a component color that aliases a primitive outside the exception list is rejected', () => {
+  const bad = { ...t, component: new Map(t.component) };
+  bad.component.set('action-menu.surface.background', { type: 'color', value: '{color.white}' });
+  assert.match(validate(bad).join('\n'), /bypasses tiers/);
+});
+
+test('page titles match Figma: Title/Page Bold 36/47, Title/Page Compact Semi Bold 24/32', () => {
+  const page = t.typography.get('type.title.page').value;
+  const compact = t.typography.get('type.title.page-compact').value;
+  const px = (ref) => resolve(t, ref.slice(1, -1), COMBOS[0]).value;
+  assert.deepEqual([px(page.fontSize), px(page.lineHeight), px(page.fontWeight)], ['36px', '47px', 700]);
+  assert.deepEqual([px(compact.fontSize), px(compact.lineHeight), px(compact.fontWeight)], ['24px', '32px', 600]);
+});
+
+test('component utility naming', () => {
+  const names = (p) => utilitiesFor(p, 'component').map((u) => u.name);
+  assert.deepEqual(names('button.secondary.border.default'), ['border-button-secondary']);
+  assert.deepEqual(names('button.ghost.background.hover'), ['bg-button-ghost-hover']);
+  assert.deepEqual(names('button.disabled.text'), ['text-button-disabled']);
+  assert.deepEqual(names('action-menu.item.background.focused'), ['bg-action-menu-item-focused']);
+  assert.deepEqual(names('action-menu.item.icon.disabled'), ['icon-action-menu-item-disabled']);
+  assert.deepEqual(names('action-menu.item.focus'), ['outline-action-menu-item']);
+  assert.deepEqual(names('icon-button.foreground.hover'), ['text-icon-button-hover']);
+  assert.deepEqual(names('logo-container.backing.background'), ['bg-logo-container-backing']);
+  assert.deepEqual(names('action-menu.surface.width'), []); // sizes have no utility
+});
+
+// Component pairings that the DSM shows, checked in all four themes. [foreground, background, minimum]
+const SURFACE = 'color.surface.default';
+const COMPONENT_PAIRS = [
+  // Button
+  ['button.primary.text.default', 'button.primary.background.default', 4.5],
+  ['button.primary.text.default', 'button.primary.background.hover', 4.5],
+  ['button.primary.text.default', 'button.primary.background.pressed', 4.5],
+  ['button.secondary.text.default', SURFACE, 4.5],
+  ['button.secondary.border.default', SURFACE, 3],
+  ['button.secondary.text.default', 'button.secondary.background.hover', 4.5],
+  ['button.secondary.text.default', 'button.secondary.background.pressed', 4.5],
+  ['button.ghost.text.default', SURFACE, 4.5],
+  ['button.ghost.text.default', 'button.ghost.background.hover', 4.5],
+  ['button.ghost.text.default', 'button.ghost.background.pressed', 4.5],
+  ['button.focus.ring', SURFACE, 3],
+  // Action Menu
+  ['icon-button.foreground.default', 'color.canvas.default', 3],
+  ['icon-button.foreground.default', SURFACE, 3],
+  ['icon-button.foreground.default', 'color.surface.subtle', 3],
+  ['icon-button.foreground.hover', 'icon-button.background.pressed', 3],
+  ['icon-button.foreground.hover', 'icon-button.background.hover', 3],
+  ['button.focus.ring', 'color.canvas.default', 3],
+  ['button.focus.ring', 'color.surface.subtle', 3],
+  ['action-menu.item.text.default', 'action-menu.surface.background', 4.5],
+  ['action-menu.item.text.default', 'action-menu.item.background.hover', 4.5],
+  ['action-menu.item.text.default', 'action-menu.item.background.focused', 4.5],
+  ['action-menu.item.icon.default', 'action-menu.surface.background', 3],
+  ['action-menu.item.icon.default', 'action-menu.item.background.hover', 3],
+  ['action-menu.item.icon.default', 'action-menu.item.background.focused', 3],
+  ['action-menu.item.focus', 'action-menu.item.background.focused', 3],
+  ['action-menu.item.focus', 'action-menu.surface.background', 3],
+  ['action-menu.surface.border', 'color.canvas.default', 3],
+  // Logo Container: the keyboard ring against the header surface and the page below it
+  ['color.focus.ring', SURFACE, 3],
+  ['color.focus.ring', 'color.canvas.default', 3],
+  // Text Button
+  ['text-button.text.default', SURFACE, 4.5],
+  ['text-button.text.default', 'color.canvas.default', 4.5],
+  ['text-button.text.pressed', SURFACE, 4.5],
+  // Text Field
+  ['color.text.primary', 'text-field.background.default', 4.5],
+  ['text-field.text.placeholder', 'text-field.background.default', 4.5],
+  ['text-field.text.helper', SURFACE, 4.5],
+  ['color.feedback.error.text', SURFACE, 4.5],
+  ['text-field.border.default', 'text-field.background.default', 3],
+  ['text-field.border.hover', 'text-field.background.default', 3],
+  ['text-field.border.active', 'text-field.background.default', 3],
+  ['text-field.border.error', 'text-field.background.default', 3],
+  ['text-field.icon.default', 'text-field.background.default', 3],
+  ['color.feedback.error.icon', SURFACE, 3],
+  // Select and Multi-select
+  ['select.text.value', 'select.background.default', 4.5],
+  ['select.text.placeholder', 'select.background.default', 4.5],
+  ['select.text.helper', SURFACE, 4.5],
+  ['select.border.default', 'select.background.default', 3],
+  ['select.border.active', 'select.background.default', 3],
+  ['select.border.error', 'select.background.default', 3],
+  ['select.icon.default', 'select.background.default', 3],
+  ['select-option.text.default', 'select-list.background', 4.5],
+  ['select-option.text.default', 'select-option.background.hover', 4.5],
+  ['select-option.text.default', 'select-option.background.highlighted', 4.5],
+  ['select-option.text.default', 'select-option.background.selected', 4.5],
+  ['select-option.check', 'select-option.background.selected', 3],
+  ['select-option.highlight', 'select-option.background.highlighted', 3],
+  ['select-option.highlight', 'select-option.background.selected', 3],
+  ['select-list.border', 'color.canvas.default', 3],
+  // Checkbox (the same box is the Multi-select option indicator)
+  ['checkbox.label.default', SURFACE, 4.5],
+  ['checkbox.helper.default', SURFACE, 4.5],
+  ['checkbox.box.border.default', SURFACE, 3],
+  ['checkbox.box.border.default', 'color.surface.subtle', 3],
+  ['checkbox.box.border.default', 'select-list.background', 3],
+  ['checkbox.box.border.default', 'select-option.background.hover', 3],
+  ['checkbox.box.border.default', 'select-option.background.highlighted', 3],
+  ['checkbox.box.border.hover', SURFACE, 3],
+  ['checkbox.selected.background.default', SURFACE, 3],
+  ['checkbox.selected.background.default', 'select-list.background', 3],
+  ['checkbox.mark.default', 'checkbox.selected.background.default', 3],
+  // Radio and Radio Group
+  ['radio.label.default', SURFACE, 4.5],
+  ['radio.helper.default', SURFACE, 4.5],
+  ['radio-group.legend', SURFACE, 4.5],
+  ['radio-group.hint', SURFACE, 4.5],
+  ['radio-group.error.text', SURFACE, 4.5],
+  ['radio.indicator.border.default', 'radio.indicator.background.default', 3],
+  ['radio.indicator.border.hover', 'radio.indicator.background.default', 3],
+  ['radio.indicator.border.error', 'radio.indicator.background.default', 3],
+  ['radio.selected.background.default', SURFACE, 3],
+  ['radio.dot.default', 'radio.selected.background.default', 3],
+  ['radio-group.error.icon', SURFACE, 3],
+];
+
+test('every component pairing meets WCAG contrast in all four combinations', () => {
+  const failures = [];
+  for (const c of COMBOS) {
+    for (const [fg, bg, min] of COMPONENT_PAIRS) {
+      const r = ratio(resolve(t, fg, c).value, resolve(t, bg, c).value);
+      if (r < min) failures.push(`${c.brand}-${c.appearance}: ${fg} on ${bg} = ${r.toFixed(2)} < ${min}`);
+    }
+  }
+  assert.deepEqual(failures, []);
+});
+
+test('every Figma component token that styles a component has a utility or is a size', () => {
+  // Colors need a utility (or an arbitrary var); this lists the ones used by name in components, so a rename in Figma shows up here.
+  const used = [
+    'bg-checkbox-box', 'border-checkbox-box', 'border-checkbox-box-hover', 'bg-checkbox-box-pressed', 'bg-checkbox-selected', 'text-checkbox-label', 'text-checkbox-mark',
+    'bg-radio-indicator', 'border-radio-indicator', 'border-radio-indicator-error', 'bg-radio-selected', 'text-radio-dot', 'text-radio-label',
+    'text-radio-group-legend', 'text-radio-group-hint', 'text-radio-group-error', 'icon-radio-group-error',
+    'bg-select', 'border-select', 'border-select-active', 'text-select-value', 'text-select-placeholder', 'icon-select', 'bg-select-list', 'border-select-list',
+    'bg-select-option-hover', 'bg-select-option-selected', 'bg-select-option-highlighted', 'outline-select-option-highlight', 'text-select-option-check',
+    'bg-text-field', 'border-text-field', 'border-text-field-active', 'border-text-field-error', 'icon-text-field',
+    'text-text-button', 'text-text-button-pressed', 'bg-icon-button-hover', 'bg-icon-button-pressed', 'text-icon-button', 'text-icon-button-hover',
+  ];
+  const have = new Set();
+  for (const [p] of t.component) for (const u of utilitiesFor(p, 'component')) have.add(u.name);
+  assert.deepEqual(used.filter((u) => !have.has(u)), []);
+});
+
+test('typography has the Label/Control underline style used by the Text Button', () => {
+  const u = t.typography.get('type.label.control-underline');
+  assert.equal(u.extensions.textDecoration, 'underline');
+  assert.equal(u.extensions.figmaTextStyle, 'Label/Control underline');
 });

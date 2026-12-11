@@ -101,6 +101,10 @@
         "border": {
           "$type": "color",
           "$value": "{brand.300}"
+        },
+        "text-pressed": {
+          "$type": "color",
+          "$value": "{brand.100}"
         }
       },
       "disabled": {
@@ -111,6 +115,20 @@
         "text": {
           "$type": "color",
           "$value": "{color.neutral.600}"
+        }
+      },
+      "ghost": {
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.neutral.200}"
+        },
+        "background-pressed": {
+          "$type": "color",
+          "$value": "{color.neutral.50}"
+        },
+        "text-hover": {
+          "$type": "color",
+          "$value": "{color.neutral.900}"
         }
       }
     },
@@ -216,7 +234,7 @@
         },
         "border": {
           "$type": "color",
-          "$value": "{color.green.400}"
+          "$value": "{color.green.300}"
         },
         "icon": {
           "$type": "color",
@@ -290,7 +308,7 @@
         },
         "border": {
           "$type": "color",
-          "$value": "{color.green.400}"
+          "$value": "{color.green.300}"
         },
         "icon": {
           "$type": "color",

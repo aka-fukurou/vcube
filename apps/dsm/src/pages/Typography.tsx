@@ -13,12 +13,19 @@ const SAMPLE: Record<string, [string, string]> = {
   'type-body-reading': ['type-body-reading', 'Matches compare demand at one facility with excess stock at another.'],
   'type-body-compact': ['type-body-compact', 'Sodium Citrate · Lot 1265-7 · Expires Dec 2027'],
   'type-label-control': ['type-label-control', 'Request transfer'],
+  'type-label-control-underline': ['type-label-control-underline', 'Clear filters'],
   'type-label-status': ['type-label-status', 'In transit'],
   'type-data-value': ['type-data-value', '3,500 lb available'],
   'type-data-value-strong': ['type-data-value-strong', '313 lb needed'],
   'type-data-metric': ['type-data-metric', '3,500 lb'],
   'type-meta-default': ['type-meta-default', 'Updated 18 minutes ago'],
 };
+
+/** Literal class names so Tailwind generates both title utilities. */
+const TITLES = [
+  { utility: 'type-title-page', cls: 'type-title-page', label: 'Title/Page', spec: 'Inter Bold 700 · 36px / 47px · 2.25rem / 2.9375rem', use: 'Main page heading where the page has room for a prominent title.' },
+  { utility: 'type-title-page-compact', cls: 'type-title-page-compact', label: 'Title/Page Compact', spec: 'Inter Semi Bold 600 · 24px / 32px · 1.5rem / 2rem', use: 'Page heading in dense workspaces and layouts with less room.' },
+];
 
 export function Typography() {
   return (
@@ -48,10 +55,22 @@ export function Typography() {
           </table>
         </div>
       </Section>
-      <Section title="In context: wide and narrow" intro="The same specimen in a 1200px and a 360px container. The page title switches from 24/32 to 20/28 below 1024px of content width (a container query); data, labels and metadata keep their size and the layout stacks instead.">
+      <Section title="Page titles: compare" intro="The same heading in both page-title styles. Title/Page is the main heading where the page has room for a prominent title. Title/Page Compact is for dense workspaces and layouts with less room. The choice is a layout decision, not an automatic breakpoint, and a page has one title.">
+        <div className="grid gap-4 @min-[56rem]:grid-cols-2">
+          {TITLES.map((t) => (
+            <Card key={t.utility} className="flex flex-col gap-3">
+              <span className="type-meta-default text-secondary">{t.label}</span>
+              <h2 data-specimen={t.utility} className={t.cls}>Matched inventory</h2>
+              <p className="type-body-compact text-secondary">{t.spec}</p>
+              <p className="type-body-compact">{t.use}</p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+      <Section title="In context: roomy and dense" intro="The same specimen in a 1200px and a 360px container. The roomy layout uses Title/Page (36/47 Bold) and the dense layout uses Title/Page Compact (24/32 Semi Bold). Data, labels and metadata keep their size and the layout stacks instead.">
         <div className="flex flex-col gap-6">
-          <Frame width={1200} label="Wide · 1200px" />
-          <Frame width={360} label="Narrow · 360px" />
+          <Frame width={1200} label="Roomy · 1200px · Title/Page" />
+          <Frame width={360} compact label="Dense · 360px · Title/Page Compact" />
         </div>
       </Section>
       <Section title="Tabular numerals" intro="Data styles turn on tabular figures, so digits share one width and quantities align down a column.">
@@ -78,14 +97,14 @@ export function Typography() {
   );
 }
 
-function Frame({ width, label }: { width: number; label: string }) {
+function Frame({ width, label, compact = false }: { width: number; label: string; compact?: boolean }) {
   return (
     <div className="flex flex-col gap-2">
       <span className="type-meta-default text-secondary">{label}</span>
       <div className="overflow-x-auto pb-2">
         <div className="@container shrink-0 rounded-container border border-default bg-canvas" style={{ width }}>
           <div className="flex flex-col gap-4 p-4 @min-[40rem]:p-6">
-            <h1 className="type-title-page-compact @min-[64rem]:type-title-page">Internal transfers</h1>
+            <div data-specimen="in-context-title" className={compact ? 'type-title-page-compact' : 'type-title-page'}>Internal transfers</div>
             <div className="flex flex-col gap-3 rounded-container border border-subtle bg-surface p-4">
               <div className="flex flex-col gap-1 @min-[40rem]:flex-row @min-[40rem]:items-baseline @min-[40rem]:justify-between">
                 <h2 className="type-heading-section">Matched inventory</h2>

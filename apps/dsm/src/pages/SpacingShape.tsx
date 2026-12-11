@@ -21,11 +21,11 @@ export function SpacingShape() {
       <Section title="Spacing" intro="Bars use the --vc-space-* variables directly. Components use space/1–6; space/8 and up are for page layout.">
         <Card className="flex flex-col gap-2">
           {SPACE.map(([n, pxv, use]) => (
-            <div key={n} className="grid grid-cols-[6rem_3.5rem_5rem_minmax(0,1fr)] items-center gap-3">
+            <div key={n} className="grid grid-cols-[5rem_3rem_minmax(0,1fr)] items-center gap-x-3 gap-y-0.5 @min-[36rem]:grid-cols-[6rem_3.5rem_5rem_minmax(0,1fr)] @min-[36rem]:gap-3">
               <span className="type-data-value">space/{n}</span>
               <span className="type-data-value text-secondary">{pxv}px</span>
               <span className="h-3 rounded-small bg-brand-accent" style={{ width: `var(--vc-space-${n})` }} />
-              <span className="type-body-compact text-secondary">{use} · <code>p-{n}</code></span>
+              <span className="col-span-3 type-body-compact text-secondary @min-[36rem]:col-span-1">{use} · <code>p-{n}</code></span>
             </div>
           ))}
         </Card>

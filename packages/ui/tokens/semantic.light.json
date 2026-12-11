@@ -101,6 +101,10 @@
         "border": {
           "$type": "color",
           "$value": "{brand.600}"
+        },
+        "text-pressed": {
+          "$type": "color",
+          "$value": "{brand.800}"
         }
       },
       "disabled": {
@@ -111,6 +115,20 @@
         "text": {
           "$type": "color",
           "$value": "{color.neutral.400}"
+        }
+      },
+      "ghost": {
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.neutral.100}"
+        },
+        "background-pressed": {
+          "$type": "color",
+          "$value": "{color.neutral.200}"
+        },
+        "text-hover": {
+          "$type": "color",
+          "$value": "{color.neutral.900}"
         }
       }
     },

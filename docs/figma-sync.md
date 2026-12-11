@@ -19,24 +19,42 @@ Figma is the design source of truth for token **values**. The JSON in `packages/
 
 The earlier QA specimens (`8:46`) and verification results (`16:45`) are no longer in the file.
 
-The Cover, Buttons, Forms and Navigations pages existed before V2 work. Buttons, Forms and Navigations are empty and reserved for components.
+Pages: Cover, Foundations, Component / Buttons, Components / Branding, Component / Forms, Components / Menus, _Foundations QA. The DSM navigation mirrors the component pages (Buttons, Forms, Menus, Branding).
 
 ### Variable collections
 
 | Collection | ID | Modes (id) | Count |
 | --- | --- | --- | --- |
-| Primitives | `VariableCollectionId:7:45` | Value (`7:0`) | 138 as of 30 Nov (135 in code until synced; includes the unused `color/magenta/*` ramp, kept on purpose as an alternative test brand) |
+| Primitives | `VariableCollectionId:7:45` | Value (`7:0`) | 138 (matches code; includes the unused `color/magenta/*` ramp, kept on purpose as an alternative test brand) |
 | Brand | `VariableCollectionId:7:170` | VCube (`7:1`), Custom (`7:2`) | 11 |
-| Semantic | `VariableCollectionId:7:182` | Light (`7:3`), Dark (`7:4`) | 76 |
-| Component | `VariableCollectionId:7:259` | Value (`7:5`) | 5 |
+| Semantic | `VariableCollectionId:7:182` | Light (`7:3`), Dark (`7:4`) | 80 |
+| Component | `VariableCollectionId:7:259` | Value (`7:5`) | 128 |
 
-Text styles (12): Title/Page (Bold 36/47), Title/Page Compact (Semi Bold 24/32), Heading/Section, Heading/Group, Body/Reading, Body/Compact, Label/Control, Label/Status, Data/Value, Data/Value strong, Data/Metric, Meta/Default. Effect styles: Elevation/Overlay, Elevation/Modal, Focus/Ring.
+Text styles (13): Title/Page (Bold 36/47), Title/Page Compact (Semi Bold 24/32), Heading/Section, Heading/Group, Body/Reading, Body/Compact, Label/Control, Label/Control underline, Label/Status, Data/Value, Data/Value strong, Data/Metric, Meta/Default. Effect styles: Elevation/Overlay, Elevation/Modal, Focus/Ring.
 
 Every variable carries web code syntax `var(--vc-…)`. Color primitives and the Brand collection are hidden from publishing and have no scopes. The library is **not published** yet.
 
+## Last sync
+
+**1 Dec 2026**, Figma → code, baseline `{"count":357,"fnv":"0x79cc39f7"}` (Primitives 138, Brand 11, Semantic 80, Component 128). Findings by component are in [audit-2026-12-01.md](audit-2026-12-01.md). Read-only Figma nodes used:
+
+| What | Node |
+| --- | --- |
+| Page `Component / Buttons`: Button, Icon Button, Text Button | `3:105` (sets `39:393`, `54:217`, `84:273`) |
+| Page `Component / Forms`: Text Field, Select, Multi-select, Checkbox, Radio, Radio Group | `3:106` (sections `65:167`, `95:681`, `136:3471`, `120:2217`, `123:2757`) |
+| Page `Components / Menus`: Action Menu | `3:107` (section `168:1551`, trigger set `168:1773`, surface `168:1573`, item `168:1572`, review board `173:541`) |
+| Page `Components / Branding`: Logo Container | `151:10096` (section `151:10097`, component set `157:173`, spec `151:10293`) |
+| Page `Foundations` | `3:104` |
+| Text styles `Title/Page`, `Title/Page Compact`, `Label/Control underline` | `S:baaea56b…`, `S:2f7bb1cd…`, `S:b1ed40aa…` |
+| Collections: Primitives, Brand, Semantic, Component | `7:45`, `7:170`, `7:182`, `7:259` |
+
+Earlier sync, **30 Nov 2026**: 230 variables, `0x7701c773` (the 230 are byte-identical in the 1 Dec baseline).
+
+Next sync: compare against the 1 Dec baseline; anything that differs is a Figma change since then.
+
 ## Parity check
 
-1. In code, run `npm run figma:checksum`. The committed JSON gives `{"count":227,"fnv":"0x26c0979f"}`. **Figma has been 230 variables, `0x7701c773`, since the approved 30 Nov revision.** Until the JSON is synced (see handoff.md), a mismatch is expected. The two values must be equal after the sync.
+1. In code, run `npm run figma:checksum`. The committed JSON gives `{"count":357,"fnv":"0x79cc39f7"}`, the **baseline since the 1 Dec 2026 sync** (Figma verified equal that day). Any later difference means Figma or the JSON changed. Text styles and effect styles are not in the checksum; compare them by hand.
 2. In Figma, run this read-only snippet through the Plugin API (Figma MCP `use_figma`). The two results must match.
 
 ```js

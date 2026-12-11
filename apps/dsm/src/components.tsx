@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cx, type Theme, BRAND_LABEL, APPEARANCE_LABEL } from '@vcube/ui';
 import { byPath, comboKey, intendedPair, valueIn } from './lib/tokens';
 import { contrast, toHex } from './lib/color';
@@ -12,7 +12,7 @@ export const comboLabel = (t: Theme) => `${BRAND_LABEL[t.brand]} · ${APPEARANCE
 export function PageHeader({ title, intro }: { title: string; intro?: ReactNode }) {
   return (
     <header className="mb-8 flex flex-col gap-2">
-      <h1 className="type-title-page-compact @min-[64rem]:type-title-page">{title}</h1>
+      <h1 className="type-title-page-compact md:type-title-page">{title}</h1>
       {intro && <p className="type-body-reading max-w-[72ch] text-secondary">{intro}</p>}
     </header>
   );
@@ -30,8 +30,8 @@ export function Section({ title, intro, children, id }: { title: string; intro?:
   );
 }
 
-export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx('rounded-container border border-subtle bg-surface p-4', className)}>{children}</div>;
+export function Card({ children, className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  return <div {...rest} className={cx('rounded-container border border-subtle bg-surface p-4', className)}>{children}</div>;
 }
 
 export function Code({ children }: { children: string }) {
@@ -46,20 +46,20 @@ export function Provisional() {
   return (
     <span className="inline-flex items-center gap-1 rounded-pill border border-status-warning bg-status-warning px-2 py-0.5 type-label-status text-status-warning">
       <span aria-hidden className="inline-block size-1.5 rounded-pill bg-[var(--vc-color-status-warning-icon)]" />
-      Provisional: pending Figma review
+      Provisional: pending DSM review
     </span>
   );
 }
 
 /* ---------- Segmented control (native radios, so arrow keys and Tab work) */
-export function Segmented<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void }) {
+export function Segmented<T extends string>({ label, value, options, onChange, labelAlways }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; labelAlways?: boolean }) {
   return (
-    <fieldset className="flex items-center gap-2">
+    <fieldset className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
       <legend className="sr-only">{label}</legend>
-      <span aria-hidden className="type-meta-default text-secondary">{label}</span>
+      <span aria-hidden className={cx('type-meta-default text-secondary', !labelAlways && 'hidden sm:inline')}>{label}</span>
       <div className="flex rounded-control border border-default bg-surface p-0.5">
         {options.map((o) => (
-          <label key={o.value} className={cx('relative cursor-pointer rounded-small px-3 py-1 type-label-control has-[:focus-visible]:focus-ring', value === o.value ? 'bg-action-primary text-on-action' : 'text-secondary hover:text-primary')}>
+          <label key={o.value} className={cx('relative flex min-h-9 cursor-pointer items-center rounded-small px-2.5 type-label-control sm:px-3 has-[:focus-visible]:focus-ring', value === o.value ? 'bg-action-primary text-on-action' : 'text-secondary hover:text-primary')}>
             <input className="sr-only" type="radio" name={label} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} />
             {o.label}
           </label>
@@ -181,3 +181,100 @@ export function Swatch({ path, label, sub, size = 'md' }: { path: string; label?
     </button>
   );
 }
+
+/* ---------- Figma references and specimen helpers */
+export const FIGMA_FILE = 'https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System';
+/** Link to a node in the V2 Figma file. `node` uses the colon form from the API, e.g. "168:1551". */
+export function FigmaLink({ node, children }: { node: string; children: ReactNode }) {
+  return (
+    <a href={`${FIGMA_FILE}?node-id=${node.replace(':', '-')}`} target="_blank" rel="noreferrer" className="rounded-small text-link underline underline-offset-2 focus-visible:focus-ring">
+      {children}<span className="sr-only"> (opens Figma in a new tab)</span>
+    </a>
+  );
+}
+
+/** Draws an SVG file as a mask so it takes the current text color. The file is used unmodified. */
+export function MaskIcon({ src, width, height, className }: { src: string; width: number; height: number; className?: string }) {
+  const url = `url("${src}")`; // quoted: Vite may inline the file as a data URI that contains single quotes
+  return (
+    <span
+      aria-hidden
+      className={cx('inline-block shrink-0 bg-current', className)}
+      style={{ width, height, maskImage: url, WebkitMaskImage: url, maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat', maskSize: '100% 100%', WebkitMaskSize: '100% 100%' }}
+    />
+  );
+}
+
+/** Bulleted notes in a card. */
+export function Notes({ items }: { items: ReactNode[] }) {
+  return (
+    <Card>
+      <ul className="flex list-disc flex-col gap-1 pl-5 type-body-compact">
+        {items.map((n, i) => <li key={i}>{n}</li>)}
+      </ul>
+    </Card>
+  );
+}
+
+/** Contrast pairs measured in the active theme: [name, foreground token, background token, minimum ratio, WCAG criterion]. */
+export type ContrastPair = [string, string, string, number, string];
+export function ContrastTable({ pairs, testId }: { pairs: ContrastPair[]; testId?: string }) {
+  const theme = useActiveTheme();
+  return (
+    <div className="overflow-x-auto rounded-container border border-subtle">
+      <table className="w-full min-w-[52rem] border-collapse text-left" data-testid={testId}>
+        <thead className="bg-surface-subtle">
+          <tr>{['Pair', 'Foreground', 'Background', 'Ratio'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {pairs.map(([name, fg, bg, min, crit]) => {
+            const f = valueIn(fg, theme); const b = valueIn(bg, theme); const r = contrast(f, b);
+            return (
+              <tr key={name} className="border-t border-subtle bg-surface">
+                <td className="px-3 py-2 type-body-compact">{name}</td>
+                <td className="px-3 py-2 type-data-value"><span className="mr-2 inline-block size-3 rounded-small border border-subtle align-middle" style={{ backgroundColor: f }} />{byPath.get(fg)?.figma} · {f}</td>
+                <td className="px-3 py-2 type-data-value"><span className="mr-2 inline-block size-3 rounded-small border border-subtle align-middle" style={{ backgroundColor: b }} />{byPath.get(bg)?.figma} · {b}</td>
+                <td className="px-3 py-2 type-data-value">{r.toFixed(2)}:1 {r >= min ? <span className="text-feedback-success">✓ ≥ {min}:1 ({crit})</span> : <span className="text-feedback-error">✗ &lt; {min}:1 ({crit})</span>}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Token names, Tailwind utilities and values for the active theme. */
+export function TokenTable({ paths }: { paths: string[] }) {
+  const theme = useActiveTheme();
+  return (
+    <div className="overflow-x-auto rounded-container border border-subtle">
+      <table className="w-full min-w-[44rem] border-collapse text-left">
+        <thead className="bg-surface-subtle"><tr>{['Figma token', 'Tailwind', 'Value'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
+        <tbody>
+          {paths.map((p) => {
+            const t = byPath.get(p); const v = valueIn(p, theme);
+            return (
+              <tr key={p} className="border-t border-subtle bg-surface">
+                <td className="px-3 py-2 type-data-value">{t?.figma ?? p}</td>
+                <td className="px-3 py-2 type-data-value">{t?.utilities.join(', ') || <span className="text-secondary">var({t?.cssVar})</span>}</td>
+                <td className="px-3 py-2 type-data-value">{t?.type === 'color' && <span className="mr-2 inline-block size-3 rounded-small border border-subtle align-middle" style={{ backgroundColor: v }} />}{v}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** A labeled checkbox for playground controls (the manual's own control, not the library Checkbox). */
+export function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label className="flex items-center gap-2 type-label-control">
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="size-4 accent-[var(--vc-color-action-primary-background)] focus-visible:focus-ring" />
+      {label}
+    </label>
+  );
+}
+
