@@ -92,7 +92,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
       return [parseFloat(a.fontSize), parseFloat(b.fontSize), a.color, getComputedStyle(l.querySelector('span') || l).color, parseInt(a.fontWeight), parseInt(b.fontWeight)]; }""")
     check('Docs: sidebar group titles are larger, heavier and darker than the page links', h[0] > h[1] and h[4] > h[5] and h[2] != h[3], str(h))
     rows = page.evaluate("""() => [...document.querySelectorAll('[data-testid=ramp-steps]')].map(g => { const tops = [...g.children].map(c => Math.round(c.getBoundingClientRect().top)); const per = tops.filter(t => t === tops[0]).length; const hex = [...g.querySelectorAll('button span.whitespace-nowrap')].every(e => e.getBoundingClientRect().height < 20); return [per, hex]; })""")
-    check('Docs: every color ramp shows five swatches per row, and no hex value wraps', len(rows) >= 5 and all(r[0] == 5 and r[1] for r in rows), str(rows))
+    check('Docs: every color ramp shows four swatches per row (4 + 4 + 3), and no hex value wraps', len(rows) >= 5 and all(r[0] == 4 and r[1] for r in rows), str(rows))
     page.set_viewport_size({'width': 1440, 'height': 900})
     page.evaluate("window.scrollTo(0, 0)")
     page.locator('a[href="#/foundations/colors/brand-slot"]').first.evaluate("(e) => e.click()") if page.locator('a[href="#/foundations/colors/brand-slot"]').count() else None
