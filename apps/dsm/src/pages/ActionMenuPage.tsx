@@ -81,7 +81,7 @@ export function ActionMenuPage() {
               Include a disabled item
             </label>
           </Card>
-          <p className="type-meta-default text-secondary">Switch Brand and Appearance in the header and open a menu again: the same components restyle with no prop change. Scroll so a row is near the bottom of the window, or narrow the window, to see the menu open above and stay inside the viewport.</p>
+          <p className="type-meta-default text-secondary">Switch Brand and Appearance in the top bar and open a menu again: the same components restyle with no prop change. Scroll so a row is near the bottom of the window, or narrow the window, to see the menu open above and stay inside the viewport.</p>
         </div>
       </Section>
       <Section title="Contrast" intro={`Measured in ${comboLabel(theme)}. The test suite checks the same pairs in all four themes. Normal text needs 4.5:1 (WCAG 1.4.3); icons, the glyph and focus indicators need 3:1 (1.4.11, 2.4.7). Disabled items and glyphs are exempt.`}>

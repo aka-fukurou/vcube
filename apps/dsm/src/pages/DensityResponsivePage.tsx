@@ -227,7 +227,7 @@ export function DensityResponsivePage() {
 
       <Section
         title="Interactive example"
-        intro="Every element below is a library component or a density / responsive token. Choose a preview density, a responsive mode and an input type; the measurements are read from the rendered page. The header's Density control sets the whole manual, and the preview inherits it unless you override it here, the same way a DensityScope overrides an app-level density."
+        intro="Every element below is a library component or a density / responsive token. Choose a preview density, a responsive mode and an input type; the measurements are read from the rendered page. The manual itself runs at the page density (Comfortable unless a reader’s stored preference says otherwise), and the preview inherits it unless you override it here, the same way a DensityScope overrides an app-level density."
       >
         <Playground />
       </Section>

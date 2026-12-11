@@ -37,7 +37,7 @@ export function OnThisPageInline({ sections, page }: { sections: SectionLink[]; 
         <span aria-hidden className="type-meta-default text-secondary">({sections.length})</span>
         <svg aria-hidden viewBox="0 0 16 16" className="size-4 transition-transform group-open/toc:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M4 6l4 4 4-4" /></svg>
       </summary>
-      <ul className="absolute left-0 top-full z-30 sm:left-auto sm:right-0 mt-2 flex max-h-[60vh] w-72 max-w-[calc(100vw-2.5rem)] flex-col gap-0.5 overflow-y-auto rounded-container border border-subtle bg-surface p-2 shadow-overlay">
+      <ul className="absolute right-0 top-full z-30 mt-2 flex max-h-[60vh] w-72 max-w-[calc(100vw-2.5rem)] flex-col gap-0.5 overflow-y-auto rounded-container border border-subtle bg-surface p-2 shadow-overlay">
         {sections.map((s) => <li key={s.id}><a className={`${link} text-primary hover:bg-surface-subtle`} href={`#/${page}/${s.id}`} onClick={(e) => close(e.currentTarget, false)}>{s.title}</a></li>)}
       </ul>
     </details>

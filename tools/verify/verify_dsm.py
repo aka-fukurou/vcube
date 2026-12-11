@@ -197,7 +197,7 @@ with sync_playwright() as p:
     nav = page.get_by_role('navigation', name='Manual')
     links = [a.locator('span').first.inner_text() for a in nav.locator('li a').all()]
     check('sidebar links follow the documentation structure, then the Figma pages', links == ['Overview', 'Getting started', 'Component index', 'Guidelines', 'Accessibility', 'Figma sync status', 'Tokens', 'Colors', 'Typography', 'Spacing & shape', 'Density & Responsive', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Notification Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'Action Menu', 'Logo Container', 'Card', 'Data Table', 'Avatar', 'Badge', 'Tooltip', 'Left Navigation', 'Tabs', 'Notification Center'], str(links))
-    heads = [e.inner_text() for e in nav.locator('p:not([data-testid="nav-legend"])').all()]
+    heads = [e.text_content() for e in nav.locator('[data-nav-group]').all()]  # text_content: the label is uppercased by CSS
     check('sidebar groups: Foundations, Buttons, Forms, Menus, Branding, Cards, Tables, Avatar, Indicators, Navigation, Patterns', heads == ['Foundations', 'Buttons', 'Forms', 'Menus', 'Branding', 'Cards', 'Tables', 'Avatar', 'Indicators', 'Navigation', 'Patterns'], str(heads))
 
     # 8. Button: three types x three sizes from the same component

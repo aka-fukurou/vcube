@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type JSX } from 'react';
-import { BRANDS, APPEARANCES, BRAND_LABEL, APPEARANCE_LABEL, DENSITIES, DENSITY_LABEL, Select, cx, type Appearance, type Brand, type Density } from '@vcube/ui';
+import { BRANDS, APPEARANCES, BRAND_LABEL, APPEARANCE_LABEL, DENSITY_LABEL, LogoContainer, Select, cx, type Appearance, type Brand } from '@vcube/ui';
 import { useDensity, useRoute, useTheme } from './lib/useTheme';
-import { DensityContext, PageContext, Provisional, ThemeContext, comboLabel } from './components';
-import { BY_ID, NAV, STATUS_LABEL, type DocStatus } from './lib/docs';
+import { DensityContext, FIGMA_FILE, PageContext, ThemeContext, comboLabel } from './components';
+import { VantageCubeLogo } from './lib/artwork';
+import { BY_ID, NAV } from './lib/docs';
 import { OnThisPageInline, OnThisPageRail, useScrollRegions, useSections } from './OnThisPage';
 import { GettingStarted } from './pages/GettingStarted';
 import { Guidelines } from './pages/Guidelines';
@@ -73,7 +74,7 @@ const DESKTOP = '(min-width: 64rem)';
 
 export function App() {
   const [theme, setTheme] = useTheme();
-  const [density, setDensity] = useDensity();
+  const [density] = useDensity(); // the reader's stored preference (set on the Density & Responsive page); Comfortable by default
   const { page: route, section } = useRoute();
   const Page = PAGES[route] ?? Overview;
   const sections = useSections(route);
@@ -134,86 +135,108 @@ export function App() {
     };
   }, [menuOpen, closeMenu]);
 
+  const lockup = (
+    <LogoContainer
+      brandName="VantageCube"
+      homeHref="#/overview"
+      backing={theme.appearance === 'dark'}
+      logo={<VantageCubeLogo />}
+      className="bg-transparent"
+    />
+  );
+  const selectGroup = (
+    <div className="flex w-full items-center gap-3 sm:w-auto sm:gap-6" role="group" aria-label="Theme">
+      {/* The approved Select (native popup, Small). Two independent settings; the visible word is decoration, the Select carries its own accessible name. */}
+      <div className="flex min-w-0 flex-1 items-center gap-3 sm:flex-none">
+        <span aria-hidden className="hidden type-meta-default text-secondary sm:inline">Brand</span>
+        <Select size="small" hideLabel name="brand" label="Brand" className="w-full sm:w-36" value={theme.brand} options={BRANDS.map((b) => ({ value: b, label: BRAND_LABEL[b] }))} onValueChange={(brand) => setTheme({ ...theme, brand: brand as Brand })} />
+      </div>
+      <div className="flex min-w-0 flex-1 items-center gap-3 sm:flex-none">
+        <span aria-hidden className="hidden type-meta-default text-secondary sm:inline">Appearance</span>
+        <Select size="small" hideLabel name="appearance" label="Appearance" className="w-full sm:w-36" value={theme.appearance} options={APPEARANCES.map((a) => ({ value: a, label: APPEARANCE_LABEL[a] }))} onValueChange={(appearance) => setTheme({ ...theme, appearance: appearance as Appearance })} />
+      </div>
+      <output aria-live="polite" className="sr-only" data-testid="active-combo">
+        Active: {comboLabel(theme)} · {DENSITY_LABEL[density]}
+      </output>
+    </div>
+  );
+  const crumb = BY_ID.get(route);
+
   return (
     <ThemeContext.Provider value={theme}>
     <DensityContext.Provider value={density}>
-      <div className="min-h-screen bg-canvas text-primary">
+      <div className="min-h-screen bg-canvas text-primary lg:flex">
         <a href="#main" onClick={(e) => { e.preventDefault(); mainRef.current?.focus(); }} className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-control focus:bg-surface focus:p-2 focus:focus-ring">Skip to content</a>
-        {/* Below 1024px the header scrolls away to save space; the Menu button and the theme controls stay in it. From 1024px it is a single sticky row. */}
-        <header inert={menuOpen} className="z-40 border-b border-subtle bg-surface lg:sticky lg:top-0 lg:h-20">
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 px-5 py-4 sm:px-8 lg:h-full lg:flex-nowrap lg:py-0">
-            <a href="#/overview" className="flex min-w-0 items-center gap-3 rounded-small focus-visible:focus-ring">
-              <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-control bg-brand-strong type-label-control text-on-action">V</span>
-              <span className="type-heading-group"><span className="min-[30rem]:hidden">VCube DSM</span><span className="hidden min-[30rem]:inline">VCube Design System Manual</span></span>
-            </a>
-            <button
-              ref={menuButton}
-              type="button"
-              aria-expanded={menuOpen}
-              aria-controls="manual-nav"
-              onClick={() => setMenuOpen(true)}
-              className="ml-auto inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-control border border-default bg-surface px-4 type-label-control focus-visible:focus-ring lg:hidden"
-            >
-              <svg aria-hidden viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
-              Menu
-            </button>
-            {/* The approved Select (native popup, Small). Three independent settings, each its own control. */}
-            <div className="grid w-full grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:ml-auto lg:flex lg:w-auto lg:items-end lg:gap-5" role="group" aria-label="Theme">
-              <Select size="small" name="brand" label="Brand" className="lg:w-36" value={theme.brand} options={BRANDS.map((b) => ({ value: b, label: BRAND_LABEL[b] }))} onValueChange={(brand) => setTheme({ ...theme, brand: brand as Brand })} />
-              <Select size="small" name="appearance" label="Appearance" className="lg:w-36" value={theme.appearance} options={APPEARANCES.map((a) => ({ value: a, label: APPEARANCE_LABEL[a] }))} onValueChange={(appearance) => setTheme({ ...theme, appearance: appearance as Appearance })} />
-              <Select size="small" name="density" label="Density" className="col-span-2 sm:col-span-1 lg:w-40" value={density} options={DENSITIES.map((d) => ({ value: d, label: DENSITY_LABEL[d] }))} onValueChange={(d) => setDensity(d as Density)} />
-              <output aria-live="polite" className="sr-only" data-testid="active-combo">
-                Active: {comboLabel(theme)} · {DENSITY_LABEL[density]}
-              </output>
-            </div>
+        {/* From 1024px the sidebar carries the brand lockup and the page list; below that a header carries the lockup and the Menu button. */}
+        <nav
+          id="manual-nav"
+          aria-label="Manual"
+          className={cx(
+            'bg-surface lg:sticky lg:top-0 lg:h-dvh lg:w-72 lg:shrink-0 lg:flex-col lg:border-r lg:border-subtle',
+            menuOpen ? 'fixed inset-0 z-50 flex flex-col overflow-y-auto lg:static lg:z-auto lg:overflow-visible' : 'hidden lg:flex',
+          )}
+        >
+          <div className="hidden shrink-0 border-b border-subtle px-5 pb-5 pt-6 lg:block">
+            {lockup}
+            <p className="mt-3 px-2 type-meta-default text-secondary">Design System Manual</p>
           </div>
-        </header>
-        <div className="flex flex-col lg:flex-row">
-          <nav
-            id="manual-nav"
-            aria-label="Manual"
-            className={cx(
-              'bg-surface px-5 py-6 lg:sticky lg:top-[5rem] lg:block lg:h-[calc(100dvh-5rem)] lg:w-64 lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-subtle lg:px-4 lg:py-8',
-              menuOpen ? 'fixed inset-0 z-50 block overflow-y-auto lg:static lg:z-auto' : 'hidden',
-            )}
-          >
-            <div className="mb-2 flex items-center justify-between lg:hidden">
-              <span className="type-heading-group">Sections</span>
-              <button ref={closeButton} type="button" onClick={() => closeMenu(true)} className="inline-flex min-h-10 cursor-pointer items-center rounded-control border border-default px-3 type-label-control focus-visible:focus-ring">Close menu</button>
-            </div>
+          <div className="flex items-center justify-between px-5 pt-5 lg:hidden">
+            <span className="type-heading-group">Sections</span>
+            <button ref={closeButton} type="button" onClick={() => closeMenu(true)} className="inline-flex min-h-10 cursor-pointer items-center rounded-control border border-default px-3 type-label-control focus-visible:focus-ring">Close menu</button>
+          </div>
+          <div className="px-5 py-6 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:px-4 lg:py-6">
             {NAV.map((sec) => (
-              <div key={sec.group ?? 'root'} className="mb-8">
-                {sec.group && <p className="mb-2 px-3 type-label-status text-secondary">{sec.group}</p>}
+              <div key={sec.group ?? 'root'} className="mb-7">
+                {sec.group && <p data-nav-group className="mb-2 px-3 type-label-status uppercase tracking-wide text-secondary">{sec.group}</p>}
                 <ul className="flex flex-col gap-0.5">
                   {sec.items.map((it) => (
                     <li key={it.id}>
                       <a
                         href={`#/${it.id}`}
                         aria-current={route === it.id ? 'page' : undefined}
-                        aria-describedby={it.status && it.status !== 'approved' ? `nav-status-${it.id.replace('/', '-')}` : undefined}
                         onClick={() => { if (route === it.id) closeMenu(false); }}
-                        className={cx('flex items-center justify-between gap-2 rounded-control px-3 py-2.5 type-body-compact focus-visible:focus-ring lg:py-2', route === it.id ? 'bg-surface-selected text-link type-label-control' : 'text-primary hover:bg-surface-subtle')}
+                        className={cx('block rounded-control px-3 py-2.5 type-body-compact focus-visible:focus-ring lg:py-2', route === it.id ? 'bg-surface-selected text-link type-label-control' : 'text-primary hover:bg-surface-subtle')}
                       >
                         <span>{it.label}</span>
-                        {it.status && it.status !== 'approved' && (
-                          <span aria-hidden className="shrink-0 rounded-pill bg-surface-subtle px-2 type-meta-default text-secondary" data-nav-status={it.status}>
-                            {it.status === 'review' ? 'Review' : 'Open items'}
-                          </span>
-                        )}
                       </a>
-                      {it.status && it.status !== 'approved' && <span id={`nav-status-${it.id.replace('/', '-')}`} className="sr-only">{STATUS_LABEL[it.status as DocStatus]}</span>}
                     </li>
                   ))}
                 </ul>
               </div>
             ))}
-            <p className="mt-4 border-t border-subtle px-3 pt-5 type-meta-default text-secondary" data-testid="nav-legend">Tags show review status. <strong className="type-label-status">Review</strong>: awaiting review. <strong className="type-label-status">Open items</strong>: approved with open items. No tag: design approved, or not a design decision. <a className="rounded-small text-link underline underline-offset-2 focus-visible:focus-ring" href="#/guidelines/review-status">Details</a></p>
-          </nav>
-          <div className="flex min-w-0 flex-1 items-start">
-            <main id="main" ref={mainRef} tabIndex={-1} inert={menuOpen} className="min-w-0 flex-1 px-5 py-8 outline-none sm:px-8 lg:px-14 lg:py-14">
-              <div className="@container mx-auto max-w-[72rem]">
-                <div className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-                  <Provisional />
+          </div>
+        </nav>
+        <div className="min-w-0 flex-1">
+          {/* Below 1024px the header scrolls away to save space. From 1024px it is a slim sticky bar with the theme controls on the right. */}
+          <header inert={menuOpen} className="z-40 border-b border-subtle bg-surface lg:sticky lg:top-0">
+            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 px-5 py-4 sm:px-8 lg:min-h-16 lg:px-12 lg:py-3">
+              <div className="flex min-w-0 items-center gap-4 lg:hidden">
+                {lockup}
+              </div>
+              <button
+                ref={menuButton}
+                type="button"
+                aria-expanded={menuOpen}
+                aria-controls="manual-nav"
+                onClick={() => setMenuOpen(true)}
+                className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-control border border-default bg-surface px-4 type-label-control focus-visible:focus-ring lg:hidden"
+              >
+                <svg aria-hidden viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
+                Menu
+              </button>
+              <div className="flex w-full flex-wrap items-center gap-x-8 gap-y-3 lg:ml-auto lg:w-auto lg:flex-nowrap lg:justify-end">
+                {selectGroup}
+                <a href={FIGMA_FILE} target="_blank" rel="noreferrer" className="hidden rounded-small type-label-control text-link underline underline-offset-2 focus-visible:focus-ring sm:inline">
+                  Open Figma file<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          </header>
+          <div className="flex items-start">
+            <main id="main" ref={mainRef} tabIndex={-1} inert={menuOpen} className="min-w-0 flex-1 px-5 py-8 outline-none sm:px-8 lg:px-12 lg:py-14">
+              <div className="@container mx-auto max-w-[60rem]">
+                <div className="mb-10 flex min-h-10 flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                  <p className="type-label-status uppercase tracking-wide text-secondary" data-testid="page-crumb">{crumb?.group}</p>
                   <OnThisPageInline sections={sections} page={route} />
                 </div>
                 <PageContext.Provider value={route}>

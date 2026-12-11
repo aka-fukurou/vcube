@@ -22,7 +22,7 @@ export function GettingStarted() {
         <Notes items={[
           <>Open the <a className={link} href={FIGMA_FILE} target="_blank" rel="noreferrer">VCube Design System V2 Figma file<span className="sr-only"> (opens in a new tab)</span></a>. Pages are named like this manual’s groups: Foundations, then Components / Buttons, Forms, Menus, Branding, Cards, Tables, Avatar, Indicators and Navigation, and Patterns.</>,
           'Values change in Figma first. This manual and the code follow, and a checksum confirms they match.',
-          'Use the header controls to see any page in all four themes and three densities before you review it.',
+          'Use the Brand and Appearance controls in the top bar to see any page in all four themes, and the preview controls on Density & Responsive to see the three densities, before you review it.',
           'A page’s review label tells you whether its guidance is approved. Read the open items in its note before you design against it.',
           'The Figma file has pages with no component in code yet (Side panel, Page Template). They are listed in the Figma-only table on the component index.',
         ]} />

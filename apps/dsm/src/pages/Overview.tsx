@@ -12,8 +12,23 @@ export function Overview() {
     <>
       <PageHeader
         title="VCube Design System Manual"
-        intro="The working reference for VCube V2, the design system for VantageCube, a B2B supply-chain exchange platform. It documents foundations, tokens and live components rendered from the same @vcube/ui library the dashboard will use. Switch Brand, Appearance and Density in the header and every example updates in place."
+        intro="The working reference for VCube V2, the design system for VantageCube, a B2B supply-chain exchange platform. It documents foundations, tokens and live components rendered from the same @vcube/ui library the dashboard will use. Switch Brand and Appearance in the top bar and every example updates in place."
       />
+      <dl className="-mt-6 mb-16 grid gap-4 @min-[40rem]:grid-cols-2 @min-[56rem]:grid-cols-3" data-testid="overview-facts">
+        {[
+          ['System', 'VCube Design System V2, for VantageCube'],
+          ['Status', 'In progress. Token values are provisional until the design owner reviews the four themes'],
+          ['Themes', 'Brand (VCube, Custom test brand) by appearance (Light, Dark)'],
+          ['Token model', 'Primitives and brand slot, then semantic, then component'],
+          ['Accessibility', 'Contrast tested in all four themes; keyboard and focus on every control'],
+          ['Source of truth', 'The Figma file, then the token JSON, then the library'],
+        ].map(([k, v]) => (
+          <div key={k} className="rounded-container border border-subtle bg-surface px-5 py-4">
+            <dt className="type-label-status uppercase tracking-wide text-secondary">{k}</dt>
+            <dd className="mt-1 type-body-compact">{v}</dd>
+          </div>
+        ))}
+      </dl>
       <Section title="What VCube is" intro="A white-label design system: one set of components whose look comes entirely from token values.">
         <div className="grid gap-6 @min-[48rem]:grid-cols-3">
           {[

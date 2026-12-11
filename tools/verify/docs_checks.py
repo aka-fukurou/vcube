@@ -34,7 +34,13 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     go('buttons/button')
     glance = page.get_by_test_id('at-a-glance').inner_text()
     check('Docs: component pages show At a glance with import, source and Figma link', 'Import' in glance and 'Source' in glance and 'Figma' in glance and page.get_by_test_id('at-a-glance').get_by_role('link').count() == 1, glance[:120])
-    check('Docs: sidebar tags are text and the nav link name stays the page name', page.locator('#manual-nav [data-nav-status]').count() > 10 and page.get_by_role('navigation', name='Manual').get_by_role('link', name='Button', exact=True).count() == 1)
+    nav = page.get_by_role('navigation', name='Manual')
+    heights = page.eval_on_selector_all('#manual-nav li a', 'els => els.map(a => Math.round(a.getBoundingClientRect().height))')
+    check('Docs: the sidebar holds plain page names (no status chips) and no item wraps onto a second line', page.locator('#manual-nav [data-nav-status]').count() == 0 and nav.get_by_role('link', name='Button', exact=True).count() == 1 and heights and max(heights) <= 40, str(sorted(set(heights))))
+    check('Docs: the review note sits under the intro on the page', 'Dark-mode primary fill' in page.get_by_test_id('doc-status-note').inner_text())
+    lockup = page.locator('#manual-nav [data-vc-component=logo-container] a[data-vc-part=home-link]')
+    check('Docs: the VantageCube logo lockup tops the sidebar: one home link named "VantageCube home" to the overview, empty image alt', lockup.count() == 1 and lockup.get_attribute('aria-label') == 'VantageCube home' and lockup.get_attribute('href') == '#/overview' and all(i.get_attribute('alt') == '' for i in lockup.locator('img').all()))
+    check('Docs: the top bar offers Brand and Appearance only (no Density control)', page.locator('header select').count() == 2 and page.locator('header select[name=density]').count() == 0 and not page.get_by_role('combobox', name='Density').count())
 
     # ------------------------------------------------------------------ Deep links
     go('foundations/colors/primitive-ramps')
@@ -72,7 +78,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     page.get_by_label('Search tokens').fill('action-primary'); page.wait_for_timeout(200)
     check('Docs: the token search returns matches', page.locator('main table').last.locator('tbody tr').count() > 0)
     go('cards/card')
-    choose(page, 'Dark'); choose(page, 'Custom'); choose(page, 'Compact')
+    choose(page, 'Dark'); choose(page, 'Custom'); choose(page, 'Compact')  # density: stored preference, then reload
     got = page.evaluate("[document.documentElement.dataset.vcBrand, document.documentElement.dataset.vcAppearance, document.documentElement.dataset.vcDensity]")
     check('Docs: Brand, Appearance and Density controls set their attributes on a section page', got == ['custom', 'dark', 'compact'], str(got))
     page.reload(); page.wait_for_timeout(300)

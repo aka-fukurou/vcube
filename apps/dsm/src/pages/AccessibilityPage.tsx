@@ -48,7 +48,7 @@ export function AccessibilityPage() {
           'A skip link is the first tab stop. Moving to another page puts focus on the content; following a section link puts focus on that section’s heading.',
           'Below 1024 px the sidebar becomes a Menu button that opens a full-screen list. The page behind it is inert, focus stays inside, and Escape closes it.',
           'Section links (the # beside each heading) are real links, so every section has its own address that survives a refresh.',
-          'The Brand, Appearance and Density controls are native radio groups: arrow keys move between options.',
+          'The Brand and Appearance controls in the top bar are the library’s Select with its native popup: arrow keys move between options, and each has an accessible name.',
         ]} />
       </Section>
       <Section title="Not verified yet" intro="Automated checks and screenshots cover contrast, geometry, focus order and keyboard behavior. These need a person.">

@@ -40,14 +40,14 @@ export function PageHeader({ title, intro }: { title: string; intro?: ReactNode 
   const facts = doc && (doc.summary || doc.use || doc.avoid || doc.exports || doc.source || doc.figma);
   return (
     <header className="mb-14 flex flex-col gap-5">
-      <h1 className="type-title-page-compact md:type-title-page">{title}</h1>
       {doc?.status && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1" data-testid="doc-status">
+        <div className="-mb-1" data-testid="doc-status">
           <StatusBadge status={doc.status} />
-          {doc.statusNote && <p className="type-body-compact max-w-[72ch] text-secondary">{doc.statusNote}</p>}
         </div>
       )}
+      <h1 className="type-title-page-compact md:type-title-page">{title}</h1>
       {intro && <p className="type-body-reading max-w-[72ch] text-secondary">{intro}</p>}
+      {doc?.status && doc.statusNote && <p className="type-body-compact max-w-[72ch] border-l-2 border-default pl-4 text-secondary" data-testid="doc-status-note"><strong className="type-label-control text-primary">Review note. </strong>{doc.statusNote}</p>}
       {facts && (
         <div className="mt-3 max-w-[72ch] rounded-container border border-subtle bg-surface p-6" data-testid="at-a-glance">
           <h2 className="mb-4 type-heading-group">At a glance</h2>
@@ -69,7 +69,7 @@ export function Section({ title, intro, children, id }: { title: string; intro?:
   const page = useContext(PageContext);
   const slug = id ?? slugify(title);
   return (
-    <section id={slug} data-doc-section data-doc-title={title} aria-labelledby={`${slug}-h`} className="mb-16 flex scroll-mt-4 flex-col gap-6 lg:scroll-mt-24">
+    <section id={slug} data-doc-section data-doc-title={title} aria-labelledby={`${slug}-h`} className="mb-16 flex scroll-mt-4 flex-col gap-6 border-t border-subtle pt-10 lg:scroll-mt-24">
       <div className="flex flex-col gap-2">
         <h2 id={`${slug}-h`} tabIndex={-1} className="group type-heading-section outline-none">
           {title}
@@ -93,15 +93,6 @@ export function Code({ children }: { children: string }) {
     <pre className="overflow-x-auto rounded-control border border-subtle bg-surface-subtle p-4 type-data-value">
       <code>{children}</code>
     </pre>
-  );
-}
-
-export function Provisional() {
-  return (
-    <span className="inline-flex items-center gap-1 rounded-pill border border-status-warning bg-status-warning px-2 py-0.5 type-label-status text-status-warning">
-      <span aria-hidden className="inline-block size-1.5 rounded-pill bg-[var(--vc-color-status-warning-icon)]" />
-      Provisional: pending DSM review
-    </span>
   );
 }
 
