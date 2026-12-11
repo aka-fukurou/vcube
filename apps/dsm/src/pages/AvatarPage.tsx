@@ -3,7 +3,7 @@ import {
   ActionMenu, ActionMenuItem, Avatar, AvatarButton, AvatarGroup, AvatarIdentity, DataTable, MultiSelect, PersonCell, Select,
   type AvatarSize, type DataTableColumn,
 } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, Segmented, TokenTable, Toggle } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 
 /** Flat illustrations, not photographs of real people (fictional demo data). */
 const art = (bg: string, fg: string) =>
@@ -60,8 +60,8 @@ function Playground() {
         />
       </Card>
       <Card className="flex flex-col gap-3">
-        <Segmented labelAlways label="Size" value={size} options={SIZES.map((s) => ({ value: s.id, label: String(s.px) }))} onChange={setSize} />
-        <Segmented labelAlways label="Content" value={content} options={[{ value: 'initials', label: 'Initials' }, { value: 'image', label: 'Image' }, { value: 'icon', label: 'Icon' }, { value: 'ai', label: 'AI' }]} onChange={setContent} />
+        <OptionSelect label="Size" value={size} options={SIZES.map((s) => ({ value: s.id, label: String(s.px) }))} onChange={setSize} />
+        <OptionSelect label="Content" value={content} options={[{ value: 'initials', label: 'Initials' }, { value: 'image', label: 'Image' }, { value: 'icon', label: 'Icon' }, { value: 'ai', label: 'AI' }]} onChange={setContent} />
         <label className="flex flex-col gap-1">
           <span className="type-label-control">Name</span>
           <input value={name} onChange={(e) => setName(e.target.value)} className="h-9 rounded-control border border-default bg-surface px-3 type-body-compact text-primary focus-visible:focus-ring" />

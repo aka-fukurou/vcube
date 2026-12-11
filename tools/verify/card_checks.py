@@ -3,6 +3,7 @@
 Called from verify_dsm.py. Measures the rendered page: region spacing in every structure and density, dividers,
 appearance tokens in the four themes, title styles, heading level and landmark naming, wrapping at 320px.
 """
+from header_controls import pick
 import re
 
 PAD = {'compact': 12, 'comfortable': 16, 'spacious': 24}
@@ -72,10 +73,10 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS):
     # ---------- Title sizes, heading level, landmark name, description
     t = css('[data-testid=card-demo] h3', ['fontSize', 'lineHeight', 'fontWeight'])
     check('Card title Default = Heading/Group 14/20/600, rendered as h3', t == ['14px', '20px', '600'], str(t))
-    page.locator('label', has_text='Large').click(); page.wait_for_timeout(100)
+    pick(page, 'Large', 'Title size'); page.wait_for_timeout(100)
     t = css('[data-testid=card-demo] h3', ['fontSize', 'lineHeight', 'fontWeight'])
     check('Card title Large = Heading/Section 18/24/600 (same heading level)', t == ['18px', '24px', '600'], str(t))
-    page.locator('label', has_text='Default').first.click(); page.wait_for_timeout(100)
+    pick(page, 'Default', 'Title size'); page.wait_for_timeout(100)
     nm = page.get_by_test_id('card-demo').evaluate("(e) => [e.tagName, document.getElementById(e.getAttribute('aria-labelledby'))?.textContent]")
     check('Card as="section": a region landmark named by its title', nm[0] == 'SECTION' and nm[1] == 'Excess inventory · SKU 40-118-M12', str(nm))
     d = css('[data-testid=card-demo] [data-vc-part=card-description]', ['fontSize', 'color'])

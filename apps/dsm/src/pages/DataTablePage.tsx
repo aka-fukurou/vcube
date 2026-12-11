@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ActionMenu, ActionMenuItem, DataTable, DensityScope, DENSITIES, DENSITY_LABEL, type DataTableColumn, type DataTableSort } from '@vcube/ui';
-import { Card as Panel, Code, FigmaLink, Notes, PageHeader, Section, Segmented } from '../components';
+import { Card as Panel, Code, FigmaLink, Notes, PageHeader, Section, OptionSelect } from '../components';
 
 interface Order { id: string; origin: string; destination: string; cases: number; status: string; updated: string }
 
@@ -43,7 +43,7 @@ function Playground() {
   const [message, setMessage] = useState('');
   return (
     <Panel className="flex flex-col gap-4">
-      <Segmented labelAlways label="Container" value={width} options={[{ value: 'full', label: 'Full width' }, { value: 'narrow', label: '360px' }]} onChange={setWidth} />
+      <OptionSelect label="Container" value={width} options={[{ value: 'full', label: 'Full width' }, { value: 'narrow', label: '360px' }]} onChange={setWidth} />
       <div className="rounded-container bg-canvas p-4">
         <div style={{ maxWidth: width === 'narrow' ? 360 : undefined }}>
           <DataTable

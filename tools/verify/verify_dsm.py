@@ -9,7 +9,7 @@ Expected values come from the token source via tools/verify/expected.mjs, so the
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pathlib import Path
-from header_controls import choose
+from header_controls import choose, pick
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:4173/'
@@ -320,18 +320,18 @@ with sync_playwright() as p:
     lg = hl.evaluate("(e) => { const root = e.querySelector('[data-vc-part=vantagecube-logo]').getBoundingClientRect(); const rel = (sel) => { const r = e.querySelector(sel + ' img').getBoundingClientRect(); return [(r.left - root.left) / root.width, (r.top - root.top) / root.height, r.width / root.width, r.height / root.height]; }; return [rel('[data-layer=cube]'), rel('[data-layer=wordmark]')]; }")
     near = lambda a, b: all(abs(x - y) < 0.01 for x, y in zip(a, b))
     check('VantageCube logo is composed as in Figma: cube = left 12.03% full height; wordmark starts at 15.62%, 17.17% down, 80.5% tall', near(lg[0], [0, 0, 0.1203, 1]) and near(lg[1], [0.1562, 0.1717, 0.8438, 0.8027]), str(lg))
-    page.locator('label', has_text='Customer').click(); page.wait_for_timeout(150)
+    pick(page, 'Customer', 'Artwork'); page.wait_for_timeout(150)
     hb2 = hl.evaluate("(e) => { const r = e.getBoundingClientRect(); const a = e.querySelector('span'); const ar = a.getBoundingClientRect(); return [r.height, ar.height, ar.width]; }")
     check('Logo Container: swapping to a 3.78:1 logo keeps the header height and changes only the width', abs(hb2[0] - hb[1]) < 0.6 and abs(hb2[1] - 32) < 0.6 and abs(hb2[2] / hb2[1] - 3.78) < 0.05, str(hb2))
-    page.locator('label', has_text='Square').click(); page.wait_for_timeout(150)
+    pick(page, 'Square', 'Artwork'); page.wait_for_timeout(150)
     hb3 = hl.evaluate("(e) => { const a = e.querySelector('span').getBoundingClientRect(); return [a.height, a.width]; }")
     check('Logo Container: a 1:1 mark stays square at 32px', abs(hb3[0] - 32) < 0.6 and abs(hb3[1] - 32) < 0.6, str(hb3))
-    page.locator('label', has_text='VantageCube').click(); page.wait_for_timeout(100)
+    pick(page, 'VantageCube', 'Artwork'); page.wait_for_timeout(100)
     hl.focus(); page.keyboard.press('Tab'); page.keyboard.press('Shift+Tab')
     o = page.evaluate("() => { const s = getComputedStyle(document.activeElement); return [document.activeElement.dataset.vcPart, s.outlineStyle, s.outlineWidth, s.outlineOffset, s.outlineColor]; }")
     check('Logo Container (header): keyboard focus shows the 2px ring with a 2px offset in focus/ring', o[0] == 'home-link' and o[1:4] == ['solid', '2px', '2px'] and to_hex(o[4]) == EXP['vcube-light']['--vc-color-focus-ring'], str(o))
     page.mouse.move(5, 5); hl.click(modifiers=[]) if False else None
-    page.locator('label', has_text='Card').first.click(); page.wait_for_timeout(200)
+    pick(page, 'Card', 'Placement'); page.wait_for_timeout(200)
     card = page.locator('[data-testid=logo-stage] [data-vc-component=logo-container][data-placement=card]')
     cb = card.evaluate("(e) => { const a = e.querySelector('span'); const ar = a.getBoundingClientRect(); const r = e.getBoundingClientRect(); return [r.height, ar.height, ar.width, e.querySelectorAll('a, button, [tabindex], input').length, e.querySelectorAll('a').length]; }")
     check('Logo Container (card): 88px logo area, 40px artwork, 6.40:1, no link or tab stop', abs(cb[0] - 88) < 0.6 and abs(cb[1] - 40) < 0.6 and abs(cb[2] / cb[1] - 6.4) < 0.05 and cb[3] == 0 and cb[4] == 0, str(cb))

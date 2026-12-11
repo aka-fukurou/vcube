@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type HTMLAttributes, type ReactNode } from 'react';
-import { cx, type Theme, type Density, BRAND_LABEL, APPEARANCE_LABEL } from '@vcube/ui';
+import { cx, Select, type Theme, type Density, BRAND_LABEL, APPEARANCE_LABEL } from '@vcube/ui';
 import { byPath, comboKey, intendedPair, valueIn } from './lib/tokens';
 import { contrast, toHex } from './lib/color';
 import { BY_ID, STATUS_LABEL, slugify, type DocStatus } from './lib/docs';
@@ -96,21 +96,12 @@ export function Code({ children }: { children: string }) {
   );
 }
 
-/* ---------- Segmented control (native radios, so arrow keys and Tab work) */
-export function Segmented<T extends string>({ label, value, options, onChange, labelAlways }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; labelAlways?: boolean }) {
+/* ---------- Option select: one demo setting (size, type, state...) chosen with the approved Select (native popup, Small) */
+export function OptionSelect<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void }) {
   return (
-    <fieldset className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-      <legend className="sr-only">{label}</legend>
-      <span aria-hidden className={cx('type-meta-default text-secondary', !labelAlways && 'hidden sm:inline')}>{label}</span>
-      <div className="flex flex-wrap rounded-control border border-default bg-surface p-0.5">
-        {options.map((o) => (
-          <label key={o.value} className={cx('relative flex min-h-9 cursor-pointer items-center rounded-small px-2.5 type-label-control sm:px-3 has-[:focus-visible]:focus-ring', value === o.value ? 'bg-action-primary text-on-action' : 'text-secondary hover:text-primary')}>
-            <input className="sr-only" type="radio" name={label} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} />
-            {o.label}
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <div className="w-52 max-w-full">
+      <Select size="small" label={label} value={value} options={options} onValueChange={(v) => onChange(v as T)} />
+    </div>
   );
 }
 

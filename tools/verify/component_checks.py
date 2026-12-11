@@ -5,6 +5,9 @@ ARIA state, keyboard behavior, token-driven colors in the four themes, and focus
 """
 
 
+from header_controls import pick
+
+
 def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
     V = 'vcube-light'
     ring = "() => { const s = getComputedStyle(document.activeElement); return [s.outlineStyle, s.outlineWidth, s.outlineOffset]; }"
@@ -36,7 +39,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         tg = page.get_by_test_id('icon-button-toggle')
         kb(tg); a0 = tg.get_attribute('aria-pressed'); page.keyboard.press('Enter'); a1 = tg.get_attribute('aria-pressed'); page.keyboard.press('Space'); a2 = tg.get_attribute('aria-pressed')
         check('Icon Button toggle: aria-pressed flips on Enter and on Space', [a0, a1, a2] == ['false', 'true', 'false'], str([a0, a1, a2]))
-        page.locator('label', has_text='Number').click(); page.wait_for_timeout(150)
+        pick(page, 'Number', 'Type'); page.wait_for_timeout(150)
         nb = css(page.get_by_test_id('icon-button-demo'), ['fontVariantNumeric', 'fontWeight', 'fontSize'])
         check('Icon Button number type: tabular figures, Data/Value strong (600, 14px)', nb[0] == 'tabular-nums' and nb[1] == '600' and nb[2] == '14px', str(nb))
         page.get_by_label('Disabled').check(); page.wait_for_timeout(200)
@@ -48,11 +51,11 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         tb = page.get_by_test_id('text-button-demo')
         sizes = {}
         for sz, h in [('Small', 32), ('Medium', 40), ('Large', 48)]:
-            page.locator('fieldset label', has_text=sz).first.click(); page.wait_for_timeout(120)
+            pick(page, sz, 'Size'); page.wait_for_timeout(120)
             r = tb.evaluate("(e) => { const b = e.getBoundingClientRect(); return [Math.round(b.height * 10) / 10, b.width]; }")
             sizes[sz] = r
         check('Text Button heights: small 32, medium 40, large 48; at least 44px wide', [sizes['Small'][0], sizes['Medium'][0], sizes['Large'][0]] == [32, 40, 48] and all(v[1] >= 44 for v in sizes.values()), str(sizes))
-        page.locator('fieldset label', has_text='Medium').first.click()
+        pick(page, 'Medium', 'Size')
         base = css(tb, ['textDecorationLine', 'color', 'fontWeight', 'fontSize'])
         check('Text Button at rest: no underline, text-button/text/default, Label/Control (500, 14px)', base[0] == 'none' and to_hex(base[1]) == EXP[V]['--vc-text-button-text-default'] and base[2] == '500' and base[3] == '14px', str(base))
         tb.hover(); page.wait_for_timeout(200)
@@ -175,9 +178,9 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         f = page.get_by_test_id('tf-demo')
         tgeo = f.evaluate("(e) => { const field = e.closest('[data-vc-part=field]'); const s = getComputedStyle(field); const lab = document.querySelector('label[for=\"' + e.id + '\"]'); return [Math.round(field.getBoundingClientRect().height), s.borderTopLeftRadius, s.paddingLeft, lab ? lab.textContent : null, e.getAttribute('aria-describedby') ? 1 : 0]; }")
         check('Text Field (medium): 48px input, 6px radius, 12px side padding, <label for> names it, helper in aria-describedby', tgeo == [48, '6px', '12px', 'Email address', 1], str(tgeo))
-        page.locator('fieldset label', has_text='Small').first.click(); page.wait_for_timeout(100)
+        pick(page, 'Small', 'Size'); page.wait_for_timeout(100)
         check('Text Field (small): 40px input', f.evaluate("(e) => Math.round(e.closest('[data-vc-part=field]').getBoundingClientRect().height)") == 40)
-        page.locator('fieldset label', has_text='Medium').first.click()
+        pick(page, 'Medium', 'Size')
         clear = lambda: page.get_by_role('button', name='Clear Email address')
         check('Text Field: no Clear button without a value', clear().count() == 0)
         f.click(); f.type('abc'); page.wait_for_timeout(120)
@@ -213,7 +216,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         page.get_by_role('checkbox', name='Disabled', exact=True).uncheck()
         em = page.get_by_test_id('tf-email')
         em.fill('nope'); page.get_by_role('heading', name='Validation example').click(); page.wait_for_timeout(150)
-        check('Text Field validation: invalid on blur shows the correction without moving focus', em.get_attribute('aria-invalid') == 'true' and 'complete email address' in page.locator('main [data-vc-part=error]').nth(1).inner_text())
+        check('Text Field validation: invalid on blur shows the correction without moving focus', em.get_attribute('aria-invalid') == 'true' and 'complete email address' in em.evaluate("(e) => (e.getAttribute('aria-describedby') || '').split(' ').map((i) => (document.getElementById(i) || {}).textContent || '').join(' ')"))
         em.fill('name@example.com'); page.wait_for_timeout(120)
         check('Text Field validation: the error clears as soon as the value is valid', em.get_attribute('aria-invalid') is None)
         for b, a in COMBOS:
@@ -224,9 +227,9 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
 
     def _sec_select():
         go('forms/select')
-        nat = page.locator('main select').first
-        check('Select (native): a styled <select> named by its <label for>, placeholder is a hidden disabled first option', nat.evaluate("(e) => [e.tagName, document.querySelector('label[for=\"' + e.id + '\"]') !== null, e.options[0].value === '' && e.options[0].disabled && e.options[0].hidden]") == ['SELECT', True, True])
         form = page.locator('section').filter(has_text='Required form field')
+        nat = form.locator('select').first  # the page's own option Selects come first in the page, so scope to the form field
+        check('Select (native): a styled <select> named by its <label for>, placeholder is a hidden disabled first option', nat.evaluate("(e) => [e.tagName, document.querySelector('label[for=\"' + e.id + '\"]') !== null, e.options[0].value === '' && e.options[0].disabled && e.options[0].hidden]") == ['SELECT', True, True])
         page.get_by_role('button', name='Request transfer').click(); page.wait_for_timeout(120)
         check('Select (native, required): Request transfer with nothing chosen shows the error, aria-invalid and aria-describedby', nat.get_attribute('aria-invalid') == 'true' and 'Select a destination facility' in form.locator('[data-vc-part=error]').inner_text() and nat.get_attribute('aria-describedby') is not None)
         nat.select_option('wh-300'); page.wait_for_timeout(120)

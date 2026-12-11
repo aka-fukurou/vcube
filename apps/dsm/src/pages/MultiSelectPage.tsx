@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button, MultiSelect, type MultiSelectOption } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, Segmented, TokenTable, Toggle } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 
 const FACILITIES: MultiSelectOption[] = [
   { value: 'boston', label: 'Boston' }, { value: 'canton', label: 'Canton' }, { value: 'providence', label: 'Providence' },
@@ -56,7 +56,7 @@ export function MultiSelectPage() {
             <p className="mt-3 type-meta-default text-secondary" aria-live="polite" data-testid="ms-value">Selected: {value.length ? value.join(', ') : 'none'}</p>
           </Card>
           <Card className="flex flex-col gap-3">
-            <Segmented label="Size" value={size} options={[{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }]} onChange={setSize} labelAlways />
+            <OptionSelect label="Size" value={size} options={[{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }]} onChange={setSize} />
             <Toggle label="Searchable" checked={searchable} onChange={setSearchable} />
             <Toggle label="Required" checked={required} onChange={setRequired} />
             <Toggle label="Error" checked={error} onChange={setError} />

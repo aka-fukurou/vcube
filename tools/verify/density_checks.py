@@ -33,16 +33,14 @@ CLIPPED = """(root) => [...root.querySelectorAll('[data-vc-component=button], [d
   .map((e) => (e.getAttribute('data-vc-component') || e.getAttribute('role') || e.tagName) + ':' + e.textContent.trim().slice(0, 20))"""
 
 
-from header_controls import choose
+from header_controls import choose, pick
 
 
 def run(page, BASE, EXP, check, browser, SHOTS):
     exact = lambda s: re.compile(rf'^\s*{re.escape(s)}\s*$')
 
     def seg(scope, legend, option):
-        fs = page.locator(f'{scope} fieldset').filter(has=page.locator('legend', has_text=exact(legend)))
-        fs.locator('label').filter(has_text=exact(option)).click()
-        page.wait_for_timeout(120)
+        pick(page, option, legend, scope)
 
     def go(route, width=1440):
         page.set_viewport_size({'width': width, 'height': 900}); page.goto(BASE + '#/' + route); page.wait_for_load_state('networkidle'); page.wait_for_timeout(250)

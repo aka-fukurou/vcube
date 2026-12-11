@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button, type ButtonSize, type ButtonVariant } from '@vcube/ui';
-import { Card, Code, FigmaLink, MaskIcon, Notes, PageHeader, Section, Segmented, comboLabel, useActiveTheme } from '../components';
+import { Card, Code, FigmaLink, MaskIcon, Notes, PageHeader, Section, OptionSelect, comboLabel, useActiveTheme } from '../components';
 import { byPath, valueIn } from '../lib/tokens';
 import { contrast, toHex } from '../lib/color';
 import { settled } from '../lib/settled';
@@ -103,8 +103,8 @@ export function ButtonPage() {
             <p className="type-meta-default text-secondary" aria-live="polite">Activated {clicks} {clicks === 1 ? 'time' : 'times'}</p>
           </Card>
           <Card className="flex flex-col gap-3">
-            <Segmented label="Type" value={variant} options={VARIANTS.map((v) => ({ value: v.value, label: v.label }))} onChange={setVariant} labelAlways />
-            <Segmented label="Size" value={size} options={SIZES.map((s) => ({ value: s.value, label: s.label }))} onChange={setSize} labelAlways />
+            <OptionSelect label="Type" value={variant} options={VARIANTS.map((v) => ({ value: v.value, label: v.label }))} onChange={setVariant} />
+            <OptionSelect label="Size" value={size} options={SIZES.map((s) => ({ value: s.value, label: s.label }))} onChange={setSize} />
             <label className="flex flex-col gap-1">
               <span className="type-label-control">Label</span>
               <input value={label} onChange={(ev) => setLabel(ev.target.value)} className="h-9 rounded-control border border-default bg-surface px-3 type-body-compact text-primary focus-visible:focus-ring" />

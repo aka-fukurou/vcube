@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { TextButton, type ButtonSize } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, Segmented, TokenTable, Toggle } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 
 const SIZES: { value: ButtonSize; label: string }[] = [{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }, { value: 'large', label: 'Large' }];
 const FILTERS = ['In transit', 'Requested', 'WH-201'];
@@ -19,7 +19,7 @@ export function TextButtonPage() {
             <TextButton size={size} disabled={disabled} data-testid="text-button-demo">Clear filters</TextButton>
           </Card>
           <Card className="flex flex-col gap-3">
-            <Segmented label="Size" value={size} options={SIZES} onChange={setSize} labelAlways />
+            <OptionSelect label="Size" value={size} options={SIZES} onChange={setSize} />
             <Toggle label="Disabled" checked={disabled} onChange={setDisabled} />
           </Card>
         </div>

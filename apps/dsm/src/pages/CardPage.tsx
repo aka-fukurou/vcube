@@ -14,7 +14,7 @@ import {
   ThemeScope,
   type CardAppearance,
 } from '@vcube/ui';
-import { Card as Panel, Code, FigmaLink, Notes, PageHeader, Section, Segmented, Toggle } from '../components';
+import { Card as Panel, Code, FigmaLink, Notes, PageHeader, Section, OptionSelect, Toggle } from '../components';
 
 /** A realistic body: excess inventory offered for exchange. Long values on purpose. */
 function ExcessBody() {
@@ -77,8 +77,8 @@ function Playground() {
   return (
     <Panel className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-x-6 gap-y-3" role="group" aria-label="Card options">
-        <Segmented labelAlways label="Appearance" value={appearance} options={[{ value: 'outlined', label: 'Outlined' }, { value: 'elevated', label: 'Elevated' }]} onChange={setAppearance} />
-        <Segmented labelAlways label="Title size" value={size} options={[{ value: 'md', label: 'Default' }, { value: 'lg', label: 'Large' }]} onChange={setSize} />
+        <OptionSelect label="Appearance" value={appearance} options={[{ value: 'outlined', label: 'Outlined' }, { value: 'elevated', label: 'Elevated' }]} onChange={setAppearance} />
+        <OptionSelect label="Title size" value={size} options={[{ value: 'md', label: 'Default' }, { value: 'lg', label: 'Large' }]} onChange={setSize} />
       </div>
       <div className="flex flex-wrap gap-x-5 gap-y-2">
         <Toggle label="Show header" checked={header} onChange={setHeader} />

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Badge, IconButton, Tabs, Tooltip, type BadgeAppearance } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, Segmented, TokenTable, Toggle } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 import starIcon from '../assets/star.svg';
 
 /* ---------------------------------------------------------------- Badge */
@@ -19,8 +19,8 @@ export function BadgePage() {
             <Badge type={type} appearance={appearance} count={count} cutout={cutout} />
           </Card>
           <Card className="flex flex-col gap-3">
-            <Segmented label="Type" value={type} options={[{ value: 'count', label: 'Count' }, { value: 'dot', label: 'Dot' }]} onChange={setType} labelAlways />
-            <Segmented label="Appearance" value={appearance} options={[{ value: 'neutral', label: 'Neutral' }, { value: 'accent', label: 'Accent' }, { value: 'attention', label: 'Attention' }]} onChange={setAppearance} labelAlways />
+            <OptionSelect label="Type" value={type} options={[{ value: 'count', label: 'Count' }, { value: 'dot', label: 'Dot' }]} onChange={setType} />
+            <OptionSelect label="Appearance" value={appearance} options={[{ value: 'neutral', label: 'Neutral' }, { value: 'accent', label: 'Accent' }, { value: 'attention', label: 'Attention' }]} onChange={setAppearance} />
             <label className="flex flex-col gap-1">
               <span className="type-label-control">Count</span>
               <input type="number" min={0} value={count} onChange={(e) => setCount(Number(e.target.value))} className="h-9 rounded-control border border-default bg-surface px-3 type-body-compact text-primary focus-visible:focus-ring" />

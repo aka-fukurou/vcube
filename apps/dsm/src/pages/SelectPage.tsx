@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button, Select, type SelectOption } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, Segmented, TokenTable, Toggle } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 
 const STATUSES: SelectOption[] = [
   { value: 'all', label: 'All statuses' }, { value: 'requested', label: 'Requested' }, { value: 'approved', label: 'Approved' },
@@ -53,8 +53,8 @@ export function SelectPage() {
             <p className="mt-3 type-meta-default text-secondary" aria-live="polite" data-testid="select-value">Value: {value || 'none'}</p>
           </Card>
           <Card className="flex flex-col gap-3">
-            <Segmented label="Popup" value={popup} options={[{ value: 'native', label: 'Native' }, { value: 'custom', label: 'Custom' }]} onChange={setPopup} labelAlways />
-            <Segmented label="Size" value={size} options={[{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }]} onChange={setSize} labelAlways />
+            <OptionSelect label="Popup" value={popup} options={[{ value: 'native', label: 'Native' }, { value: 'custom', label: 'Custom' }]} onChange={setPopup} />
+            <OptionSelect label="Size" value={size} options={[{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }]} onChange={setSize} />
             <Toggle label="Required" checked={required} onChange={setRequired} />
             <Toggle label="Error" checked={error} onChange={setError} />
             <Toggle label="Disabled" checked={disabled} onChange={setDisabled} />

@@ -53,10 +53,10 @@ export function Colors() {
                   <h3 className="type-heading-group">{hue}</h3>
                   <p className="type-meta-default text-secondary">{use}</p>
                 </div>
-                <div className="grid grid-cols-6 gap-1 @min-[40rem]:grid-cols-11">
+                <div className="grid grid-cols-3 gap-x-2 gap-y-3 @min-[24rem]:grid-cols-5" data-testid="ramp-steps">
                   {STEPS.map((s) => {
                     const p = `color.${hue}.${s}`;
-                    return <Swatch key={p} path={p} size="sm" label={s} sub={<>{hexOf(p)}{ANCHORS[p] && <span className="block text-link type-label-status">◆ {ANCHORS[p]}</span>}</>} />;
+                    return <Swatch key={p} path={p} size="sm" label={s} sub={<><span className="whitespace-nowrap">{hexOf(p)}</span>{ANCHORS[p] && <span className="block text-link type-label-status">◆ {ANCHORS[p]}</span>}</>} />;
                   })}
                 </div>
               </div>
@@ -64,7 +64,7 @@ export function Colors() {
           </div>
         </Section>
         <Section title="Brand slot" intro="brand/50–950 follow the Brand control: VCube points at blue, Custom at forest green. Semantic tokens alias these steps, never the ramps directly.">
-          <div className="grid grid-cols-6 gap-1 @min-[40rem]:grid-cols-11">
+          <div className="grid grid-cols-3 gap-x-2 gap-y-3 @min-[24rem]:grid-cols-5" data-testid="ramp-steps">
             {STEPS.map((s) => <Swatch key={s} path={`brand.${s}`} size="sm" label={`brand/${s}`} />)}
           </div>
         </Section>

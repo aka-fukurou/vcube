@@ -2,6 +2,7 @@
 
 Called from verify_dsm.py. Everything is measured on the rendered page.
 """
+from header_controls import pick
 import re
 
 ROW = {'compact': 32, 'comfortable': 48, 'spacious': 64}
@@ -76,7 +77,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS):
     # ---------- Narrow container: stacked items, no column dropped
     go(1440)
     first_id = demo().evaluate("(d) => d.querySelector('tbody tr th').textContent")
-    page.locator('label', has_text='360px').click(); page.wait_for_timeout(200)
+    pick(page, '360px', 'Container'); page.wait_for_timeout(200)
     n = demo().evaluate("""(d) => { const reg = d.querySelector('[data-vc-part=table-region]'); const list = d.querySelector('[data-vc-part=stacked-list]');
         const items = [...list.querySelectorAll('[data-vc-part=stacked-item]')];
         return [getComputedStyle(reg).display, getComputedStyle(list).display, items.length, items.map((i) => i.querySelectorAll('dt').length), items[0].querySelector('p').textContent,
@@ -85,7 +86,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS):
           n[0] == 'none' and n[1] == 'block' and n[2] == 5 and all(c == 4 for c in n[3]) and n[5] and n[6] == 'Open transfer orders', str(n))
     check('Data Table stacked: the row identifier titles each item, in the same (current) sort order as the table', n[4] == first_id, f'{n[4]} vs {first_id}')
     demo().screenshot(path=str(SHOTS / 'table-stacked-360.png'))
-    page.locator('label', has_text='Full width').click(); page.wait_for_timeout(150)
+    pick(page, 'Full width', 'Container'); page.wait_for_timeout(150)
 
     # ---------- Empty
     e = page.get_by_test_id('table-empty').evaluate("(d) => { const td = d.querySelector('tbody td'); return [td.colSpan, td.textContent]; }")

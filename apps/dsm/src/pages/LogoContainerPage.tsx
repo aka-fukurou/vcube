@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { APPEARANCES, APPEARANCE_LABEL, BRANDS, BRAND_LABEL, LogoContainer, ThemeScope } from '@vcube/ui';
-import { Card, Code, FigmaLink, Notes, PageHeader, Section, Segmented, comboLabel, useActiveTheme } from '../components';
+import { Card, Code, FigmaLink, Notes, PageHeader, Section, OptionSelect, comboLabel, useActiveTheme } from '../components';
 import { SampleCustomerLogo, SquareMark, VantageCubeLogo } from '../lib/artwork';
 import { byPath, valueIn } from '../lib/tokens';
 import { contrast } from '../lib/color';
@@ -63,8 +63,8 @@ export function LogoContainerPage() {
             <p className="type-meta-default text-secondary">{ART[art].label} · ratio {ART[art].ratio}. {ART[art].note}</p>
           </Card>
           <Card className="flex flex-col gap-3">
-            <Segmented label="Placement" value={placement} options={[{ value: 'header', label: 'Header' }, { value: 'card', label: 'Card' }]} onChange={setPlacement} labelAlways />
-            <Segmented label="Artwork" value={art} options={[{ value: 'vantagecube', label: 'VantageCube' }, { value: 'customer', label: 'Customer' }, { value: 'square', label: 'Square' }]} onChange={setArt} labelAlways />
+            <OptionSelect label="Placement" value={placement} options={[{ value: 'header', label: 'Header' }, { value: 'card', label: 'Card' }]} onChange={setPlacement} />
+            <OptionSelect label="Artwork" value={art} options={[{ value: 'vantagecube', label: 'VantageCube' }, { value: 'customer', label: 'Customer' }, { value: 'square', label: 'Square' }]} onChange={setArt} />
             <label className="flex items-center gap-2 type-label-control">
               <input type="checkbox" checked={backing} onChange={(e) => setBacking(e.target.checked)} className="size-4 accent-[var(--vc-color-action-primary-background)] focus-visible:focus-ring" />
               Backing surface

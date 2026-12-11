@@ -9,7 +9,7 @@ import {
   type NotificationTask,
   type NotificationUpdate,
 } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, Segmented, TokenTable, Toggle } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 import inventoryIcon from '../assets/inventory-2.svg';
 import shippingIcon from '../assets/local-shipping.svg';
 import taskAltIcon from '../assets/task-alt.svg';
@@ -150,8 +150,8 @@ export function NotificationCenterPage() {
           </div>
           <div className="grid gap-4 px-4 pb-4 @min-[56rem]:grid-cols-2">
             <div className="flex flex-col gap-3">
-              <Segmented label="My tasks" value={tasksStatus} options={[{ value: 'ready', label: 'Items' }, { value: 'loading', label: 'Loading' }, { value: 'error', label: 'Error' }, { value: 'unavailable', label: 'Unavailable' }]} onChange={setTasksStatus} labelAlways />
-              <Segmented label="Updates" value={updatesStatus} options={[{ value: 'ready', label: 'Items' }, { value: 'loading', label: 'Loading' }, { value: 'error', label: 'Error' }, { value: 'unavailable', label: 'Unavailable' }]} onChange={setUpdatesStatus} labelAlways />
+              <OptionSelect label="My tasks" value={tasksStatus} options={[{ value: 'ready', label: 'Items' }, { value: 'loading', label: 'Loading' }, { value: 'error', label: 'Error' }, { value: 'unavailable', label: 'Unavailable' }]} onChange={setTasksStatus} />
+              <OptionSelect label="Updates" value={updatesStatus} options={[{ value: 'ready', label: 'Items' }, { value: 'loading', label: 'Loading' }, { value: 'error', label: 'Error' }, { value: 'unavailable', label: 'Unavailable' }]} onChange={setUpdatesStatus} />
             </div>
             <div className="flex flex-col gap-3">
               <Toggle label="No open tasks (updates only)" checked={onlyUpdates} onChange={setOnlyUpdates} />

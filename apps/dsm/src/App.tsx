@@ -106,12 +106,17 @@ export function App() {
 
   // A deep link to a section (#/page/section) scrolls to it and moves focus to its heading. Runs after the
   // page has rendered, and again when only the section changes. An unknown section falls back to the page top.
+  const lastRoute = useRef(route);
   useEffect(() => {
+    const samePage = lastRoute.current === route;
+    lastRoute.current = route;
     if (!section) return;
     const id = requestAnimationFrame(() => {
       const heading = document.getElementById(`${section}-h`);
       if (!heading) return;
-      heading.scrollIntoView({ block: 'start' });
+      // Moving between sections of the page you are already on glides; arriving from another page or a reload jumps, and so does a reader who asked for reduced motion.
+      const glide = samePage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      heading.scrollIntoView({ block: 'start', behavior: glide ? 'smooth' : 'auto' });
       heading.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(id);
@@ -186,8 +191,8 @@ export function App() {
           </div>
           <div className="px-5 py-6 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:px-4 lg:py-6">
             {NAV.map((sec) => (
-              <div key={sec.group ?? 'root'} className="mb-7">
-                {sec.group && <p data-nav-group className="mb-2 px-3 type-label-status uppercase tracking-wide text-secondary">{sec.group}</p>}
+              <div key={sec.group ?? 'root'} className="mb-8">
+                {sec.group && <p data-nav-group className="mb-2 px-3 type-heading-section text-primary">{sec.group}</p>}
                 <ul className="flex flex-col gap-0.5">
                   {sec.items.map((it) => (
                     <li key={it.id}>
@@ -195,7 +200,7 @@ export function App() {
                         href={`#/${it.id}`}
                         aria-current={route === it.id ? 'page' : undefined}
                         onClick={() => { if (route === it.id) closeMenu(false); }}
-                        className={cx('block rounded-control px-3 py-2.5 type-body-compact focus-visible:focus-ring lg:py-2', route === it.id ? 'bg-surface-selected text-link type-label-control' : 'text-primary hover:bg-surface-subtle')}
+                        className={cx('block rounded-control px-3 py-2.5 type-body-compact focus-visible:focus-ring lg:py-2', route === it.id ? 'bg-surface-selected text-link type-label-control' : 'text-secondary hover:bg-surface-subtle hover:text-primary')}
                       >
                         <span>{it.label}</span>
                       </a>

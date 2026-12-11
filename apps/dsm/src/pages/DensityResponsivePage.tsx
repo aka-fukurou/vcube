@@ -13,7 +13,7 @@ import {
   type InputMode,
   type ResponsiveMode,
 } from '@vcube/ui';
-import { Card, Code, FigmaLink, Notes, PageHeader, Section, Segmented, useActiveDensity } from '../components';
+import { Card, Code, FigmaLink, Notes, PageHeader, Section, OptionSelect, useActiveDensity } from '../components';
 import { byPath } from '../lib/tokens';
 
 const RESPONSIVE: ResponsiveMode[] = ['mobile', 'tablet', 'desktop'];
@@ -144,9 +144,9 @@ function Playground() {
   return (
     <Card className="flex min-w-0 flex-col gap-4">
       <div className="flex flex-wrap gap-x-6 gap-y-3" role="group" aria-label="Preview modes">
-        <Segmented labelAlways label="Preview density" value={density} options={[{ value: 'inherit', label: `Page (${DENSITY_LABEL[pageDensity]})` }, ...DENSITIES.map((d) => ({ value: d, label: DENSITY_LABEL[d] }))]} onChange={setDensity} />
-        <Segmented labelAlways label="Responsive" value={responsive} options={RESPONSIVE.map((r) => ({ value: r, label: RESPONSIVE_LABEL[r] }))} onChange={setResponsive} />
-        <Segmented labelAlways label="Input" value={input} options={(['pointer', 'touch'] as InputMode[]).map((i) => ({ value: i, label: INPUT_LABEL[i] }))} onChange={setInput} />
+        <OptionSelect label="Preview density" value={density} options={[{ value: 'inherit', label: `Page (${DENSITY_LABEL[pageDensity]})` }, ...DENSITIES.map((d) => ({ value: d, label: DENSITY_LABEL[d] }))]} onChange={setDensity} />
+        <OptionSelect label="Responsive" value={responsive} options={RESPONSIVE.map((r) => ({ value: r, label: RESPONSIVE_LABEL[r] }))} onChange={setResponsive} />
+        <OptionSelect label="Input" value={input} options={(['pointer', 'touch'] as InputMode[]).map((i) => ({ value: i, label: INPUT_LABEL[i] }))} onChange={setInput} />
       </div>
       <div ref={ref}>
         <Frame responsive={responsive} density={density} input={input} testId="dr-preview">

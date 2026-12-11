@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button, TextField } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, Segmented, TokenTable, Toggle } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 import starIcon from '../assets/star.svg';
 import copyIcon from '../assets/content-copy.svg';
 
@@ -48,7 +48,7 @@ export function TextFieldPage() {
             />
           </Card>
           <Card className="flex flex-col gap-3">
-            <Segmented label="Size" value={size} options={[{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }]} onChange={setSize} labelAlways />
+            <OptionSelect label="Size" value={size} options={[{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }]} onChange={setSize} />
             <label className="flex flex-col gap-1"><span className="type-label-control">Label</span><input value={label} onChange={(e) => setLabel(e.target.value)} className="h-9 rounded-control border border-default bg-surface px-3 type-body-compact text-primary focus-visible:focus-ring" /></label>
             <Toggle label="Required" checked={required} onChange={setRequired} />
             <Toggle label="Helper text" checked={helper} onChange={setHelper} />

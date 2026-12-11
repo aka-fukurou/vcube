@@ -86,6 +86,33 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     check('Docs: the theme and density choice persists across a reload', got == ['custom', 'dark', 'compact'], str(got))
     choose(page, 'VCube'); choose(page, 'Light'); choose(page, 'Comfortable')
 
+    # ------------------------------------------------------------------ Sidebar hierarchy, smooth anchors, ramps, option Selects
+    go('foundations/colors')
+    h = page.evaluate("""() => { const g = document.querySelector('#manual-nav [data-nav-group]'); const l = document.querySelector('#manual-nav li a'); const a = getComputedStyle(g), b = getComputedStyle(l);
+      return [parseFloat(a.fontSize), parseFloat(b.fontSize), a.color, getComputedStyle(l.querySelector('span') || l).color, parseInt(a.fontWeight), parseInt(b.fontWeight)]; }""")
+    check('Docs: sidebar group titles are larger, heavier and darker than the page links', h[0] > h[1] and h[4] > h[5] and h[2] != h[3], str(h))
+    rows = page.evaluate("""() => [...document.querySelectorAll('[data-testid=ramp-steps]')].map(g => { const tops = [...g.children].map(c => Math.round(c.getBoundingClientRect().top)); const per = tops.filter(t => t === tops[0]).length; const hex = [...g.querySelectorAll('button span.whitespace-nowrap')].every(e => e.getBoundingClientRect().height < 20); return [per, hex]; })""")
+    check('Docs: every color ramp shows five swatches per row, and no hex value wraps', len(rows) >= 5 and all(r[0] == 5 and r[1] for r in rows), str(rows))
+    page.set_viewport_size({'width': 1440, 'height': 900})
+    page.evaluate("window.scrollTo(0, 0)")
+    page.locator('a[href="#/foundations/colors/brand-slot"]').first.evaluate("(e) => e.click()") if page.locator('a[href="#/foundations/colors/brand-slot"]').count() else None
+    samples = []
+    for _ in range(6):
+        samples.append(page.evaluate("Math.round(window.scrollY)")); page.wait_for_timeout(40)
+    page.wait_for_timeout(900)
+    end = page.evaluate("Math.round(window.scrollY)")
+    mid = [x for x in samples if 0 < x < end]
+    check('Docs: moving to a section of the same page glides (intermediate scroll positions), and arrives', end > 400 and len(mid) >= 1, str((samples, end)))
+    ctx2 = browser.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce'); rp = ctx2.new_page()
+    rp.goto(BASE + '#/foundations/colors'); rp.wait_for_timeout(500)
+    rp.evaluate("location.hash = '#/foundations/colors/brand-slot'"); rp.wait_for_timeout(120)
+    jumped = rp.evaluate("Math.round(window.scrollY)")
+    check('Docs: with reduced motion the same move jumps straight to the section', jumped > 400, str(jumped)); ctx2.close()
+    for route, label in [('buttons/button', 'Type'), ('forms/select', 'Popup'), ('foundations/density-responsive', 'Preview density'), ('cards/card', 'Appearance'), ('branding/logo-container', 'Placement'), ('tables/data-table', 'Container')]:
+        go(route)
+        lab = page.locator('main').get_by_label(label, exact=True).first
+        check(f'Docs: {route} chooses "{label}" with the approved Select, not a toggle group', lab.evaluate("(e) => e.tagName") == 'SELECT' and page.locator('main fieldset:has(legend.sr-only) input[type=radio]').count() == 0, str(page.locator('main fieldset input[type=radio]').count()))
+
     # ------------------------------------------------------------------ Scroll regions
     go('guidelines', 390, 844)
     regions = page.evaluate("[...document.querySelectorAll('main [data-scroll-region]')].map(e => [e.tabIndex, e.getAttribute('role'), e.getAttribute('aria-label')])")

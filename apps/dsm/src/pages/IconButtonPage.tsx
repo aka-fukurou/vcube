@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { IconButton } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, Segmented, TokenTable, Toggle } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 import starIcon from '../assets/star.svg';
 
 const Star = () => <MaskIcon src={starIcon} width={16.6667} height={15.8333} />;
@@ -23,7 +23,7 @@ export function IconButtonPage() {
             <p className="type-meta-default text-secondary" aria-live="polite">Activated {clicks} {clicks === 1 ? 'time' : 'times'}</p>
           </Card>
           <Card className="flex flex-col gap-3">
-            <Segmented label="Type" value={type} options={[{ value: 'icon', label: 'Icon' }, { value: 'number', label: 'Number' }]} onChange={(v) => { setType(v); setName(v === 'icon' ? 'Add to favorites' : 'Open match 01'); }} labelAlways />
+            <OptionSelect label="Type" value={type} options={[{ value: 'icon', label: 'Icon' }, { value: 'number', label: 'Number' }]} onChange={(v) => { setType(v); setName(v === 'icon' ? 'Add to favorites' : 'Open match 01'); }} />
             <label className="flex flex-col gap-1">
               <span className="type-label-control">Accessible name (aria-label)</span>
               <input value={name} onChange={(e) => setName(e.target.value)} className="h-9 rounded-control border border-default bg-surface px-3 type-body-compact text-primary focus-visible:focus-ring" />

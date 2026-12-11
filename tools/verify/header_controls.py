@@ -21,3 +21,19 @@ def choose(page, label):
     sel.click()  # a real pointer press, so an open popover sees an outside click, as it does for a reader
     sel.select_option(label=label)
     page.wait_for_timeout(120)
+
+
+def pick(page, option, group=None, scope='main'):
+    """Choose a demo setting in the page's option Select, e.g. pick(page, 'Large', 'Title size').
+
+    The first native select in `scope` that offers `option` (and, when given, is labelled `group`) is used.
+    """
+    sels = page.locator(f'{scope} select')
+    for i in range(sels.count()):
+        s = sels.nth(i)
+        info = s.evaluate("(e) => [e.labels[0] ? e.labels[0].textContent.trim() : '', [...e.options].map(o => o.textContent.trim())]")
+        if (group is None or info[0] == group) and option in info[1]:
+            s.select_option(label=option)
+            page.wait_for_timeout(120)
+            return
+    raise AssertionError(f'no option "{option}"' + (f' in a select labelled "{group}"' if group else '') + f' under {scope}')
