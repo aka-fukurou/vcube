@@ -1,0 +1,7 @@
+node_modules/
+dist/
+# Generated from packages/ui/tokens/*.json by `npm run tokens`
+packages/ui/src/generated/
+.DS_Store
+*.log
+.vite/

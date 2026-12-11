@@ -1,0 +1,22 @@
+{
+  "name": "vcube",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "VCube Design System V2: React + TypeScript component library, Tailwind CSS, three-tier design tokens and the Design System Manual (DSM).",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "tokens": "npm run tokens -w @vcube/ui",
+    "dev": "npm run tokens && npm run dev -w @vcube/dsm",
+    "build": "npm run tokens && npm run typecheck && npm run build -w @vcube/dsm",
+    "preview": "npm run preview -w @vcube/dsm",
+    "typecheck": "npm run typecheck -w @vcube/ui && npm run typecheck -w @vcube/dsm",
+    "test": "npm run test -w @vcube/ui"
+  }
+}

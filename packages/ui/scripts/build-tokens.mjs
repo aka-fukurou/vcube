@@ -1,0 +1,299 @@
+#!/usr/bin/env node
+/**
+ * VCube token build.
+ *
+ * Source of truth: packages/ui/tokens/*.json (DTCG format, mirrored from the
+ * VCube Design System V2 Figma file). This script:
+ *   1. loads and flattens every token file,
+ *   2. validates the three-tier alias rules,
+ *   3. resolves every token in all four theme combinations,
+ *   4. writes --vc-* CSS custom properties, Tailwind utilities and a manifest.
+ *
+ * Path mapping (documented in docs/tokens.md):
+ *   Figma  color/action/primary/background
+ *   JSON   color.action.primary.background
+ *   CSS    --vc-color-action-primary-background
+ */
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const tokensDir = join(root, 'tokens');
+const outDir = join(root, 'src', 'generated');
+
+export const BRANDS = ['vcube', 'custom'];
+export const APPEARANCES = ['light', 'dark'];
+export const COMBOS = BRANDS.flatMap((brand) => APPEARANCES.map((appearance) => ({ brand, appearance })));
+const BRAND_LABEL = { vcube: 'VCube', custom: 'Custom' };
+const APPEARANCE_LABEL = { light: 'Light', dark: 'Dark' };
+
+const FILES = {
+  primitive: ['primitives.json'],
+  brand: { vcube: 'brand.vcube.json', custom: 'brand.custom.json' },
+  semantic: { light: 'semantic.light.json', dark: 'semantic.dark.json' },
+  component: ['component.json'],
+  typography: ['typography.json'],
+};
+
+/** Flatten a DTCG tree into Map<dotPath, {type, value, description, extensions}>. */
+function flatten(tree, prefix = [], out = new Map()) {
+  for (const [key, node] of Object.entries(tree)) {
+    if (key.startsWith('$')) continue;
+    if (node && typeof node === 'object' && '$value' in node) {
+      out.set([...prefix, key].join('.'), {
+        type: node.$type,
+        value: node.$value,
+        description: node.$description,
+        extensions: node.$extensions?.vcube,
+      });
+    } else if (node && typeof node === 'object') {
+      flatten(node, [...prefix, key], out);
+    }
+  }
+  return out;
+}
+const load = (file) => flatten(JSON.parse(readFileSync(join(tokensDir, file), 'utf8')));
+
+export function loadTokens() {
+  const primitive = load(FILES.primitive[0]);
+  const brand = Object.fromEntries(BRANDS.map((b) => [b, load(FILES.brand[b])]));
+  const semantic = Object.fromEntries(APPEARANCES.map((a) => [a, load(FILES.semantic[a])]));
+  const component = load(FILES.component[0]);
+  const typography = load(FILES.typography[0]);
+  return { primitive, brand, semantic, component, typography };
+}
+
+const ALIAS = /^\{([^}]+)\}$/;
+const aliasOf = (v) => (typeof v === 'string' && ALIAS.test(v) ? v.match(ALIAS)[1] : null);
+export const toFigma = (path) => path.replace(/\./g, '/');
+export const toCssVar = (path) => `--vc-${path.replace(/\./g, '-')}`;
+
+/** Which tier owns a path (checked in order). */
+function tierOf(t, path) {
+  if (t.component.has(path)) return 'component';
+  if (t.semantic.light.has(path)) return 'semantic';
+  if (t.brand.vcube.has(path)) return 'brand';
+  if (t.primitive.has(path)) return 'primitive';
+  return null;
+}
+
+/** Validate tier rules. Returns a list of error strings (empty = valid). */
+export function validate(t) {
+  const errors = [];
+  const sameKeys = (a, b, label) => {
+    for (const k of a.keys()) if (!b.has(k)) errors.push(`${label}: "${k}" missing in one mode`);
+    for (const k of b.keys()) if (!a.has(k)) errors.push(`${label}: "${k}" missing in one mode`);
+  };
+  sameKeys(t.brand.vcube, t.brand.custom, 'brand');
+  sameKeys(t.semantic.light, t.semantic.dark, 'semantic');
+  const allowed = { brand: ['primitive'], semantic: ['brand', 'primitive'], component: ['semantic'] };
+  const check = (map, tier, label) => {
+    for (const [path, tok] of map) {
+      const target = aliasOf(tok.value);
+      if (!target) { errors.push(`${label} "${path}" must be an alias, got ${JSON.stringify(tok.value)}`); continue; }
+      const tt = tierOf(t, target);
+      if (!tt) errors.push(`${label} "${path}" → "{${target}}" does not exist`);
+      else if (!allowed[tier].includes(tt)) errors.push(`${label} "${path}" → "{${target}}" bypasses tiers (${tier} may only alias ${allowed[tier].join(' or ')})`);
+    }
+  };
+  for (const b of BRANDS) check(t.brand[b], 'brand', `brand.${b}`);
+  for (const a of APPEARANCES) check(t.semantic[a], 'semantic', `semantic.${a}`);
+  check(t.component, 'component', 'component');
+  for (const [path, tok] of t.primitive) if (aliasOf(tok.value)) errors.push(`primitive "${path}" must hold a raw value`);
+  for (const [path, tok] of t.typography) {
+    for (const [prop, v] of Object.entries(tok.value)) {
+      const target = aliasOf(v);
+      if (target && tierOf(t, target) !== 'primitive') errors.push(`typography "${path}.${prop}" must alias a primitive`);
+    }
+  }
+  return errors;
+}
+
+/** Resolve a path in one combination. Returns { chain: [paths], value }. */
+export function resolve(t, path, { brand, appearance }) {
+  const chain = [path];
+  let cur = path;
+  for (let i = 0; i < 8; i++) {
+    const tier = tierOf(t, cur);
+    const tok = tier === 'component' ? t.component.get(cur)
+      : tier === 'semantic' ? t.semantic[appearance].get(cur)
+      : tier === 'brand' ? t.brand[brand].get(cur)
+      : t.primitive.get(cur);
+    const next = aliasOf(tok.value);
+    if (!next) return { chain, value: tok.value, type: tok.type };
+    chain.push(next);
+    cur = next;
+  }
+  throw new Error(`alias loop at ${path}`);
+}
+
+// ---------- CSS value conversion
+const REM = new Set(['space', 'font']);
+function cssValue(path, tok) {
+  if (tok.type === 'color') return String(tok.value).toLowerCase();
+  if (tok.type === 'fontWeight') return String(tok.value);
+  if (tok.type === 'fontFamily') return `"${tok.value} Variable", "${tok.value}", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif`;
+  if (tok.type === 'dimension') {
+    const px = parseFloat(tok.value);
+    // Type and spacing scale with the user's font size (rem); radius and borders stay in px.
+    return REM.has(path.split('.')[0]) && px !== 0 ? `${px / 16}rem` : `${px}px`;
+  }
+  return String(tok.value);
+}
+const ref = (v) => `var(${toCssVar(aliasOf(v))})`;
+
+// ---------- Tailwind utility naming (one rule, documented in docs/tokens.md)
+const PROP_UTIL = { background: 'bg', text: 'text', border: 'border', icon: 'icon' };
+const UTIL_CSS = { bg: 'background-color', text: 'color', border: 'border-color', icon: 'color', outline: 'outline-color' };
+/** Returns [{ name, property }] for a color token path. */
+export function utilitiesFor(path, tier) {
+  const s = path.split('.');
+  if (tier === 'component') {
+    // button.primary.background.default → bg-button-primary ; .hover → bg-button-primary-hover
+    const [comp, variant, prop, state] = s;
+    if (prop === 'radius') return [];
+    const p = PROP_UTIL[prop];
+    return p ? [{ name: `${p}-${comp}-${variant}${state && state !== 'default' ? `-${state}` : ''}`, property: UTIL_CSS[p] }] : [];
+  }
+  if (tier !== 'semantic' || s[0] !== 'color') return [];
+  const rest = s.slice(1);
+  const [group, role] = rest;
+  const suffix = (r) => (r === 'default' ? '' : `-${r}`);
+  if (group === 'text') return [{ name: `text-${role}`, property: 'color' }];
+  if (group === 'canvas' || group === 'surface') return [{ name: `bg-${group}${suffix(role)}`, property: 'background-color' }];
+  if (group === 'border') return [{ name: `border-${role}`, property: 'border-color' }];
+  if (group === 'focus') return [{ name: 'outline-focus', property: 'outline-color' }];
+  if (group === 'brand') return ['bg', 'text', 'border'].map((p) => ({ name: `${p}-brand-${role}`, property: UTIL_CSS[p] }));
+  const last = rest[rest.length - 1];
+  const m = last.match(/^(background|text|border|icon)(?:-(hover|pressed))?$/);
+  if (!m) return [];
+  const mid = rest.slice(0, -1).join('-');
+  const p = PROP_UTIL[m[1]];
+  return [{ name: `${p}-${mid}${m[2] ? `-${m[2]}` : ''}`, property: UTIL_CSS[p] }];
+}
+
+// ---------- Build
+export function build() {
+  const t = loadTokens();
+  const errors = validate(t);
+  if (errors.length) {
+    console.error(`✗ ${errors.length} token error(s):\n  ` + errors.join('\n  '));
+    process.exit(1);
+  }
+
+  const header = '/* GENERATED by packages/ui/scripts/build-tokens.mjs from packages/ui/tokens/*.json. Do not edit. */\n';
+  const decls = (map, fn) => [...map].map(([p, tok]) => `  ${toCssVar(p)}: ${fn(p, tok)};`).join('\n');
+
+  // tokens.css. Every theme scope must carry BOTH data-vc-brand and data-vc-appearance,
+  // so brand, semantic and component tiers are all re-declared (and re-resolved) on that element.
+  let css = header;
+  css += `\n/* Tier 1: primitives */\n:root {\n${decls(t.primitive, cssValue)}\n}\n`;
+  for (const b of BRANDS) {
+    const sel = b === 'vcube' ? `:where(:root), [data-vc-brand="vcube"]` : `[data-vc-brand="${b}"]`;
+    css += `\n/* Tier 1: brand slot, ${BRAND_LABEL[b]} */\n${sel} {\n${decls(t.brand[b], (p, tok) => ref(tok.value))}\n}\n`;
+  }
+  for (const a of APPEARANCES) {
+    const sel = a === 'light' ? `:where(:root), [data-vc-appearance="light"]` : `[data-vc-appearance="${a}"]`;
+    css += `\n/* Tier 2: semantic, ${APPEARANCE_LABEL[a]} */\n${sel} {\n  color-scheme: ${a};\n${decls(t.semantic[a], (p, tok) => ref(tok.value))}\n}\n`;
+  }
+  css += `\n/* Tier 3: component (mode-less, re-declared on every theme scope so it re-resolves) */\n:where(:root), [data-vc-brand], [data-vc-appearance] {\n${decls(t.component, (p, tok) => ref(tok.value))}\n}\n`;
+  // typography composites → per-property vars
+  css += `\n/* Typography roles (semantic tier, mode-less) */\n:root {\n`;
+  for (const [p, tok] of t.typography) {
+    for (const [prop, v] of Object.entries(tok.value)) {
+      const kebab = prop.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
+      css += `  ${toCssVar(p)}-${kebab}: ${aliasOf(v) ? ref(v) : v};\n`;
+    }
+  }
+  css += '}\n';
+
+  // tailwind.css
+  const utilities = [];
+  const seen = new Map();
+  const addUtil = (name, body, source) => {
+    if (seen.has(name)) { console.error(`✗ utility "${name}" generated twice (${seen.get(name)} and ${source})`); process.exit(1); }
+    seen.set(name, source);
+    utilities.push(`@utility ${name} {\n  ${body}\n}`);
+  };
+  for (const [p] of t.semantic.light) for (const u of utilitiesFor(p, 'semantic')) addUtil(u.name, `${u.property}: var(${toCssVar(p)});`, p);
+  for (const [p] of t.component) for (const u of utilitiesFor(p, 'component')) addUtil(u.name, `${u.property}: var(${toCssVar(p)});`, p);
+  for (const [p, tok] of t.typography) {
+    const name = `type-${p.split('.').slice(1).join('-')}`;
+    const v = toCssVar(p);
+    const tab = tok.extensions?.tabularNumbers ? `\n  font-variant-numeric: tabular-nums;` : '';
+    addUtil(name, `font-family: var(${v}-font-family);\n  font-size: var(${v}-font-size);\n  line-height: var(${v}-line-height);\n  font-weight: var(${v}-font-weight);\n  letter-spacing: var(${v}-letter-spacing);${tab}`, p);
+  }
+  addUtil('focus-ring', `outline: var(--vc-focus-ring-width) solid var(--vc-color-focus-ring);\n  outline-offset: var(--vc-focus-ring-offset);`, 'color.focus.ring + focus.ring-width + focus.ring-offset');
+
+  const tw = `${header}
+/*
+ * Tailwind v4 mapping for VCube tokens. Import after "tailwindcss".
+ * The default Tailwind palette and font-size scale are removed so only token-backed
+ * utilities exist: color comes from semantic or component tokens, type from type-* roles.
+ */
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+}
+@theme inline {
+  --font-sans: var(--vc-font-family-sans);
+  --spacing: var(--vc-space-1); /* p-4 = space/4 = 16px; Tailwind's spacing multiples match space/n */
+  --radius-small: var(--vc-radius-small);
+  --radius-control: var(--vc-radius-control);
+  --radius-container: var(--vc-radius-container);
+  --radius-pill: var(--vc-radius-pill);
+  --radius-button-primary: var(--vc-button-primary-radius);
+  --shadow-overlay: 0 1px 2px rgb(16 21 28 / 0.08), 0 4px 12px rgb(16 21 28 / 0.12);
+  --shadow-modal: 0 2px 4px rgb(16 21 28 / 0.08), 0 12px 32px rgb(16 21 28 / 0.18);
+}
+
+${utilities.join('\n\n')}
+`;
+
+  // manifest.ts (consumed by the DSM inspector)
+  const entries = [];
+  const pushTier = (tier, keys, rawFor) => {
+    for (const p of keys) {
+      const raw = rawFor(p);
+      const resolved = Object.fromEntries(COMBOS.map((c) => {
+        const r = resolve(t, p, c);
+        return [`${c.brand}-${c.appearance}`, { chain: r.chain, value: r.type === 'dimension' || r.type === 'color' || r.type === 'fontWeight' ? r.value : String(r.value) }];
+      }));
+      entries.push({ path: p, figma: toFigma(p), cssVar: toCssVar(p), tier, type: resolve(t, p, COMBOS[0]).type, raw, utilities: utilitiesFor(p, tier).map((u) => u.name), resolved });
+    }
+  };
+  pushTier('primitive', [...t.primitive.keys()], (p) => ({ Value: t.primitive.get(p).value }));
+  pushTier('brand', [...t.brand.vcube.keys()], (p) => ({ VCube: t.brand.vcube.get(p).value, Custom: t.brand.custom.get(p).value }));
+  pushTier('semantic', [...t.semantic.light.keys()], (p) => ({ Light: t.semantic.light.get(p).value, Dark: t.semantic.dark.get(p).value }));
+  pushTier('component', [...t.component.keys()], (p) => ({ Value: t.component.get(p).value }));
+  const typography = [...t.typography].map(([p, tok]) => ({ path: p, utility: `type-${p.split('.').slice(1).join('-')}`, figmaTextStyle: tok.extensions?.figmaTextStyle, description: tok.description, tabularNumbers: !!tok.extensions?.tabularNumbers, value: Object.fromEntries(Object.entries(tok.value).map(([k, v]) => [k, aliasOf(v) ? resolve(t, aliasOf(v), COMBOS[0]).value : v])) }));
+  const manifest = `// GENERATED by packages/ui/scripts/build-tokens.mjs. Do not edit.
+export type Brand = 'vcube' | 'custom';
+export type Appearance = 'light' | 'dark';
+export type ComboKey = \`\${Brand}-\${Appearance}\`;
+export type Tier = 'primitive' | 'brand' | 'semantic' | 'component';
+export interface TokenEntry {
+  path: string; figma: string; cssVar: string; tier: Tier; type: string;
+  raw: Record<string, string | number>; utilities: string[];
+  resolved: Record<ComboKey, { chain: string[]; value: string | number }>;
+}
+export interface TypographyEntry { path: string; utility: string; figmaTextStyle?: string; description?: string; tabularNumbers: boolean; value: Record<string, string | number>; }
+export const tokenStatus = { provisional: true, source: 'VCube Design System V2 (Figma), exported ${new Date().toISOString().slice(0, 10)}; pending design review' } as const;
+export const tokens: TokenEntry[] = ${JSON.stringify(entries, null, 1)};
+export const typography: TypographyEntry[] = ${JSON.stringify(typography, null, 1)};
+`;
+
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, 'tokens.css'), css);
+  writeFileSync(join(outDir, 'tailwind.css'), tw);
+  writeFileSync(join(outDir, 'manifest.ts'), manifest);
+  const counts = { primitive: t.primitive.size, brand: t.brand.vcube.size, semantic: t.semantic.light.size, component: t.component.size, typography: t.typography.size, utilities: utilities.length };
+  console.log(`✓ tokens built: ${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(', ')}`);
+  return { t, counts };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) build();

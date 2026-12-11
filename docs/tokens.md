@@ -1,0 +1,82 @@
+# VCube tokens in code
+
+The JSON files in `packages/ui/tokens/` are the version-controlled source for code. They mirror the VCube Design System V2 Figma file. At export (30 Nov 2026) all 227 Figma variables matched the JSON by checksum. Values are provisional until the Figma review is approved.
+
+## Three tiers, kept as aliases
+
+| Tier | File(s) | Modes | May alias |
+| --- | --- | --- | --- |
+| Primitives | `primitives.json` | none | raw values only |
+| Brand slot (part of tier 1) | `brand.vcube.json`, `brand.custom.json` | Brand: VCube, Custom | primitives |
+| Semantic | `semantic.light.json`, `semantic.dark.json`, `typography.json` | Appearance: Light, Dark | brand slot or primitives |
+| Component | `component.json` | none | semantic only |
+
+`npm run tokens` fails if any rule is broken (for example a component token pointing at `brand.600`). `npm test` checks the rules, the brand anchors and the button trace.
+
+## Names: Figma → JSON → CSS variable → Tailwind
+
+| Figma variable | JSON path | CSS variable | Tailwind utility |
+| --- | --- | --- | --- |
+| `color/action/primary/background` | `color.action.primary.background` | `--vc-color-action-primary-background` | `bg-action-primary` |
+| `color/action/primary/background-hover` | `color.action.primary.background-hover` | `--vc-color-action-primary-background-hover` | `bg-action-primary-hover` (use with `hover:`) |
+| `color/text/on-action` | `color.text.on-action` | `--vc-color-text-on-action` | `text-on-action` |
+| `color/text/secondary` | `color.text.secondary` | `--vc-color-text-secondary` | `text-secondary` |
+| `color/surface/default` | `color.surface.default` | `--vc-color-surface-default` | `bg-surface` |
+| `color/border/default` | `color.border.default` | `--vc-color-border-default` | `border-default` |
+| `color/status/info/text` | `color.status.info.text` | `--vc-color-status-info-text` | `text-status-info` |
+| `color/inventory/excess/background` | `color.inventory.excess.background` | `--vc-color-inventory-excess-background` | `bg-inventory-excess` |
+| `color/focus/ring` | `color.focus.ring` | `--vc-color-focus-ring` | `focus-ring` (outline) |
+| `button/primary/background/default` | `button.primary.background.default` | `--vc-button-primary-background-default` | `bg-button-primary` |
+| `radius/control` | `radius.control` | `--vc-radius-control` | `rounded-control` |
+| `space/4` | `space.4` | `--vc-space-4` | `p-4`, `gap-4` (Tailwind spacing = 4px steps) |
+| Text style `Data/Value strong` | `type.data.value-strong` | `--vc-type-data-value-strong-*` | `type-data-value-strong` |
+
+**Rules**
+- **CSS variable:** `--vc-` plus the Figma path, with `/` replaced by `-`.
+- **Color utility:** the CSS property comes first (`bg-`, `text-`, `border-`, `icon-`), then the path. Drop `color/`, drop the property word, and drop `default`. Groups that already name the property are shortened: `color/text/*` becomes `text-*`, `color/surface/*` and `color/canvas/*` become `bg-*`, and `color/border/*` becomes `border-*`.
+- **Uniqueness:** the build fails if two tokens would produce the same utility.
+
+## Theming: brand and appearance are independent
+
+```html
+<html data-vc-brand="vcube" data-vc-appearance="light">
+<div data-vc-brand="custom" data-vc-appearance="dark">…</div>   <!-- or <ThemeScope> -->
+```
+
+- The brand slot (`--vc-brand-*`) is declared per `data-vc-brand`.
+- Semantic tokens are declared per `data-vc-appearance`.
+- Component tokens are re-declared on every scope.
+
+CSS resolves `var()` on the element that declares it, so a theme scope must carry **both** attributes. That makes all three tiers re-resolve on that element. `ThemeScope` and `applyTheme()` always set both. Each scope also resets `color` to `text/primary`, so inherited text follows the scope.
+
+Components never change classes or props with the theme. Only the values behind the tokens change.
+
+## Trace: primary button background in all four combinations
+
+| Combination | Component | Semantic | Brand slot | Primitive | Value |
+| --- | --- | --- | --- | --- | --- |
+| VCube Light | `button/primary/background/default` | `color/action/primary/background` | `brand/600` | `color/blue/600` | `#0258D5` |
+| VCube Dark | `button/primary/background/default` | `color/action/primary/background` | `brand/300` | `color/blue/300` | `#7DB3FF` |
+| Custom Light | `button/primary/background/default` | `color/action/primary/background` | `brand/600` | `color/forest/600` | `#3C7817` |
+| Custom Dark | `button/primary/background/default` | `color/action/primary/background` | `brand/300` | `color/forest/300` | `#9FD474` |
+
+In CSS:
+
+```css
+:root { --vc-color-blue-600: #0258d5; --vc-color-forest-600: #3c7817; /* … */ }
+[data-vc-brand="vcube"]  { --vc-brand-600: var(--vc-color-blue-600); }
+[data-vc-brand="custom"] { --vc-brand-600: var(--vc-color-forest-600); }
+[data-vc-appearance="light"] { --vc-color-action-primary-background: var(--vc-brand-600); }
+[data-vc-appearance="dark"]  { --vc-color-action-primary-background: var(--vc-brand-300); }
+[data-vc-brand], [data-vc-appearance] { --vc-button-primary-background-default: var(--vc-color-action-primary-background); }
+.bg-button-primary { background-color: var(--vc-button-primary-background-default); }
+```
+
+The same trace is asserted in `packages/ui/scripts/build-tokens.test.mjs`. It's also shown live on the DSM Themes page, read back from the rendered library Button.
+
+## Differences from Figma, on purpose
+
+- **Units:** type sizes, line heights and spacing are `rem` (14px = 0.875rem), so text enlargement works. Radius and borders stay `px`.
+- **Focus:** Figma draws focus with an effect style. Code uses `outline` with an offset, which survives Windows forced-colors mode.
+- **Tabular figures:** `type-data-*` utilities set `font-variant-numeric: tabular-nums`. Figma can't set this through its API, so the Data text styles need a manual toggle there.
+- **Font:** the `font/family/sans` value "Inter" becomes a stack with the bundled `Inter Variable` first.

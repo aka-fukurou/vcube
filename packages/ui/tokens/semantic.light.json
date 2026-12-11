@@ -1,0 +1,374 @@
+{
+  "$description": "Tier 2, appearance Light. Aliases brand.* or primitives only.",
+  "$extensions": {
+    "vcube": {
+      "tier": "semantic",
+      "figmaCollection": "Semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "mode": "Light"
+    }
+  },
+  "color": {
+    "canvas": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.50}"
+      }
+    },
+    "surface": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.white}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.100}"
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{color.white}"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{brand.50}"
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.neutral.900}"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.neutral.600}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.neutral.400}"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{brand.600}"
+      },
+      "on-action": {
+        "$type": "color",
+        "$value": "{color.white}"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.200}"
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.500}"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.neutral.700}"
+      }
+    },
+    "action": {
+      "primary": {
+        "background": {
+          "$type": "color",
+          "$value": "{brand.600}"
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{brand.700}"
+        },
+        "background-pressed": {
+          "$type": "color",
+          "$value": "{brand.800}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.white}"
+        }
+      },
+      "secondary": {
+        "text": {
+          "$type": "color",
+          "$value": "{brand.600}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{brand.600}"
+        }
+      },
+      "disabled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.100}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.400}"
+        }
+      }
+    },
+    "brand": {
+      "accent": {
+        "$type": "color",
+        "$value": "{brand.500}"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{brand.900}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{brand.500}"
+      }
+    },
+    "inventory": {
+      "excess": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.teal.50}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.teal.800}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.teal.600}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.teal.600}"
+        }
+      },
+      "demand": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.violet.50}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.violet.800}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.violet.600}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.violet.600}"
+        }
+      }
+    },
+    "status": {
+      "neutral": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.50}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.800}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.neutral.600}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.neutral.600}"
+        }
+      },
+      "info": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.blue.50}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.blue.800}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.blue.600}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.blue.600}"
+        }
+      },
+      "success": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.green.50}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.green.800}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.green.600}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.green.600}"
+        }
+      },
+      "warning": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.amber.50}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.amber.800}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.amber.600}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.amber.600}"
+        }
+      },
+      "danger": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.red.50}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.red.800}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.red.600}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.red.600}"
+        }
+      }
+    },
+    "feedback": {
+      "info": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.blue.50}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.blue.800}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.blue.600}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.blue.600}"
+        }
+      },
+      "success": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.green.50}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.green.800}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.green.600}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.green.600}"
+        }
+      },
+      "warning": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.amber.50}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.amber.800}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.amber.600}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.amber.600}"
+        }
+      },
+      "error": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.red.50}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.red.800}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.red.600}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.red.600}"
+        }
+      }
+    }
+  },
+  "radius": {
+    "small": {
+      "$type": "dimension",
+      "$value": "{radius.4}"
+    },
+    "control": {
+      "$type": "dimension",
+      "$value": "{radius.6}"
+    },
+    "container": {
+      "$type": "dimension",
+      "$value": "{radius.8}"
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    }
+  },
+  "border-width": {
+    "default": {
+      "$type": "dimension",
+      "$value": "{border-width.1}"
+    },
+    "strong": {
+      "$type": "dimension",
+      "$value": "{border-width.2}"
+    }
+  },
+  "focus": {
+    "ring-width": {
+      "$type": "dimension",
+      "$value": "{border-width.2}"
+    },
+    "ring-offset": {
+      "$type": "dimension",
+      "$value": "{border-width.2}"
+    }
+  }
+}
