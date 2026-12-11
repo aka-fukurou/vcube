@@ -8,8 +8,8 @@ Page `_Documentation Framework` (`382:9047`), section `13 · Left Navigation bat
 Masters stay on `Components / Navigation` (section `782:571`) until cleanup, as for the other batches. At cleanup they move into the Master Component drop area.
 
 ## Behaviour by breakpoint (existing breakpoints 768 / 1024)
-- >= 1024: rail 80 px + docked pages panel (shown by default, hideable).
-- 768-1023: same docked behaviour; panel hidden by default; docked panel leaves a 442 px workspace (tables scroll inside their container). No overlay, scrim or Esc handling.
+- >= 1024: rail 96 px (80 px before the 8 Dec 2026 rail-width change, see rail-width-audit.md) + docked pages panel (shown by default, hideable).
+- 768-1023: same docked behaviour; panel hidden by default; docked panel leaves a 436 px workspace (768 - 96 - 224 - 12; 442 px at the old 80 px rail) (tables scroll inside their container). No overlay, scrim or Esc handling.
 - < 768: rail replaced by Menu Button; modal drawer (320 px) with every destination, current domain expanded.
 
 ## Accessibility specification
