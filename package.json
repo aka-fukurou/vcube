@@ -17,6 +17,8 @@
     "build": "npm run tokens && npm run typecheck && npm run build -w @vcube/dsm",
     "preview": "npm run preview -w @vcube/dsm",
     "typecheck": "npm run typecheck -w @vcube/ui && npm run typecheck -w @vcube/dsm",
-    "test": "npm run test -w @vcube/ui"
+    "test": "npm run test -w @vcube/ui",
+    "figma:checksum": "npm run figma:checksum -w @vcube/ui",
+    "verify": "python3 tools/verify/verify_dsm.py http://localhost:4173/"
   }
 }

@@ -48,3 +48,43 @@ test('path → CSS variable → Tailwind utility mapping', () => {
   assert.deepEqual(utilitiesFor('color.status.info.text', 'semantic').map((u) => u.name), ['text-status-info']);
   assert.deepEqual(utilitiesFor('button.primary.background.hover', 'component').map((u) => u.name), ['bg-button-primary-hover']);
 });
+
+// Contrast rules used to choose every semantic shade (WCAG 2.2: 4.5:1 text, 3:1 non-text).
+// If a ramp or alias changes, this test says which pairing broke and in which combination.
+function lum(hex) {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function ratio(a, b) {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+}
+const PAIRS = [
+  ['color.text.primary', 'color.surface.default', 4.5],
+  ['color.text.primary', 'color.canvas.default', 4.5],
+  ['color.text.secondary', 'color.surface.default', 4.5],
+  ['color.text.secondary', 'color.surface.subtle', 4.5],
+  ['color.text.link', 'color.surface.default', 4.5],
+  ['color.action.primary.text', 'color.action.primary.background', 4.5],
+  ['color.action.primary.text', 'color.action.primary.background-hover', 4.5],
+  ['color.action.secondary.text', 'color.surface.default', 4.5],
+  ['color.border.default', 'color.surface.default', 3],
+  ['color.focus.ring', 'color.surface.default', 3],
+  ['color.focus.ring', 'color.canvas.default', 3],
+  ...['inventory.excess', 'inventory.demand', 'status.neutral', 'status.info', 'status.success', 'status.warning', 'status.danger', 'feedback.info', 'feedback.success', 'feedback.warning', 'feedback.error'].flatMap((f) => [
+    [`color.${f}.text`, `color.${f}.background`, 4.5],
+    [`color.${f}.icon`, `color.${f}.background`, 3],
+    [`color.${f}.text`, 'color.surface.default', 4.5],
+  ]),
+];
+
+test('semantic pairings meet WCAG contrast in all four combinations', () => {
+  const failures = [];
+  for (const c of COMBOS) {
+    for (const [fg, bg, min] of PAIRS) {
+      const r = ratio(resolve(t, fg, c).value, resolve(t, bg, c).value);
+      if (r < min) failures.push(`${c.brand}-${c.appearance}: ${fg} on ${bg} = ${r.toFixed(2)} < ${min}`);
+    }
+  }
+  assert.deepEqual(failures, []);
+});
