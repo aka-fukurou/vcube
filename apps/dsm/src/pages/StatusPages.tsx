@@ -32,7 +32,7 @@ const COMPONENTS: Row[] = [
 
 function SyncBadge({ s }: { s: Status }) {
   const cls = s === 'Built this sync' ? 'border-status-info bg-status-info text-status-info' : 'border-status-success bg-status-success text-status-success';
-  return <span className={`inline-flex items-center rounded-pill border px-2 py-0.5 type-label-status ${cls}`}>{s}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-pill border px-2 py-0.5 type-label-status ${cls}`}>{s}</span>;
 }
 
 function ComponentTable({ rows }: { rows: Row[] }) {
@@ -45,7 +45,7 @@ function ComponentTable({ rows }: { rows: Row[] }) {
             <tr key={r.name} className="border-t border-subtle bg-surface align-top">
               <th scope="row" className="px-3 py-2 text-left type-heading-group">{r.name}</th>
               <td className="px-3 py-2 type-body-compact"><FigmaLink node={r.node}>{r.figma}</FigmaLink></td>
-              <td className="px-3 py-2 type-data-value wrap-anywhere">{r.repo}</td>
+              <td className="px-3 py-2 type-data-value wrap-anywhere">{r.repo.split('/').map((part, i, all) => <span key={i}>{part}{i < all.length - 1 && <>/<wbr /></>}</span>)}</td>
               <td className="px-3 py-2"><SyncBadge s={r.status} /></td>
               <td className="px-3 py-2 type-body-compact">{r.note}</td>
             </tr>
