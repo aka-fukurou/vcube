@@ -122,6 +122,18 @@ export function DataTablePage() {
           ]}
         />
       </Section>
+
+      <Section title="Keyboard and accessibility">
+        <Notes
+          items={[
+            'Tab reaches the scroll region first (it is focusable and labelled), then each sort button and each row action in reading order. Wide tables scroll inside the region with the arrow keys, never the page.',
+            'Sort buttons activate with Enter or Space. The sorted column exposes aria-sort, and the change is announced politely.',
+            'The caption names the table; the row header (th scope="row") names each row for every cell announced.',
+            'Status is a word, never color alone. Rows are 32, 48 or 64 px by density, and the touch floor outranks them.',
+            'Stacked items below 640 px of container width keep every column as a label and value pair; no column is hidden.',
+          ]}
+        />
+      </Section>
     </>
   );
 }

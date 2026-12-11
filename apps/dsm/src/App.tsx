@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type JSX } from 'react';
 import { BRANDS, APPEARANCES, BRAND_LABEL, APPEARANCE_LABEL, DENSITIES, DENSITY_LABEL, cx } from '@vcube/ui';
 import { useDensity, useRoute, useTheme } from './lib/useTheme';
-import { DensityContext, Provisional, Segmented, ThemeContext, comboLabel } from './components';
+import { DensityContext, PageContext, Provisional, Segmented, ThemeContext, comboLabel } from './components';
+import { BY_ID, NAV, STATUS_LABEL, type DocStatus } from './lib/docs';
+import { OnThisPageInline, OnThisPageRail, useScrollRegions, useSections } from './OnThisPage';
+import { GettingStarted } from './pages/GettingStarted';
+import { Guidelines } from './pages/Guidelines';
+import { AccessibilityPage } from './pages/AccessibilityPage';
+import { TokensPage } from './pages/TokensPage';
+import { ComponentIndex } from './pages/ComponentIndex';
 import { Overview } from './pages/Overview';
 import { Colors } from './pages/Colors';
 import { Typography } from './pages/Typography';
@@ -26,42 +33,13 @@ import { NotificationButtonPage, NotificationCenterPage } from './pages/Notifica
 import { LeftNavigationPage } from './pages/LeftNavigationPage';
 import { AvatarPage } from './pages/AvatarPage';
 
-/** Mirrors the Figma file: Foundations, then Component / Buttons, Forms, Menus and Branding. */
-const NAV = [
-  { group: null, items: [{ id: 'overview', label: 'Overview' }, { id: 'status', label: 'Figma sync status' }] },
-  {
-    group: 'Foundations',
-    items: [
-      { id: 'foundations/colors', label: 'Colors' },
-      { id: 'foundations/typography', label: 'Typography' },
-      { id: 'foundations/spacing-shape', label: 'Spacing & shape' },
-      { id: 'foundations/density-responsive', label: 'Density & Responsive' },
-      { id: 'foundations/themes', label: 'Themes' },
-    ],
-  },
-  { group: 'Buttons', items: [{ id: 'buttons/button', label: 'Button' }, { id: 'buttons/icon-button', label: 'Icon Button' }, { id: 'buttons/text-button', label: 'Text Button' }, { id: 'buttons/notification-button', label: 'Notification Button' }] },
-  {
-    group: 'Forms',
-    items: [
-      { id: 'forms/text-field', label: 'Text Field' },
-      { id: 'forms/select', label: 'Select' },
-      { id: 'forms/multi-select', label: 'Multi-select' },
-      { id: 'forms/checkbox', label: 'Checkbox' },
-      { id: 'forms/radio', label: 'Radio' },
-    ],
-  },
-  { group: 'Menus', items: [{ id: 'menus/action-menu', label: 'Action Menu' }] },
-  { group: 'Branding', items: [{ id: 'branding/logo-container', label: 'Logo Container' }] },
-  { group: 'Cards', items: [{ id: 'cards/card', label: 'Card' }] },
-  { group: 'Tables', items: [{ id: 'tables/data-table', label: 'Data Table' }] },
-  { group: 'Avatar', items: [{ id: 'avatar/avatar', label: 'Avatar' }] },
-  { group: 'Indicators', items: [{ id: 'indicators/badge', label: 'Badge' }, { id: 'indicators/tooltip', label: 'Tooltip' }] },
-  { group: 'Navigation', items: [{ id: 'navigation/left-navigation', label: 'Left Navigation' }, { id: 'navigation/tabs', label: 'Tabs' }] },
-  { group: 'Patterns', items: [{ id: 'patterns/notifications', label: 'Notification Center' }] },
-];
-
 const PAGES: Record<string, () => JSX.Element> = {
   overview: Overview,
+  'getting-started': GettingStarted,
+  components: ComponentIndex,
+  guidelines: Guidelines,
+  accessibility: AccessibilityPage,
+  'foundations/tokens': TokensPage,
   status: SyncStatusPage,
   'foundations/colors': Colors,
   'foundations/typography': Typography,
@@ -89,7 +67,6 @@ const PAGES: Record<string, () => JSX.Element> = {
   'patterns/notifications': NotificationCenterPage,
 };
 
-const TITLES: Record<string, string> = Object.fromEntries(NAV.flatMap((s) => s.items.map((i) => [i.id, i.label])));
 
 /** Desktop layout (sidebar) starts here. Keep in sync with the `lg:` classes below. */
 const DESKTOP = '(min-width: 64rem)';
@@ -97,8 +74,10 @@ const DESKTOP = '(min-width: 64rem)';
 export function App() {
   const [theme, setTheme] = useTheme();
   const [density, setDensity] = useDensity();
-  const route = useRoute();
+  const { page: route, section } = useRoute();
   const Page = PAGES[route] ?? Overview;
+  const sections = useSections(route);
+  useScrollRegions(route);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -119,10 +98,23 @@ export function App() {
   // and screen-reader users start at the top of the new page (not on the first load).
   useEffect(() => {
     setMenuOpen(false);
-    document.title = route === 'overview' || !TITLES[route] ? 'VCube Design System Manual' : `${TITLES[route]} · VCube DSM`;
+    document.title = route === 'overview' || !BY_ID.get(route) ? 'VCube Design System Manual' : `${BY_ID.get(route)!.label} · VCube DSM`;
     if (firstRoute.current) { firstRoute.current = false; return; }
     mainRef.current?.focus({ preventScroll: true });
   }, [route]);
+
+  // A deep link to a section (#/page/section) scrolls to it and moves focus to its heading. Runs after the
+  // page has rendered, and again when only the section changes. An unknown section falls back to the page top.
+  useEffect(() => {
+    if (!section) return;
+    const id = requestAnimationFrame(() => {
+      const heading = document.getElementById(`${section}-h`);
+      if (!heading) return;
+      heading.scrollIntoView({ block: 'start' });
+      heading.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [route, section]);
 
   // While the mobile menu is open: focus it, lock page scroll, close on Escape, close if the viewport becomes desktop.
   useEffect(() => {
@@ -198,21 +190,38 @@ export function App() {
                       <a
                         href={`#/${it.id}`}
                         aria-current={route === it.id ? 'page' : undefined}
+                        aria-describedby={it.status && it.status !== 'approved' ? `nav-status-${it.id.replace('/', '-')}` : undefined}
                         onClick={() => { if (route === it.id) closeMenu(false); }}
-                        className={cx('block rounded-small px-2 py-2 type-body-compact focus-visible:focus-ring lg:py-1.5', route === it.id ? 'bg-surface-selected text-link type-label-control' : 'text-primary hover:bg-surface-subtle')}
+                        className={cx('flex items-center justify-between gap-2 rounded-small px-2 py-2 type-body-compact focus-visible:focus-ring lg:py-1.5', route === it.id ? 'bg-surface-selected text-link type-label-control' : 'text-primary hover:bg-surface-subtle')}
                       >
-                        {it.label}
+                        <span>{it.label}</span>
+                        {it.status && it.status !== 'approved' && (
+                          <span aria-hidden className="shrink-0 rounded-pill border border-subtle px-1.5 type-meta-default text-secondary" data-nav-status={it.status}>
+                            {it.status === 'review' ? 'Review' : 'Open items'}
+                          </span>
+                        )}
                       </a>
+                      {it.status && it.status !== 'approved' && <span id={`nav-status-${it.id.replace('/', '-')}`} className="sr-only">{STATUS_LABEL[it.status as DocStatus]}</span>}
                     </li>
                   ))}
                 </ul>
               </div>
             ))}
+            <p className="mt-2 border-t border-subtle px-2 pt-3 type-meta-default text-secondary" data-testid="nav-legend">Tags show review status. <strong className="type-label-status">Review</strong>: awaiting review. <strong className="type-label-status">Open items</strong>: approved with open items. No tag: design approved, or not a design decision. <a className="rounded-small text-link underline underline-offset-2 focus-visible:focus-ring" href="#/guidelines/review-status">Details</a></p>
           </nav>
-          <main id="main" ref={mainRef} tabIndex={-1} inert={menuOpen} className="@container min-w-0 flex-1 px-4 py-6 outline-none sm:px-6 lg:px-10 lg:py-8">
-            <div className="mb-4 lg:hidden"><Provisional /></div>
-            <Page />
-          </main>
+          <div className="flex min-w-0 flex-1 items-start">
+            <main id="main" ref={mainRef} tabIndex={-1} inert={menuOpen} className="@container min-w-0 flex-1 px-4 py-6 outline-none sm:px-6 lg:px-10 lg:py-8">
+              <div className="mb-4 lg:hidden"><Provisional /></div>
+              <OnThisPageInline sections={sections} page={route} />
+              <PageContext.Provider value={route}>
+                <Page />
+              </PageContext.Provider>
+              <footer className="mt-4 border-t border-subtle pt-4 type-meta-default text-secondary">
+                <p>Review labels reflect the approvals recorded in the repository (<a className="rounded-small text-link underline underline-offset-2 focus-visible:focus-ring" href="#/guidelines/review-status">how to read them</a>). Token values are provisional. Sample data in this manual is synthetic.</p>
+              </footer>
+            </main>
+            <OnThisPageRail sections={sections} current={section} page={route} inert={menuOpen} />
+          </div>
         </div>
       </div>
     </DensityContext.Provider>

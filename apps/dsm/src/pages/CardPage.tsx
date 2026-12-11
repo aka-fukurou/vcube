@@ -185,6 +185,18 @@ export function CardPage() {
           ]}
         />
       </Section>
+
+      <Section title="Keyboard and accessibility">
+        <Notes
+          items={[
+            'The base card is not interactive, so it is never a tab stop. Interactive content inside it (a link, a button, an Action Menu) keeps its own focus ring and name.',
+            'Card.Title renders a heading (h3 by default). Set `as` so the page outline stays correct; the visual size never decides the level.',
+            'as="section" or as="article" turns the card into a landmark named by its title. Use it only for meaningful regions, so a dense grid does not produce many landmarks.',
+            'The Elevated card keeps a transparent 1 px border, so its outline still shows in Windows forced-colors mode.',
+            'Dividers use border/subtle (Outlined) or border/on-raised (Elevated), so they stay visible in Dark.',
+          ]}
+        />
+      </Section>
     </>
   );
 }

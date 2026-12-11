@@ -69,7 +69,7 @@ export function MultiSelectPage() {
           <div className="max-w-[20rem]">
             <MultiSelect label="Facilities" options={FACILITIES} value={filter} onValueChange={setFilter} emptyLabel="All facilities" formatSummary={(s) => (s.length === 1 ? s[0].label : `${s.length} facilities selected`)} clearable clearLabel="Clear facility filter" />
           </div>
-          <div className="overflow-x-auto rounded-container border border-subtle">
+          <div className="relative overflow-x-auto rounded-container border border-subtle">
             <table className="w-full min-w-[24rem] border-collapse text-left" data-testid="ms-table">
               <thead className="bg-surface-subtle"><tr>{['Order', 'Facility', 'Item'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
               <tbody>{shown.map((o) => <tr key={o.id} className="border-t border-subtle bg-surface"><td className="px-3 py-2 type-data-value-strong">{o.id}</td><td className="px-3 py-2 type-body-compact">{FACILITIES.find((f) => f.value === o.fac)?.label}</td><td className="px-3 py-2 type-body-compact">{o.item}</td></tr>)}</tbody>

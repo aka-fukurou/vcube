@@ -1,76 +1,105 @@
 import { tokens, tokenStatus } from '@vcube/ui';
-import { Card, Code, PageHeader, Section } from '../components';
+import { Card, Code, PageHeader, Section, StatusBadge } from '../components';
+import { DOCS, STATUS_HELP, STATUS_LABEL, type DocStatus } from '../lib/docs';
 
 const count = (tier: string) => tokens.filter((t) => t.tier === tier).length;
-
-const MAPPING = [
-  ['color/action/primary/background', '--vc-color-action-primary-background', 'bg-action-primary'],
-  ['color/action/primary/background-hover', '--vc-color-action-primary-background-hover', 'hover:bg-action-primary-hover'],
-  ['color/text/on-action', '--vc-color-text-on-action', 'text-on-action'],
-  ['color/surface/default', '--vc-color-surface-default', 'bg-surface'],
-  ['color/border/default', '--vc-color-border-default', 'border border-default'],
-  ['color/status/info/text', '--vc-color-status-info-text', 'text-status-info'],
-  ['button/primary/background/default', '--vc-button-primary-background-default', 'bg-button-primary'],
-  ['radius/control', '--vc-radius-control', 'rounded-control'],
-  ['space/4', '--vc-space-4', 'p-4, gap-4 (Tailwind spacing × 4px)'],
-  ['Text style "Data/Value strong"', '--vc-type-data-value-strong-*', 'type-data-value-strong'],
-];
+const link = 'rounded-small text-link underline underline-offset-2 focus-visible:focus-ring';
 
 export function Overview() {
+  const components = DOCS.filter((d) => d.exports);
+  const by = (s: DocStatus) => components.filter((d) => d.status === s).length;
   return (
     <>
       <PageHeader
         title="VCube Design System Manual"
-        intro="The working reference for VCube V2: foundations, tokens and live components from the same @vcube/ui library the VantageCube dashboard will use. Switch Brand and Appearance in the header; everything on every page updates in place."
+        intro="The working reference for VCube V2, the design system for VantageCube, a B2B supply-chain exchange platform. It documents foundations, tokens and live components rendered from the same @vcube/ui library the dashboard will use. Switch Brand, Appearance and Density in the header and every example updates in place."
       />
-      <Section title="Status">
-        <Card className="flex flex-col gap-2">
-          <p className="type-body-compact">Token values mirror the VCube Design System V2 Figma file exactly ({tokenStatus.source}). They are <strong className="type-heading-group">provisional</strong> until the typography, color ramps and themes are approved. Components in code: Button, Action Menu and Logo Container. The rest of the Figma file (Icon Button, Text Button and the form controls) is listed on the Figma sync status page.</p>
-        </Card>
-      </Section>
-      <Section title="Three tiers" intro="Components bind component or semantic tokens only. Primitives and the brand slot are never used directly.">
-        <div className="grid gap-4 @min-[48rem]:grid-cols-4">
+      <Section title="What VCube is" intro="A white-label design system: one set of components whose look comes entirely from token values.">
+        <div className="grid gap-4 @min-[48rem]:grid-cols-3">
           {[
-            ['Primitives', `${count('primitive')} tokens`, 'Raw ramps, spacing, radius, borders, type sizes.'],
-            ['Brand slot', `${count('brand')} tokens × 2 brands`, 'brand/50–950 → blue (VCube) or forest (Custom).'],
-            ['Semantic', `${count('semantic')} tokens × 2 appearances`, 'Intent: surface, text, action, focus, inventory, status, feedback.'],
-            ['Component', `${count('component')} tokens`, 'button/primary/*, aliasing semantic tokens only.'],
-          ].map(([t, n, d]) => (
+            ['Tokens, not overrides', 'Primitives, a brand slot, semantic tokens and component tokens. Components bind component or semantic tokens only, so a theme changes values and never classes or props.'],
+            ['Brand and appearance are independent', 'Brand (VCube, or the Custom test brand) and appearance (Light, Dark) combine into four themes. Density and responsive modes are separate settings again.'],
+            ['Meaning never rests on color alone', 'Inventory condition, order status and feedback colors never alias the brand. A word, and an icon shape where it helps, always carries the meaning.'],
+          ].map(([t, d]) => (
             <Card key={t} className="flex flex-col gap-1">
               <h3 className="type-heading-group">{t}</h3>
-              <p className="type-meta-default text-secondary">{n}</p>
               <p className="type-body-compact">{d}</p>
             </Card>
           ))}
         </div>
+      </Section>
+      <Section title="Who it serves" intro="Three readers, each with a starting point.">
+        <div className="grid gap-4 @min-[48rem]:grid-cols-3">
+          <Card className="flex flex-col gap-2">
+            <h3 className="type-heading-group">Designers</h3>
+            <p className="type-body-compact">Check what a component does, which states exist and what is still under review. Figma holds the values; this manual shows them live in all four themes.</p>
+            <p className="type-body-compact"><a className={link} href="#/foundations/colors">Colors</a> · <a className={link} href="#/components">Component index</a> · <a className={link} href="#/guidelines">Guidelines</a></p>
+          </Card>
+          <Card className="flex flex-col gap-2">
+            <h3 className="type-heading-group">Developers</h3>
+            <p className="type-body-compact">Import from the public entry point, wrap a subtree in a theme scope, and style only with token-backed utilities. Every component page lists its exports and source folder.</p>
+            <p className="type-body-compact"><a className={link} href="#/getting-started">Getting started</a> · <a className={link} href="#/foundations/tokens">Tokens</a> · <a className={link} href="#/accessibility">Accessibility</a></p>
+          </Card>
+          <Card className="flex flex-col gap-2">
+            <h3 className="type-heading-group">Reviewers</h3>
+            <p className="type-body-compact">Every page carries a review label, so you can tell which guidance is approved and which is still a draft. Open design questions sit at the end of the page they affect.</p>
+            <p className="type-body-compact"><a className={link} href="#/overview/review-status">Review status</a> · <a className={link} href="#/status">Figma sync status</a></p>
+          </Card>
+        </div>
+      </Section>
+      <Section title="How Figma, code and this manual relate" intro="One direction of authority: Figma, then the token JSON, then the library, then this manual.">
+        <ol className="grid gap-4 @min-[48rem]:grid-cols-3">
+          {[
+            ['1. Figma file', 'VCube Design System V2 is the authority for token values and component properties. Values change here first.'],
+            ['2. Code library', `packages/ui holds the token JSON (${tokens.length} variables, checked against Figma by checksum) and the React components in @vcube/ui.`],
+            ['3. This manual', 'A static site that renders the real @vcube/ui components, imported only from the public entry point. Nothing here is a mock-up.'],
+          ].map(([t, d]) => (
+            <li key={t} className="list-none">
+              <Card className="flex h-full flex-col gap-1">
+                <h3 className="type-heading-group">{t}</h3>
+                <p className="type-body-compact">{d}</p>
+              </Card>
+            </li>
+          ))}
+        </ol>
+        <p className="type-body-compact max-w-[80ch] text-secondary">A difference between Figma and code is a defect in one of them. Known differences that affect how you use a component are listed under <a className={link} href="#/guidelines/figma-and-code-differences">Guidelines → Figma and code differences</a>.</p>
+      </Section>
+      <Section title="Review status" intro={`Review labels follow the approvals recorded in the repository (docs/handoff.md, as of 8 Dec 2026), not this manual’s authors. Of ${components.length} components: ${by('approved')} design approved, ${by('open-items')} approved with open items, ${by('review')} awaiting review.`}>
+        <div className="grid gap-3 @min-[48rem]:grid-cols-3">
+          {(['approved', 'open-items', 'review'] as DocStatus[]).map((k) => (
+            <Card key={k} className="flex flex-col items-start gap-2" data-status-legend={k}>
+              <StatusBadge status={k} />
+              <p className="type-body-compact">{STATUS_HELP[k]}</p>
+              <span className="sr-only">{STATUS_LABEL[k]}</span>
+            </Card>
+          ))}
+        </div>
+        <Card className="flex flex-col gap-1">
+          <p className="type-body-compact"><strong className="type-heading-group">Token values are provisional.</strong> They mirror the Figma file ({tokenStatus.source}) exactly, and stay provisional until the design owner reviews the four themes in this manual. A “Design approved” label on a component does not make its colors final.</p>
+        </Card>
+      </Section>
+      <Section title="The library in numbers" intro="Counted from the generated token manifest and this manual’s registry.">
+        <div className="grid gap-4 @min-[48rem]:grid-cols-4">
+          {[
+            ['Primitives', `${count('primitive')}`, 'Raw ramps, spacing, radius, borders, type sizes.'],
+            ['Brand slot', `${count('brand')}`, 'brand/50–950 → blue (VCube) or forest (Custom).'],
+            ['Semantic', `${count('semantic')}`, 'Intent: surface, text, action, focus, inventory, status, feedback.'],
+            ['Component', `${count('component')}`, 'button/primary/*, aliasing semantic tokens only.'],
+          ].map(([t, n, d]) => (
+            <Card key={t} className="flex flex-col gap-1">
+              <h3 className="type-heading-group">{t}</h3>
+              <p className="type-meta-default text-secondary">{n} tokens</p>
+              <p className="type-body-compact">{d}</p>
+            </Card>
+          ))}
+        </div>
+        <p className="type-body-compact text-secondary">{components.length} component pages cover {components.reduce((n, d) => n + (d.exports?.split(',').length ?? 0), 0)} public exports. See the <a className={link} href="#/components">component index</a>.</p>
       </Section>
       <Section title="Theme switching" intro="Brand and appearance are independent attributes. A theme scope carries both, so every tier re-resolves on that element. Classes and React props never change.">
         <Code>{`<html data-vc-brand="vcube" data-vc-appearance="light">   // whole app
 
 import { ThemeScope } from '@vcube/ui';
 <ThemeScope brand="custom" appearance="dark"> … </ThemeScope>   // any subtree`}</Code>
-      </Section>
-      <Section title="Figma → CSS variable → Tailwind" intro="One rule: the Figma path becomes the CSS variable (slashes to hyphens, --vc- prefix). Utilities name the property, then the role, and drop the property word and 'default'.">
-        <div className="overflow-x-auto rounded-container border border-subtle">
-          <table className="w-full border-collapse text-left">
-            <thead className="bg-surface-subtle">
-              <tr>{['Figma', 'CSS variable', 'Tailwind'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr>
-            </thead>
-            <tbody>
-              {MAPPING.map((r) => (
-                <tr key={r[0]} className="border-t border-subtle bg-surface">
-                  {r.map((c, i) => <td key={i} className="px-3 py-2 type-data-value">{c}</td>)}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Section>
-      <Section title="Run it locally">
-        <Code>{`npm install
-npm run dev        # DSM at http://localhost:5173
-npm run build      # static DSM in apps/dsm/dist (index.html)
-npm run preview    # serve the static build at http://localhost:4173`}</Code>
       </Section>
     </>
   );

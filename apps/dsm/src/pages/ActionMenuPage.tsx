@@ -85,7 +85,7 @@ export function ActionMenuPage() {
         </div>
       </Section>
       <Section title="Contrast" intro={`Measured in ${comboLabel(theme)}. The test suite checks the same pairs in all four themes. Normal text needs 4.5:1 (WCAG 1.4.3); icons, the glyph and focus indicators need 3:1 (1.4.11, 2.4.7). Disabled items and glyphs are exempt.`}>
-        <div className="overflow-x-auto rounded-container border border-subtle">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[52rem] border-collapse text-left" data-testid="am-contrast">
             <thead className="bg-surface-subtle">
               <tr>{['Pair', 'Foreground', 'Background', 'Ratio'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr>
@@ -107,7 +107,7 @@ export function ActionMenuPage() {
         </div>
       </Section>
       <Section title="Tokens" intro="action-menu/* tokens added in Figma on 1 Dec 2026. Colors alias existing semantic tokens; the trigger glyph and fills reuse icon-button/* and button/focus/ring. Values for the active theme.">
-        <div className="overflow-x-auto rounded-container border border-subtle">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[44rem] border-collapse text-left">
             <thead className="bg-surface-subtle">
               <tr>{['Figma token', 'Tailwind', 'Value'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr>
@@ -142,7 +142,7 @@ export function ActionMenuPage() {
 // Announce results (e.g. "Order ID TO-1042 copied") in your own role="status" region.`}</Code>
       </Section>
       <Section title="Keyboard and accessibility">
-        <div className="overflow-x-auto rounded-container border border-subtle">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[36rem] border-collapse text-left">
             <thead className="bg-surface-subtle"><tr>{['Where', 'Key', 'Result'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
             <tbody>

@@ -25,6 +25,8 @@ const PEOPLE = [
   { name: 'Sam Whitaker', role: 'Carrier relations', id: 'u-1006' },
   { name: 'Ahmed Haddad', role: 'Warehouse supervisor', id: 'u-1007' },
 ];
+/** Group members carry only what Avatar accepts: a name and a color key. Passing the whole person would put their id and role on the DOM node. */
+const MEMBERS = PEOPLE.map((p) => ({ name: p.name, colorKey: p.id }));
 
 interface Row { id: string; order: string; assignee: { name: string; role: string; ai?: boolean } | null }
 const ROWS: Row[] = [
@@ -153,10 +155,10 @@ export function AvatarPage() {
         <Card className="flex flex-col gap-4" data-testid="avatar-groups">
           {(['xs', 'sm', 'md'] as const).map((s) => (
             <div key={s} className="flex flex-wrap items-center gap-8">
-              <AvatarGroup size={s} label="3 participants" items={PEOPLE.slice(0, 3)} data-testid={`avatar-group-${s}-3`} />
-              <AvatarGroup size={s} label="4 participants" items={PEOPLE.slice(0, 4)} data-testid={`avatar-group-${s}-4`} />
-              <AvatarGroup size={s} label="7 participants" items={PEOPLE} total={7} data-testid={`avatar-group-${s}-7`} />
-              <AvatarGroup size={s} label="120 participants" items={PEOPLE.slice(0, 4)} total={120} data-testid={`avatar-group-${s}-120`} />
+              <AvatarGroup size={s} label="3 participants" items={MEMBERS.slice(0, 3)} data-testid={`avatar-group-${s}-3`} />
+              <AvatarGroup size={s} label="4 participants" items={MEMBERS.slice(0, 4)} data-testid={`avatar-group-${s}-4`} />
+              <AvatarGroup size={s} label="7 participants" items={MEMBERS} total={7} data-testid={`avatar-group-${s}-7`} />
+              <AvatarGroup size={s} label="120 participants" items={MEMBERS.slice(0, 4)} total={120} data-testid={`avatar-group-${s}-120`} />
             </div>
           ))}
         </Card>

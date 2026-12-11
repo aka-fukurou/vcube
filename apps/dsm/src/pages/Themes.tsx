@@ -50,7 +50,7 @@ export function Themes() {
         </div>
       </Section>
       <Section title="Trace: primary button background" intro="Component → semantic → brand slot → primitive, from the token source. The last column is read back from the library Button rendered in each panel above.">
-        <div className="overflow-x-auto rounded-container border border-subtle">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[56rem] border-collapse text-left">
             <thead className="bg-surface-subtle">
               <tr>{['Combination', 'Component', 'Semantic', 'Brand slot', 'Primitive', 'Token value', 'Browser applies'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr>

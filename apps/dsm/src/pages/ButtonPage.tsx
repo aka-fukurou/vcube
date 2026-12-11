@@ -125,7 +125,7 @@ export function ButtonPage() {
         </div>
       </Section>
       <Section title="Types and sizes" intro="Every combination, rendered by the library Button. Small 32, medium 40 and large 48 px minimum height. Hover, press and Tab onto any of them to see the other states.">
-        <div className="overflow-x-auto rounded-container border border-subtle">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[40rem] border-collapse text-left">
             <thead className="bg-surface-subtle">
               <tr>
@@ -179,7 +179,7 @@ export function ButtonPage() {
         </Card>
       </Section>
       <Section title="Contrast by type" intro="Measured for the active theme. Text needs 4.5:1 (WCAG 1.4.3) and the secondary border and focus ring 3:1 (1.4.11); disabled controls are exempt. Secondary and ghost sit on color/surface/default here.">
-        <div className="overflow-x-auto rounded-container border border-subtle">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[48rem] border-collapse text-left">
             <thead className="bg-surface-subtle">
               <tr>{['Type', 'State', 'Foreground', 'Background', 'Ratio'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr>

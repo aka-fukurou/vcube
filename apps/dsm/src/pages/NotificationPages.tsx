@@ -186,7 +186,7 @@ export function NotificationCenterPage() {
           viewAllUpdatesHref={footer ? '#/patterns/notifications' : undefined}
         />
       </Section>
-      <Section title="Rules" intro="Decided with Tony, 1–2 Dec 2026. They live in the product layer; the components only render what they are given.">
+      <Section title="Rules" intro="Decided by the design owner, 1–2 Dec 2026. They live in the product layer; the components only render what they are given.">
         <Notes items={[
           'The bell counts unread notifications from both tabs. Opening the panel or switching tabs marks nothing as read; opening an item marks that item read.',
           '“My tasks 5” is the persistent count of open tasks. Reading never resolves a task: it stays until it is resolved, reassigned or cancelled.',

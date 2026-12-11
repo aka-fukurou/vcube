@@ -77,7 +77,7 @@ export function CheckboxPage() {
         </Card>
       </Section>
       <Section title="Transfer Orders table" intro="The header checkbox is derived: selecting some rows makes it mixed, activating a mixed header selects every eligible row, and activating it again clears them. Row checkboxes are named for their row. Clicking the order number opens details; clicking a checkbox only changes selection. The delivered order is not eligible.">
-        <div className="overflow-x-auto rounded-container border border-subtle">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[36rem] border-collapse text-left" data-testid="orders-table">
             <thead className="bg-surface-subtle">
               <tr>

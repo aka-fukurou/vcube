@@ -170,7 +170,7 @@ function Playground() {
 
 function Table({ head, rows, testId, minWidth = '40rem' }: { head: ReactNode[]; rows: ReactNode[][]; testId?: string; minWidth?: string }) {
   return (
-    <div className="overflow-x-auto rounded-container border border-subtle" tabIndex={0} role="region" aria-label={typeof head[0] === 'string' ? `${head[0]} table` : 'Table'}>
+    <div className="relative overflow-x-auto rounded-container border border-subtle" tabIndex={0} role="region" aria-label={typeof head[0] === 'string' ? `${head[0]} table` : 'Table'}>
       <table className="w-full border-collapse text-left" style={{ minWidth }} data-testid={testId}>
         <thead className="bg-surface-subtle">
           <tr>{head.map((h, i) => <th key={i} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr>

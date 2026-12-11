@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, type HTMLAttributes, ty
 import { cx, type Theme, type Density, BRAND_LABEL, APPEARANCE_LABEL } from '@vcube/ui';
 import { byPath, comboKey, intendedPair, valueIn } from './lib/tokens';
 import { contrast, toHex } from './lib/color';
+import { BY_ID, STATUS_LABEL, slugify, type DocStatus } from './lib/docs';
 
 /* ---------- Theme context */
 export const ThemeContext = createContext<Theme>({ brand: 'vcube', appearance: 'light' });
@@ -11,20 +12,71 @@ export const useActiveDensity = () => useContext(DensityContext);
 export const comboLabel = (t: Theme) => `${BRAND_LABEL[t.brand]} · ${APPEARANCE_LABEL[t.appearance]}`;
 
 /* ---------- Layout primitives */
-export function PageHeader({ title, intro }: { title: string; intro?: ReactNode }) {
+/** The id of the page being rendered, so sections can build their own deep links. */
+export const PageContext = createContext<string>('overview');
+
+const STATUS_CLASS: Record<DocStatus, string> = {
+  approved: 'border-status-success bg-status-success text-status-success',
+  'open-items': 'border-status-warning bg-status-warning text-status-warning',
+  review: 'border-status-info bg-status-info text-status-info',
+};
+
+/** A word in a chip. The state is carried by the label, never by color alone. */
+export function StatusBadge({ status }: { status: DocStatus }) {
+  return <span data-doc-status={status} className={cx('inline-flex items-center whitespace-nowrap rounded-pill border px-2 py-0.5 type-label-status', STATUS_CLASS[status])}>{STATUS_LABEL[status]}</span>;
+}
+
+function Fact({ k, children }: { k: string; children: ReactNode }) {
   return (
-    <header className="mb-8 flex flex-col gap-2">
+    <div className="grid gap-x-3 gap-y-0.5 border-t border-subtle py-2 first:border-t-0 first:pt-0 last:pb-0 @min-[40rem]:grid-cols-[8rem_minmax(0,1fr)]">
+      <dt className="type-meta-default text-secondary">{k}</dt>
+      <dd className="type-body-compact wrap-anywhere">{children}</dd>
+    </div>
+  );
+}
+
+export function PageHeader({ title, intro }: { title: string; intro?: ReactNode }) {
+  const doc = BY_ID.get(useContext(PageContext));
+  const facts = doc && (doc.summary || doc.use || doc.avoid || doc.exports || doc.source || doc.figma);
+  return (
+    <header className="mb-8 flex flex-col gap-3">
       <h1 className="type-title-page-compact md:type-title-page">{title}</h1>
+      {doc?.status && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1" data-testid="doc-status">
+          <StatusBadge status={doc.status} />
+          {doc.statusNote && <p className="type-body-compact max-w-[72ch] text-secondary">{doc.statusNote}</p>}
+        </div>
+      )}
       {intro && <p className="type-body-reading max-w-[72ch] text-secondary">{intro}</p>}
+      {facts && (
+        <div className="max-w-[72ch] rounded-container border border-subtle bg-surface-subtle p-4" data-testid="at-a-glance">
+          <h2 className="mb-2 type-heading-group">At a glance</h2>
+          <dl className="flex flex-col">
+            {doc.summary && <Fact k="What it is">{doc.summary}</Fact>}
+            {doc.use && <Fact k="Use it for">{doc.use}</Fact>}
+            {doc.avoid && <Fact k="Avoid">{doc.avoid}</Fact>}
+            {doc.exports && <Fact k="Import"><code className="type-data-value">{doc.exports}</code> from <code className="type-data-value">@vcube/ui</code></Fact>}
+            {doc.source && <Fact k="Source"><code className="type-data-value">{doc.source}</code></Fact>}
+            {doc.figma && <Fact k="Figma"><FigmaLink node={doc.figma.node}>{doc.figma.label}</FigmaLink></Fact>}
+          </dl>
+        </div>
+      )}
     </header>
   );
 }
 
 export function Section({ title, intro, children, id }: { title: string; intro?: ReactNode; children: ReactNode; id?: string }) {
+  const page = useContext(PageContext);
+  const slug = id ?? slugify(title);
   return (
-    <section id={id} className="mb-12 flex flex-col gap-4">
+    <section id={slug} data-doc-section data-doc-title={title} aria-labelledby={`${slug}-h`} className="mb-12 flex scroll-mt-4 flex-col gap-4 lg:scroll-mt-20">
       <div className="flex flex-col gap-1">
-        <h2 className="type-heading-section">{title}</h2>
+        <h2 id={`${slug}-h`} tabIndex={-1} className="group type-heading-section outline-none">
+          {title}
+          <a href={`#/${page}/${slug}`} className="ml-2 rounded-small px-1 text-secondary no-underline opacity-0 hover:text-link focus-visible:opacity-100 focus-visible:focus-ring group-hover:opacity-100 [@media(hover:none)]:opacity-100">
+            <span aria-hidden>#</span><span className="sr-only">Link to section: {title}</span>
+          </a>
+        </h2>
         {intro && <p className="type-body-compact max-w-[80ch] text-secondary">{intro}</p>}
       </div>
       {children}
@@ -223,7 +275,7 @@ export type ContrastPair = [string, string, string, number, string];
 export function ContrastTable({ pairs, testId }: { pairs: ContrastPair[]; testId?: string }) {
   const theme = useActiveTheme();
   return (
-    <div className="overflow-x-auto rounded-container border border-subtle">
+    <div className="relative overflow-x-auto rounded-container border border-subtle">
       <table className="w-full min-w-[52rem] border-collapse text-left" data-testid={testId}>
         <thead className="bg-surface-subtle">
           <tr>{['Pair', 'Foreground', 'Background', 'Ratio'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr>
@@ -250,7 +302,7 @@ export function ContrastTable({ pairs, testId }: { pairs: ContrastPair[]; testId
 export function TokenTable({ paths }: { paths: string[] }) {
   const theme = useActiveTheme();
   return (
-    <div className="overflow-x-auto rounded-container border border-subtle">
+    <div className="relative overflow-x-auto rounded-container border border-subtle">
       <table className="w-full min-w-[44rem] border-collapse text-left">
         <thead className="bg-surface-subtle"><tr>{['Figma token', 'Tailwind', 'Value'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
         <tbody>

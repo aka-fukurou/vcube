@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { parseRoute, type Route } from './docs';
 import { applyTheme, applyDensity, resolveDensity, type Density, type Theme } from '@vcube/ui';
 
 const KEY = 'vcube-dsm-theme';
@@ -40,12 +41,21 @@ export function useDensity() {
   return [density, setDensity] as const;
 }
 
-/** Minimal hash router: #/foundations/colors */
-export function useRoute() {
-  const read = () => window.location.hash.replace(/^#\/?/, '') || 'overview';
-  const [route, setRoute] = useState(read);
+/**
+ * Minimal hash router. `#/foundations/colors` is a page; `#/foundations/colors/primitive-ramps` is a section of it.
+ * Navigating to another page scrolls to the top; navigating within a page is left to the section scroller in App.
+ */
+export function useRoute(): Route {
+  const read = () => parseRoute(window.location.hash);
+  const [route, setRoute] = useState<Route>(read);
   useEffect(() => {
-    const on = () => { setRoute(read()); window.scrollTo(0, 0); };
+    const on = () => {
+      const next = read();
+      setRoute((prev) => {
+        if (prev.page !== next.page) window.scrollTo(0, 0);
+        return prev.page === next.page && prev.section === next.section ? prev : next;
+      });
+    };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
