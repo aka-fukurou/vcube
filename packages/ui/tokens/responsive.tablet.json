@@ -1,0 +1,46 @@
+{
+  "$description": "Tier 2, responsive Tablet. In code the mode follows the viewport (media queries at the breakpoints below); data-vc-responsive forces a mode for previews. Never changes density.",
+  "$extensions": {
+    "vcube": {
+      "tier": "semantic",
+      "figmaCollection": "Responsive",
+      "modes": [
+        "Desktop",
+        "Tablet",
+        "Mobile"
+      ],
+      "mode": "Tablet",
+      "breakpoints": {
+        "tablet": "768px",
+        "desktop": "1024px"
+      },
+      "attribute": "data-vc-responsive",
+      "status": "provisional",
+      "statusNote": "Added for the Density & Responsive pilot on 2026-12-01, mirrored from Figma. Pending Tony's review. Change Figma first, then this file; verify with npm run figma:checksum."
+    }
+  },
+  "responsive": {
+    "grid": {
+      "columns": {
+        "$type": "number",
+        "$value": 8,
+        "$description": "Layout grid column count. In Figma the mode is set on a frame by hand; Figma does not detect viewport width."
+      },
+      "margin": {
+        "$type": "dimension",
+        "$value": "{space.6}"
+      },
+      "gutter": {
+        "$type": "dimension",
+        "$value": "{space.6}"
+      }
+    },
+    "container": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": "1440px",
+        "$description": "Content container cap; Mobile and Tablet are fluid below it."
+      }
+    }
+  }
+}

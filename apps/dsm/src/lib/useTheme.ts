@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { applyTheme, type Theme } from '@vcube/ui';
+import { applyTheme, applyDensity, resolveDensity, type Density, type Theme } from '@vcube/ui';
 
 const KEY = 'vcube-dsm-theme';
 function initial(): Theme {
@@ -18,6 +18,26 @@ export function useTheme() {
     try { localStorage.setItem(KEY, JSON.stringify(theme)); } catch { /* ignore */ }
   }, [theme]);
   return [theme, setTheme] as const;
+}
+
+const DENSITY_KEY = 'vcube-dsm-density';
+/**
+ * The reader's density preference, applied to <html>. Order: an explicit choice stored here, then an
+ * organization default (none in the DSM), then Comfortable. Only an explicit choice is stored, so a later
+ * organization default is not shadowed by a value the reader never picked.
+ */
+export function useDensity() {
+  const [density, setDensityState] = useState<Density>(() => {
+    let stored: string | null = null;
+    try { stored = localStorage.getItem(DENSITY_KEY); } catch { /* storage unavailable */ }
+    return resolveDensity({ user: stored });
+  });
+  useEffect(() => { applyDensity(document.documentElement, density); }, [density]);
+  const setDensity = (d: Density) => {
+    setDensityState(d);
+    try { localStorage.setItem(DENSITY_KEY, d); } catch { /* ignore */ }
+  };
+  return [density, setDensity] as const;
 }
 
 /** Minimal hash router: #/foundations/colors */

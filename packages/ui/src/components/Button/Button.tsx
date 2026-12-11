@@ -7,7 +7,7 @@ export type ButtonSize = 'small' | 'medium' | 'large';
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Figma "Type". Primary is the main action in a region, secondary supports it, ghost stays quiet until hovered. */
   variant?: ButtonVariant;
-  /** Figma "Size": small 32, medium 40, large 48 px minimum height. */
+  /** Figma "Size": a step on the density ladder. Minimum height small 32, medium 40, large 48 px at Comfortable (28/32/40 Compact, 40/48/56 Spacious); never below the touch floor. */
   size?: ButtonSize;
   /** Figma "Show leading icon" + "Leading icon". A 20 px slot; pass an element, it is hidden from assistive technology. */
   leadingIcon?: ReactNode;
@@ -20,20 +20,22 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
  * brand slot or primitives. The classes never change with the theme; switching brand or appearance
  * only changes the values behind the tokens.
  *
- * Sizes mirror the Figma component set: padding 12/4, 16/8, 20/12, a 4 px gap, 20 px icons, and
- * min-height from button/size/*. Secondary has a 1 px border that Figma draws INSIDE the box, so its
+ * Size (small, medium, large) picks a step on the density ladder: min-height from button/size/* (aliases of
+ * density/control/height/*) and padding from density/control/padding-*. At Comfortable that is 12/4, 16/8, 20/12
+ * and 32/40/48 px, as in Figma. The icon gap (4 px) and icons (20 px) never change with density. The touch
+ * floor (input/target/min-size) outranks density in both directions. Secondary has a 1 px border that Figma draws INSIDE the box, so its
  * horizontal padding is reduced by the border width to keep the same outer size as the other types.
  */
 const base =
-  'inline-flex cursor-pointer items-center justify-center gap-1 select-none rounded-button ' +
+  'inline-flex min-w-[var(--vc-input-target-min-size)] cursor-pointer items-center justify-center gap-1 select-none rounded-button ' +
   'type-label-control transition-colors duration-100 ' +
   'focus-visible:focus-ring ' +
   'disabled:cursor-not-allowed';
 
 const sizes: Record<ButtonSize, { box: string; px: string; pxInsideBorder: string }> = {
-  small: { box: 'min-h-[var(--vc-button-size-small-min-height)] py-1', px: 'px-3', pxInsideBorder: 'px-[calc(var(--vc-space-3)-var(--vc-border-width-default))]' },
-  medium: { box: 'min-h-[var(--vc-button-size-medium-min-height)] py-2', px: 'px-4', pxInsideBorder: 'px-[calc(var(--vc-space-4)-var(--vc-border-width-default))]' },
-  large: { box: 'min-h-[var(--vc-button-size-large-min-height)] py-3', px: 'px-5', pxInsideBorder: 'px-[calc(var(--vc-space-5)-var(--vc-border-width-default))]' },
+  small: { box: 'min-h-[max(var(--vc-button-size-small-min-height),var(--vc-input-target-min-size))] py-[var(--vc-density-control-padding-y-sm)]', px: 'px-[var(--vc-density-control-padding-x-sm)]', pxInsideBorder: 'px-[calc(var(--vc-density-control-padding-x-sm)-var(--vc-border-width-default))]' },
+  medium: { box: 'min-h-[max(var(--vc-button-size-medium-min-height),var(--vc-input-target-min-size))] py-[var(--vc-density-control-padding-y-md)]', px: 'px-[var(--vc-density-control-padding-x-md)]', pxInsideBorder: 'px-[calc(var(--vc-density-control-padding-x-md)-var(--vc-border-width-default))]' },
+  large: { box: 'min-h-[max(var(--vc-button-size-large-min-height),var(--vc-input-target-min-size))] py-[var(--vc-density-control-padding-y-lg)]', px: 'px-[var(--vc-density-control-padding-x-lg)]', pxInsideBorder: 'px-[calc(var(--vc-density-control-padding-x-lg)-var(--vc-border-width-default))]' },
 };
 
 const variants: Record<ButtonVariant, string> = {

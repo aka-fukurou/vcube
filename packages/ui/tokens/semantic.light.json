@@ -72,6 +72,11 @@
       "strong": {
         "$type": "color",
         "$value": "{color.neutral.700}"
+      },
+      "on-raised": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Subtle divider drawn on color/surface/raised. Same as border/subtle in Light; one step lighter in Dark, where border/subtle equals surface/raised. Decorative only (about 1.5:1), not for control boundaries."
       }
     },
     "action": {
@@ -369,6 +374,11 @@
     "pill": {
       "$type": "dimension",
       "$value": "{radius.full}"
+    },
+    "large": {
+      "$type": "dimension",
+      "$value": "{radius.16}",
+      "$description": "Large container radius (16px). Used by Card. radius/container (8px) stays for menus, dropdown lists, panels and focus rings."
     }
   },
   "border-width": {

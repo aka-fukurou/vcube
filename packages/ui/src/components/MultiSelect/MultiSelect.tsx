@@ -14,6 +14,7 @@ import cancelIcon from '../../assets/cancel.svg';
 import checkIcon from '../../assets/check.svg';
 import { Glyph } from '../../utils/Glyph';
 import { cx } from '../../utils/cx';
+import { portalScopeAttributes } from '../../theme/portalScope';
 import { useAnchoredPosition } from '../../utils/useAnchoredPosition';
 import { ErrorRow, HelperRow, RequiredMark } from '../shared/FieldParts';
 import { Chevron, selectFieldClass } from '../Select/Select';
@@ -193,7 +194,7 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(funct
     }
   };
 
-  const scope = open ? (container.current?.closest('[data-vc-brand][data-vc-appearance]') as HTMLElement | null) ?? document.documentElement : null;
+  const scope = open ? portalScopeAttributes(container.current) : null;
   const setTrigger = (node: HTMLButtonElement | null) => {
     trigger.current = node;
     if (typeof forwardedRef === 'function') forwardedRef(node);
@@ -228,7 +229,7 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(funct
           aria-required={required || undefined}
           onClick={() => (open ? close(true) : setOpen(true))}
           onKeyDown={(e) => { if (e.key === 'ArrowDown' && !open) { e.preventDefault(); setOpen(true); } }}
-          className="flex h-full min-w-0 flex-1 cursor-pointer items-center border-0 bg-transparent p-0 text-left outline-none disabled:cursor-not-allowed"
+          className="flex min-w-0 flex-1 cursor-pointer items-center self-stretch border-0 bg-transparent p-0 text-left outline-none disabled:cursor-not-allowed"
         >
           <span id={valueId} className={cx('type-body-reading min-w-0 flex-1 truncate', muted ? 'text-select-placeholder' : 'text-select-value', 'group-data-[disabled]:text-select-disabled')}>{summary}</span>
         </button>
@@ -257,8 +258,7 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(funct
               id={panelId}
               data-vc-component="multi-select-panel"
               data-placement={pos?.placement}
-              data-vc-brand={scope.getAttribute('data-vc-brand') ?? undefined}
-              data-vc-appearance={scope.getAttribute('data-vc-appearance') ?? undefined}
+              {...scope}
               onKeyDown={onPanelKeyDown}
               style={{ position: 'fixed', left: pos?.left ?? 0, top: pos?.top ?? 0, width: pos?.width, visibility: pos ? 'visible' : 'hidden' }}
               className="z-50 box-border flex flex-col overflow-hidden rounded-container border border-select-list bg-select-list shadow-overlay"

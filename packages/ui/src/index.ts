@@ -20,6 +20,10 @@ export { MultiSelect } from './components/MultiSelect/MultiSelect';
 export type { MultiSelectProps, MultiSelectOption } from './components/MultiSelect/MultiSelect';
 export { ActionMenu, ActionMenuItem } from './components/ActionMenu/ActionMenu';
 export type { ActionMenuProps, ActionMenuItemProps } from './components/ActionMenu/ActionMenu';
+export { Card } from './components/Card/Card';
+export { DataTable } from './components/DataTable/DataTable';
+export type { DataTableProps, DataTableColumn, DataTableSort, SortDirection } from './components/DataTable/DataTable';
+export type { CardProps, CardAppearance, CardHeaderProps, CardTitleProps, CardFooterProps } from './components/Card/Card';
 export { LogoContainer } from './components/LogoContainer/LogoContainer';
 export type { LogoContainerProps, HeaderLogoContainerProps, CardLogoContainerProps } from './components/LogoContainer/LogoContainer';
 export {
@@ -32,6 +36,18 @@ export {
   APPEARANCE_LABEL,
 } from './theme/ThemeScope';
 export type { Brand, Appearance, Theme, ThemeScopeProps } from './theme/ThemeScope';
-export { tokens, typography, tokenStatus } from './generated/manifest';
-export type { TokenEntry, TypographyEntry, ComboKey, Tier } from './generated/manifest';
+export {
+  DensityScope,
+  applyDensity,
+  densityAttributes,
+  resolveDensity,
+  isDensity,
+  DENSITIES,
+  DEFAULT_DENSITY,
+  DENSITY_LABEL,
+} from './theme/DensityScope';
+export type { Density, DensityScopeProps } from './theme/DensityScope';
+export { portalScopeAttributes } from './theme/portalScope';
+export { tokens, typography, tokenStatus, breakpoints } from './generated/manifest';
+export type { TokenEntry, TypographyEntry, ComboKey, Tier, ResponsiveMode, InputMode } from './generated/manifest';
 export { cx } from './utils/cx';

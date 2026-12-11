@@ -24,10 +24,11 @@ const base =
   'focus-visible:focus-ring ' +
   'disabled:cursor-not-allowed disabled:text-button-disabled';
 
+// Heights follow density through button/size/* (shared with Button); the touch floor outranks density.
 const sizes: Record<ButtonSize, string> = {
-  small: 'min-h-[var(--vc-button-size-small-min-height)]',
-  medium: 'min-h-[var(--vc-button-size-medium-min-height)]',
-  large: 'min-h-[var(--vc-button-size-large-min-height)]',
+  small: 'min-h-[max(var(--vc-button-size-small-min-height),var(--vc-input-target-min-size))]',
+  medium: 'min-h-[max(var(--vc-button-size-medium-min-height),var(--vc-input-target-min-size))]',
+  large: 'min-h-[max(var(--vc-button-size-large-min-height),var(--vc-input-target-min-size))]',
 };
 
 export const TextButton = forwardRef<HTMLButtonElement, TextButtonProps>(function TextButton(

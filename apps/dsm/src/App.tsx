@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type JSX } from 'react';
-import { BRANDS, APPEARANCES, BRAND_LABEL, APPEARANCE_LABEL, cx } from '@vcube/ui';
-import { useRoute, useTheme } from './lib/useTheme';
-import { Provisional, Segmented, ThemeContext, comboLabel } from './components';
+import { BRANDS, APPEARANCES, BRAND_LABEL, APPEARANCE_LABEL, DENSITIES, DENSITY_LABEL, cx } from '@vcube/ui';
+import { useDensity, useRoute, useTheme } from './lib/useTheme';
+import { DensityContext, Provisional, Segmented, ThemeContext, comboLabel } from './components';
 import { Overview } from './pages/Overview';
 import { Colors } from './pages/Colors';
 import { Typography } from './pages/Typography';
@@ -18,6 +18,9 @@ import { SelectPage } from './pages/SelectPage';
 import { MultiSelectPage } from './pages/MultiSelectPage';
 import { CheckboxPage } from './pages/CheckboxPage';
 import { RadioPage } from './pages/RadioPage';
+import { DensityResponsivePage } from './pages/DensityResponsivePage';
+import { CardPage } from './pages/CardPage';
+import { DataTablePage } from './pages/DataTablePage';
 
 /** Mirrors the Figma file: Foundations, then Component / Buttons, Forms, Menus and Branding. */
 const NAV = [
@@ -28,6 +31,7 @@ const NAV = [
       { id: 'foundations/colors', label: 'Colors' },
       { id: 'foundations/typography', label: 'Typography' },
       { id: 'foundations/spacing-shape', label: 'Spacing & shape' },
+      { id: 'foundations/density-responsive', label: 'Density & Responsive' },
       { id: 'foundations/themes', label: 'Themes' },
     ],
   },
@@ -44,6 +48,8 @@ const NAV = [
   },
   { group: 'Menus', items: [{ id: 'menus/action-menu', label: 'Action Menu' }] },
   { group: 'Branding', items: [{ id: 'branding/logo-container', label: 'Logo Container' }] },
+  { group: 'Cards', items: [{ id: 'cards/card', label: 'Card' }] },
+  { group: 'Tables', items: [{ id: 'tables/data-table', label: 'Data Table' }] },
 ];
 
 const PAGES: Record<string, () => JSX.Element> = {
@@ -52,6 +58,7 @@ const PAGES: Record<string, () => JSX.Element> = {
   'foundations/colors': Colors,
   'foundations/typography': Typography,
   'foundations/spacing-shape': SpacingShape,
+  'foundations/density-responsive': DensityResponsivePage,
   'foundations/themes': Themes,
   'buttons/button': ButtonPage,
   'buttons/icon-button': IconButtonPage,
@@ -63,6 +70,8 @@ const PAGES: Record<string, () => JSX.Element> = {
   'forms/radio': RadioPage,
   'menus/action-menu': ActionMenuPage,
   'branding/logo-container': LogoContainerPage,
+  'cards/card': CardPage,
+  'tables/data-table': DataTablePage,
 };
 
 const TITLES: Record<string, string> = Object.fromEntries(NAV.flatMap((s) => s.items.map((i) => [i.id, i.label])));
@@ -72,6 +81,7 @@ const DESKTOP = '(min-width: 64rem)';
 
 export function App() {
   const [theme, setTheme] = useTheme();
+  const [density, setDensity] = useDensity();
   const route = useRoute();
   const Page = PAGES[route] ?? Overview;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -119,6 +129,7 @@ export function App() {
 
   return (
     <ThemeContext.Provider value={theme}>
+    <DensityContext.Provider value={density}>
       <div className="min-h-screen bg-canvas text-primary">
         <a href="#main" onClick={(e) => { e.preventDefault(); mainRef.current?.focus(); }} className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-control focus:bg-surface focus:p-2 focus:focus-ring">Skip to content</a>
         {/* Below 1024px the header scrolls away to save space; the Menu button and theme controls stay in it. From 1024px it is a single sticky row. */}
@@ -143,8 +154,9 @@ export function App() {
             <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 lg:ml-auto lg:w-auto lg:flex-nowrap" role="group" aria-label="Theme">
               <Segmented label="Brand" value={theme.brand} options={BRANDS.map((b) => ({ value: b, label: BRAND_LABEL[b] }))} onChange={(brand) => setTheme({ ...theme, brand })} />
               <Segmented label="Appearance" value={theme.appearance} options={APPEARANCES.map((a) => ({ value: a, label: APPEARANCE_LABEL[a] }))} onChange={(appearance) => setTheme({ ...theme, appearance })} />
+              <Segmented label="Density" value={density} options={DENSITIES.map((d) => ({ value: d, label: DENSITY_LABEL[d] }))} onChange={setDensity} />
               <output aria-live="polite" className="sr-only xl:not-sr-only xl:rounded-pill xl:border xl:border-default xl:px-3 xl:py-1 xl:type-label-status" data-testid="active-combo">
-                Active: {comboLabel(theme)}
+                Active: {comboLabel(theme)} · {DENSITY_LABEL[density]}
               </output>
             </div>
           </div>
@@ -188,6 +200,7 @@ export function App() {
           </main>
         </div>
       </div>
+    </DensityContext.Provider>
     </ThemeContext.Provider>
   );
 }

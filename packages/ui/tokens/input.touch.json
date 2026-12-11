@@ -1,0 +1,26 @@
+{
+  "$description": "Tier 2, input Touch. In code Touch applies when any pointer is coarse (@media (any-pointer: coarse)); data-vc-input forces a mode. Takes precedence over density.",
+  "$extensions": {
+    "vcube": {
+      "tier": "semantic",
+      "figmaCollection": "Input",
+      "modes": [
+        "Pointer",
+        "Touch"
+      ],
+      "mode": "Touch",
+      "attribute": "data-vc-input",
+      "status": "provisional",
+      "statusNote": "Added for the Density & Responsive pilot on 2026-12-01, mirrored from Figma. Pending Tony's review. Change Figma first, then this file; verify with npm run figma:checksum."
+    }
+  },
+  "input": {
+    "target": {
+      "min-size": {
+        "$type": "dimension",
+        "$value": "{size.44}",
+        "$description": "Minimum interaction target. WCAG 2.2 AA 24px (pointer); VCube touch standard 44px. Takes precedence over density."
+      }
+    }
+  }
+}

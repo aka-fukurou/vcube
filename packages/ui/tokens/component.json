@@ -109,19 +109,19 @@
       "large": {
         "min-height": {
           "$type": "dimension",
-          "$value": "48px"
+          "$value": "{density.control.height.lg}"
         }
       },
       "medium": {
         "min-height": {
           "$type": "dimension",
-          "$value": "40px"
+          "$value": "{density.control.height.md}"
         }
       },
       "small": {
         "min-height": {
           "$type": "dimension",
-          "$value": "32px"
+          "$value": "{density.control.height.sm}"
         }
       }
     }
@@ -190,7 +190,7 @@
       },
       "size": {
         "$type": "dimension",
-        "$value": "40px"
+        "$value": "{density.control.height.md}"
       }
     }
   },
@@ -513,7 +513,7 @@
     },
     "min-height": {
       "$type": "dimension",
-      "$value": "44px"
+      "$value": "{density.menu.item.min-height}"
     },
     "text": {
       "default": {
@@ -573,13 +573,13 @@
       "medium": {
         "height": {
           "$type": "dimension",
-          "$value": "48px"
+          "$value": "{density.control.height.lg}"
         }
       },
       "small": {
         "height": {
           "$type": "dimension",
-          "$value": "40px"
+          "$value": "{density.control.height.md}"
         }
       }
     },
@@ -657,13 +657,13 @@
       "medium": {
         "height": {
           "$type": "dimension",
-          "$value": "48px"
+          "$value": "{density.control.height.lg}"
         }
       },
       "small": {
         "height": {
           "$type": "dimension",
-          "$value": "40px"
+          "$value": "{density.control.height.md}"
         }
       }
     },

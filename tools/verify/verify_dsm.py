@@ -195,9 +195,9 @@ with sync_playwright() as p:
     page.set_viewport_size({'width': 1440, 'height': 900}); page.goto(BASE + '#/overview'); page.wait_for_timeout(300)
     nav = page.get_by_role('navigation', name='Manual')
     links = [a.inner_text() for a in nav.get_by_role('link').all()]
-    check('sidebar links follow the Figma pages', links == ['Overview', 'Figma sync status', 'Colors', 'Typography', 'Spacing & shape', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'Action Menu', 'Logo Container'], str(links))
+    check('sidebar links follow the Figma pages', links == ['Overview', 'Figma sync status', 'Colors', 'Typography', 'Spacing & shape', 'Density & Responsive', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'Action Menu', 'Logo Container', 'Card', 'Data Table'], str(links))
     heads = [e.inner_text() for e in nav.locator('p').all()]
-    check('sidebar groups: Foundations, Buttons, Forms, Menus, Branding', heads == ['Foundations', 'Buttons', 'Forms', 'Menus', 'Branding'], str(heads))
+    check('sidebar groups: Foundations, Buttons, Forms, Menus, Branding, Cards, Tables', heads == ['Foundations', 'Buttons', 'Forms', 'Menus', 'Branding', 'Cards', 'Tables'], str(heads))
 
     # 8. Button: three types x three sizes from the same component
     page.goto(BASE + '#/buttons/button'); page.wait_for_timeout(400)
@@ -346,6 +346,15 @@ with sync_playwright() as p:
 
     import component_checks
     component_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex)
+
+    import card_checks
+    card_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS)
+    import table_checks
+    table_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS)
+
+    # density, responsive and touch targets (changes the stored density, so it runs last and resets to Comfortable)
+    import density_checks
+    density_checks.run(page, BASE, EXP, check, browser, SHOTS)
 
     # screenshots for visual review
     for route, name in [('foundations/colors', 'colors'), ('foundations/typography', 'typography'), ('foundations/themes', 'themes'), ('buttons/button', 'button'), ('foundations/spacing-shape', 'spacing'), ('overview', 'overview')]:

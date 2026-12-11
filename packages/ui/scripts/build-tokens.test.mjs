@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadTokens, validate, resolve, utilitiesFor, toCssVar, COMBOS, COMPONENT_PRIMITIVE_ALIASES } from './build-tokens.mjs';
+import { readFileSync } from 'node:fs';
+import { build, loadTokens, validate, resolve, utilitiesFor, toCssVar, COMBOS, COMPONENT_PRIMITIVE_ALIASES, DIMENSIONS, BREAKPOINTS } from './build-tokens.mjs';
 
 const t = loadTokens();
 
@@ -91,7 +92,7 @@ test('semantic pairings meet WCAG contrast in all four combinations', () => {
 
 // ---------- Component tier (synced from Figma 1 Dec 2026: 128 component tokens)
 
-test('component tokens: colors alias semantic tokens, sizes are raw px, one named primitive exception', () => {
+test('component tokens: colors alias semantic tokens, sizes are raw px or density aliases, one named primitive exception', () => {
   const aliasOfPrimitive = [];
   for (const [path, tok] of t.component) {
     const isAlias = typeof tok.value === 'string' && /^\{.+\}$/.test(tok.value);
@@ -257,4 +258,89 @@ test('typography has the Label/Control underline style used by the Text Button',
   const u = t.typography.get('type.label.control-underline');
   assert.equal(u.extensions.textDecoration, 'underline');
   assert.equal(u.extensions.figmaTextStyle, 'Label/Control underline');
+});
+
+// ---------- Density, responsive and input (pilot, 1 Dec 2026; mirrored from the Figma Density, Responsive and Input collections)
+
+const px = (path, ctx = {}) => parseFloat(resolve(t, path, { ...COMBOS[0], ...ctx }).value);
+
+test('Comfortable reproduces the values approved before density existed (no visual change by default)', () => {
+  const before = {
+    'button.size.small.min-height': 32, 'button.size.medium.min-height': 40, 'button.size.large.min-height': 48,
+    'text-field.size.small.height': 40, 'text-field.size.medium.height': 48,
+    'select.size.small.height': 40, 'select.size.medium.height': 48,
+    'select-option.min-height': 44, 'action-menu.trigger.size': 40,
+    'density.control.padding-x.sm': 12, 'density.control.padding-x.md': 16, 'density.control.padding-x.lg': 20,
+    'density.control.padding-y.sm': 4, 'density.control.padding-y.md': 8, 'density.control.padding-y.lg': 12,
+    'density.form.label-gap': 4, 'density.menu.item.padding-y': 8,
+  };
+  for (const [path, v] of Object.entries(before)) assert.equal(px(path, { density: 'comfortable' }), v, path);
+});
+
+test('the density ladder: values per mode match the approved table', () => {
+  const expected = {
+    'density.control.height.sm': [32, 28, 40], 'density.control.height.md': [40, 32, 48], 'density.control.height.lg': [48, 40, 56],
+    'density.table.row.min-height': [48, 32, 64], 'density.menu.item.min-height': [44, 32, 48], 'density.list.item.min-height': [48, 32, 64],
+    'density.card.padding': [16, 12, 24], 'density.card.gap': [12, 8, 16], 'density.form.gap': [16, 8, 24], 'density.form.label-gap': [4, 4, 8],
+    'density.layout.component-gap': [12, 8, 16], 'density.layout.section-gap': [24, 16, 32],
+  };
+  for (const [path, vals] of Object.entries(expected)) {
+    assert.deepEqual(DIMENSIONS.density.modes.map((d) => px(path, { density: d })), vals, path);
+  }
+});
+
+test('Size keeps its hierarchy in every density: small < medium < large, and compact < comfortable < spacious', () => {
+  for (const d of DIMENSIONS.density.modes) {
+    const [s, m, l] = ['small', 'medium', 'large'].map((z) => px(`button.size.${z}.min-height`, { density: d }));
+    assert.ok(s < m && m < l, `${d}: ${s} < ${m} < ${l}`);
+    assert.ok(px('text-field.size.small.height', { density: d }) < px('text-field.size.medium.height', { density: d }));
+  }
+  for (const z of ['sm', 'md', 'lg']) {
+    const [comf, comp, spac] = DIMENSIONS.density.modes.map((d) => px(`density.control.height.${z}`, { density: d }));
+    assert.ok(comp < comf && comf < spac, z);
+  }
+});
+
+test('targets: every density control height meets WCAG 2.2 AA (24px); the touch floor is 44px and outranks density', () => {
+  for (const d of DIMENSIONS.density.modes) for (const [path] of t.density[d]) {
+    if (/(height|min-height)$/.test(path)) assert.ok(px(path, { density: d }) >= 24, `${d} ${path}`);
+  }
+  assert.equal(px('input.target.min-size', { input: 'pointer' }), 24);
+  assert.equal(px('input.target.min-size', { input: 'touch' }), 44);
+});
+
+test('responsive grid: 4/8/12 columns, margins 16/24/32, gutters 16/24/24, breakpoints 768 and 1024', () => {
+  const grid = Object.fromEntries(['mobile', 'tablet', 'desktop'].map((r) => [r, ['columns', 'margin', 'gutter'].map((k) => px(`responsive.grid.${k}`, { responsive: r }))]));
+  assert.deepEqual(grid, { mobile: [4, 16, 16], tablet: [8, 24, 24], desktop: [12, 32, 24] });
+  assert.deepEqual(BREAKPOINTS, { tablet: 768, desktop: 1024 });
+});
+
+test('density never changes typography, color, borders, radii or the focus ring', () => {
+  for (const [path] of t.density.comfortable) assert.match(path, /^density\.(control|table|menu|list|card|form|layout)\./, path);
+  for (const d of DIMENSIONS.density.modes) {
+    for (const path of ['focus.ring-width', 'border-width.default', 'radius.control', 'checkbox.size.target', 'radio.size.target', 'logo-container.header.height', 'logo-container.link.min-size', 'action-menu.surface.width']) {
+      assert.equal(px(path, { density: d }), px(path), `${path} must be density-invariant`);
+    }
+  }
+});
+
+test('a density token that aliases a semantic token is rejected, and so is a color aliasing density', () => {
+  const bad = { ...t, density: { ...t.density, compact: new Map(t.density.compact) } };
+  bad.density.compact.set('density.card.padding', { type: 'dimension', value: '{radius.control}' });
+  assert.match(validate(bad).join('\n'), /bypasses tiers/);
+  const bad2 = { ...t, component: new Map(t.component) };
+  bad2.component.set('button.disabled.background', { type: 'color', value: '{density.card.padding}' });
+  assert.match(validate(bad2).join('\n'), /only dimension tokens may alias density/);
+});
+
+test('generated CSS: one block per density, component tier re-declared on density scopes, touch floor by pointer', () => {
+  build(); // generated/ is not committed, and CI runs the tests before the build
+  const css = readFileSync(new URL('../src/generated/tokens.css', import.meta.url), 'utf8');
+  assert.match(css, /:where\(:root\), \[data-vc-density="comfortable"\] \{/);
+  assert.match(css, /\[data-vc-density="compact"\] \{/);
+  assert.match(css, /\[data-vc-density="spacious"\] \{/);
+  assert.match(css, /:where\(:root\), \[data-vc-brand\], \[data-vc-appearance\], \[data-vc-density\]/);
+  assert.match(css, /@media \(any-pointer: coarse\) \{\s+:where\(:root\) \{\s+--vc-input-target-min-size: var\(--vc-size-44\);/);
+  assert.match(css, /@media \(min-width: 48rem\)/);
+  assert.match(css, /@media \(min-width: 64rem\)/);
 });

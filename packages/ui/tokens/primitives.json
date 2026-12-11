@@ -503,6 +503,10 @@
       "$type": "dimension",
       "$value": "12px"
     },
+    "16": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
     "full": {
       "$type": "dimension",
       "$value": "9999px"
@@ -598,6 +602,48 @@
         "$type": "fontFamily",
         "$value": "Inter"
       }
+    }
+  },
+  "size": {
+    "24": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Primitive size step. Aliased by density, responsive and input tokens; not applied directly."
+    },
+    "28": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$description": "Primitive size step. Aliased by density, responsive and input tokens; not applied directly."
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "Primitive size step. Aliased by density, responsive and input tokens; not applied directly."
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "Primitive size step. Aliased by density, responsive and input tokens; not applied directly."
+    },
+    "44": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Primitive size step. Aliased by density, responsive and input tokens; not applied directly."
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Primitive size step. Aliased by density, responsive and input tokens; not applied directly."
+    },
+    "56": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$description": "Primitive size step. Aliased by density, responsive and input tokens; not applied directly."
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$description": "Primitive size step. Aliased by density, responsive and input tokens; not applied directly."
     }
   }
 }
