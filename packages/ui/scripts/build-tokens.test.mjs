@@ -90,7 +90,7 @@ test('semantic pairings meet WCAG contrast in all four combinations', () => {
   assert.deepEqual(failures, []);
 });
 
-// ---------- Component tier (synced from Figma 1 Dec 2026: 128 component tokens; 153 with Badge, Tooltip, Tabs and Notifications, 2 Dec 2026)
+// ---------- Component tier (synced from Figma 1 Dec 2026: 128 component tokens; 153 with Badge, Tooltip, Tabs and Notifications, 2 Dec 2026; 176 with Left Navigation, 7 Dec 2026)
 
 test('component tokens: colors alias semantic tokens, sizes are raw px or density aliases, one named primitive exception', () => {
   const aliasOfPrimitive = [];
@@ -105,7 +105,7 @@ test('component tokens: colors alias semantic tokens, sizes are raw px or densit
   }
   assert.deepEqual(aliasOfPrimitive, ['logo-container.backing.background']);
   assert.deepEqual([...COMPONENT_PRIMITIVE_ALIASES], ['logo-container.backing.background']);
-  assert.equal(t.component.size, 153);
+  assert.equal(t.component.size, 176);
 });
 
 test('a component color that aliases a primitive outside the exception list is rejected', () => {
@@ -249,6 +249,23 @@ const COMPONENT_PAIRS = [
     ['notification-item.focus', bg, 3], ['text-button.text.default', bg, 4.5],
   ]),
   ['color.status.info.text', 'color.status.info.background', 4.5],
+  // Left Navigation: rail (on the canvas) and pages panel. The white current tab against the canvas is a known
+  // low-contrast boundary (1.08:1 Light), accepted at Gate 5; current state also uses icon colour and label weight.
+  ...['left-nav.rail.background', 'left-nav.rail.item.background.hover', 'left-nav.rail.item.background.pressed'].flatMap((bg) => [
+    ['left-nav.rail.item.text.default', bg, 4.5], ['left-nav.rail.item.icon.default', bg, 3], ['left-nav.rail.item.focus', bg, 3], ['left-nav.panel.toggle.icon', bg, 3],
+  ]),
+  ['left-nav.rail.item.text.current', 'left-nav.rail.item.background.current', 4.5],
+  ['left-nav.rail.item.icon.current', 'left-nav.rail.item.background.current', 3],
+  ['left-nav.rail.item.focus', 'left-nav.rail.item.background.current', 3],
+  ...['left-nav.panel.background', 'left-nav.panel.item.background.hover', 'left-nav.panel.item.background.pressed'].flatMap((bg) => [
+    ['left-nav.panel.item.text.default', bg, 4.5], ['left-nav.panel.item.focus', bg, 3],
+  ]),
+  ['left-nav.panel.item.text.current', 'left-nav.panel.item.background.current', 4.5],
+  ['left-nav.panel.item.focus', 'left-nav.panel.item.background.current', 3],
+  ['left-nav.panel.title', 'left-nav.panel.background', 4.5],
+  ['left-nav.panel.toggle.icon', 'left-nav.panel.background', 3],
+  ['left-nav.panel.powered-by.wordmark', 'left-nav.panel.background', 3],
+  ['left-nav.panel.powered-by.wordmark-secondary', 'left-nav.panel.background', 3],
 ];
 
 test('every component pairing meets WCAG contrast in all four combinations', () => {
@@ -272,10 +289,21 @@ test('every Figma component token that styles a component has a utility or is a 
     'bg-select-option-hover', 'bg-select-option-selected', 'bg-select-option-highlighted', 'outline-select-option-highlight', 'text-select-option-check',
     'bg-text-field', 'border-text-field', 'border-text-field-active', 'border-text-field-error', 'icon-text-field',
     'text-text-button', 'text-text-button-pressed', 'bg-icon-button-hover', 'bg-icon-button-pressed', 'text-icon-button', 'text-icon-button-hover',
+    'bg-left-nav-rail', 'bg-left-nav-rail-item-current', 'bg-left-nav-rail-item-hover', 'bg-left-nav-rail-item-pressed', 'outline-left-nav-rail-item',
+    'icon-left-nav-rail-item', 'icon-left-nav-rail-item-current', 'text-left-nav-rail-item', 'text-left-nav-rail-item-current',
+    'bg-left-nav-panel', 'bg-left-nav-panel-item-current', 'bg-left-nav-panel-item-hover', 'bg-left-nav-panel-item-pressed', 'outline-left-nav-panel-item',
+    'text-left-nav-panel-item', 'text-left-nav-panel-item-current',
   ];
   const have = new Set();
   for (const [p] of t.component) for (const u of utilitiesFor(p, 'component')) have.add(u.name);
   assert.deepEqual(used.filter((u) => !have.has(u)), []);
+});
+
+test('typography has Label/Status strong for the current Left Navigation rail item', () => {
+  const u = t.typography.get('type.label.status-strong');
+  assert.equal(u.extensions.figmaTextStyle, 'Label/Status strong');
+  assert.equal(u.value.fontWeight, '{font.weight.600}');
+  assert.equal(u.value.fontSize, t.typography.get('type.label.status').value.fontSize);
 });
 
 test('typography has the Label/Control underline style used by the Text Button', () => {

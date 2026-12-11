@@ -66,6 +66,16 @@
       }
     },
     "table": {
+      "cell": {
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "{space.3}"
+        },
+        "padding-y": {
+          "$type": "dimension",
+          "$value": "{space.3}"
+        }
+      },
       "row": {
         "min-height": {
           "$type": "dimension",

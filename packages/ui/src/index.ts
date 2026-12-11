@@ -49,6 +49,14 @@ export type {
   NotificationTaskItemProps,
   NotificationUpdateItemProps,
 } from './components/NotificationCenter/NotificationItems';
+export { LeftNavigation } from './components/LeftNavigation/LeftNavigation';
+export type { LeftNavigationProps, LeftNavDestination, LeftNavPage, LeftNavigationText } from './components/LeftNavigation/LeftNavigation';
+export { RailItem, PageItem, DrawerRow, MenuButton } from './components/LeftNavigation/LeftNavigationItems';
+export type { RailItemProps, PageItemProps, DrawerRowProps, MenuButtonProps } from './components/LeftNavigation/LeftNavigationItems';
+export { NavigationDrawer } from './components/LeftNavigation/NavigationDrawer';
+export type { NavigationDrawerProps } from './components/LeftNavigation/NavigationDrawer';
+export { PoweredBy } from './components/LeftNavigation/PoweredBy';
+export type { PoweredByProps } from './components/LeftNavigation/PoweredBy';
 export { LogoContainer } from './components/LogoContainer/LogoContainer';
 export type { LogoContainerProps, HeaderLogoContainerProps, CardLogoContainerProps } from './components/LogoContainer/LogoContainer';
 export {

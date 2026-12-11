@@ -15,6 +15,7 @@ const SAMPLE: Record<string, [string, string]> = {
   'type-label-control': ['type-label-control', 'Request transfer'],
   'type-label-control-underline': ['type-label-control-underline', 'Clear filters'],
   'type-label-status': ['type-label-status', 'In transit'],
+  'type-label-status-strong': ['type-label-status-strong', 'External'],
   'type-data-value': ['type-data-value', '3,500 lb available'],
   'type-data-value-strong': ['type-data-value-strong', '313 lb needed'],
   'type-data-metric': ['type-data-metric', '3,500 lb'],

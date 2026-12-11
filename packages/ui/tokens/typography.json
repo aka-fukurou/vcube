@@ -156,6 +156,23 @@
           }
         }
       },
+      "status-strong": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.16}",
+          "fontWeight": "{font.weight.600}",
+          "letterSpacing": "0px"
+        },
+        "$description": "Current-destination label in the Left Navigation rail. Label/Status at weight 600; weight is paired with a background change, never used alone.",
+        "$extensions": {
+          "vcube": {
+            "figmaTextStyle": "Label/Status strong",
+            "tabularNumbers": false
+          }
+        }
+      },
       "control-underline": {
         "$type": "typography",
         "$value": {

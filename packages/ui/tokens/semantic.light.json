@@ -36,6 +36,10 @@
       "selected": {
         "$type": "color",
         "$value": "{brand.50}"
+      },
+      "selected-hover": {
+        "$type": "color",
+        "$value": "{brand.100}"
       }
     },
     "text": {
