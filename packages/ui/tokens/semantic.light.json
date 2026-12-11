@@ -365,6 +365,48 @@
           "$value": "{color.red.600}"
         }
       }
+    },
+    "identity": {
+      "teal": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.teal.100}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.teal.800}"
+        }
+      },
+      "violet": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.violet.100}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.violet.800}"
+        }
+      },
+      "magenta": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.magenta.100}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.magenta.800}"
+        }
+      },
+      "forest": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.forest.100}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.forest.800}"
+        }
+      }
     }
   },
   "radius": {

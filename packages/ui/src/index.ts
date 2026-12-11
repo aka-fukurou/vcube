@@ -2,6 +2,18 @@
  * @vcube/ui public entry point. The DSM and the VantageCube dashboard import from here only.
  * Styles: import "@vcube/ui/styles.css" once in the app's CSS.
  */
+export { Avatar, AVATAR_SIZE_PX } from './components/Avatar/Avatar';
+export type { AvatarProps, AvatarSize } from './components/Avatar/Avatar';
+export { AvatarGroup, formatAvatarOverflow } from './components/Avatar/AvatarGroup';
+export type { AvatarGroupProps, AvatarGroupSize, AvatarGroupMember } from './components/Avatar/AvatarGroup';
+export { AvatarIdentity, AiLabel } from './components/Avatar/AvatarIdentity';
+export type { AvatarIdentityProps } from './components/Avatar/AvatarIdentity';
+export { AvatarButton } from './components/Avatar/AvatarButton';
+export type { AvatarButtonProps } from './components/Avatar/AvatarButton';
+export { PersonCell } from './components/Avatar/PersonCell';
+export type { PersonCellProps } from './components/Avatar/PersonCell';
+export { deriveInitials, identityHue, IDENTITY_HUES } from './components/Avatar/initials';
+export type { IdentityHue } from './components/Avatar/initials';
 export { Button } from './components/Button/Button';
 export type { ButtonProps, ButtonVariant, ButtonSize } from './components/Button/Button';
 export { IconButton } from './components/IconButton/IconButton';
@@ -19,7 +31,7 @@ export type { SelectProps, SelectOption } from './components/Select/Select';
 export { MultiSelect } from './components/MultiSelect/MultiSelect';
 export type { MultiSelectProps, MultiSelectOption } from './components/MultiSelect/MultiSelect';
 export { ActionMenu, ActionMenuItem } from './components/ActionMenu/ActionMenu';
-export type { ActionMenuProps, ActionMenuItemProps } from './components/ActionMenu/ActionMenu';
+export type { ActionMenuProps, ActionMenuItemProps, ActionMenuTriggerProps } from './components/ActionMenu/ActionMenu';
 export { Card } from './components/Card/Card';
 export { DataTable } from './components/DataTable/DataTable';
 export type { DataTableProps, DataTableColumn, DataTableSort, SortDirection } from './components/DataTable/DataTable';

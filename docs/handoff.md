@@ -8,6 +8,19 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### Avatar, 7 Dec 2026
+
+Seven-phase project (research → architecture → visual exploration → component engineering → validation → documentation → implementation), each phase approved by Tony; Gate 6 approved and Phase 7 started on 7 Dec 2026. Phase reports and the decision log are in [docs/avatar/](avatar/). Branch `claude/happy-allen-n3svgs`, stacked on `claude/funny-cannon-kkeh2w` (Left Navigation).
+
+- **Figma:** `Components / Avatar` (`840:45`): Avatar `840:136` (40 variants), Avatar/Identity `841:81`, Avatar/Group `841:136`; Avatar Button `844:1691` (`Components / Buttons`); Data Table/Cell content/Person `845:79959`; additive "Show avatar" on Select/Option `95:734` and Multi-select/Option `455:56281`; "Show identity header" on Action Menu/Surface `168:1573`. Documentation `859:33530` (`_Documentation Framework`, section 14, with the decision log `824:32845`).
+- **Tokens:** 8 semantic `color/identity/*` (teal, violet, magenta, forest; `background` and `text`; Light 100/800, Dark 800/100) and the text style `Label/Control Large`. Parity 452 / `0x76e8e538`, equal in Figma and code.
+- **Code:** `Avatar`, `AvatarGroup`, `AvatarIdentity` (+ `AiLabel`), `AvatarButton`, `PersonCell`, `deriveInitials`, `identityHue`; options `avatar` on `Select` and `MultiSelect` (custom popup only), `identity` and a `trigger` render prop on `ActionMenu`. DSM page Avatar → Avatar.
+- **Decided by Tony (Gates 1 to 6):** sizes 24 / 32 / 40 / 48 / 64; image → initials → icon; circle for people and AI; AI is icon-only with a mandatory "AI" label; Direction C (neutral for one person, tinted initials only where several people appear); hues teal, violet, magenta, forest; Avatar Button; groups of 4 slots including "+N"; the initials fit rule (one character when wider than 20 px at X-small, 26 px at Small); one character for CJK; no avatars in Notification Center items; neutral-disc contrast risk accepted.
+- **Verified:** `npm test` 26/26 (3 new: identity tokens, contrast of every Avatar pairing in all four themes, Label/Control Large); browser suite 619/619, 39 of them new: sizes and density, type per size, fallback and image failure, initials derivation and the fit rule, tints in four themes, group slots, overflow caps, overlap and ring, user-info and person-cell layout, Avatar Button geometry, name, states, focus ring, hover, expanded, account menu keyboard (Enter, arrows, Home, End, Escape, focus return), responsive button layout at 1280 / 1024 / 1023 / 375 px, picker options, 375 and 768 px.
+- **Not verified:** screen-reader output (VoiceOver, NVDA), forced-colors mode, right-to-left mirroring of the group, 200% text resize, reduced motion, Safari/Firefox, real touch devices (AV-053 stays open). Fonts without CJK glyphs fall back to the system font (AV-032).
+- **Needs review (AV-059):** `ActionMenu` gained a `trigger` render prop so an Avatar Button can open the menu (the Figma design shows that pairing; the component previously owned its trigger). The default button is unchanged.
+- **Known limits:** the neutral disc is 1.18:1 against its surface in Light (accepted at Gate 5; initials or icon carry identity); the legacy "VCube" library Avatar is not deprecated yet (AV-009); the library is not published; presence is reserved, not built.
+
 ### Left Navigation, 7 Dec 2026
 
 Seven-phase project (discovery → IA → visual exploration → component engineering → validation → documentation → implementation), each phase approved by Tony; Phase 6 approved and Phase 7 started on 7 Dec 2026. Phase reports and the decision log are in [docs/navigation/](navigation/). Branch `claude/funny-cannon-kkeh2w`, stacked on `claude/trusting-fermi-fz07u4`.

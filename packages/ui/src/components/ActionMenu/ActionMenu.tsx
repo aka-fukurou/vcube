@@ -18,6 +18,7 @@ import { createPortal } from 'react-dom';
 import ellipsisVertical from '../../assets/ellipsis-vertical.svg';
 import { cx } from '../../utils/cx';
 import { portalScopeAttributes } from '../../theme/portalScope';
+import { AvatarIdentity, type AvatarIdentityProps } from '../Avatar/AvatarIdentity';
 
 /*
  * Action Menu: a three-dot trigger that opens a short menu of commands (Figma "Components / Menus").
@@ -111,6 +112,18 @@ export const ActionMenuItem = forwardRef<HTMLElement, ActionMenuItemProps>(funct
 
 /* ---------------------------------------------------------------- Menu */
 
+/** What a custom trigger must spread onto its button (see `ActionMenuProps.trigger`). */
+export interface ActionMenuTriggerProps {
+  ref: (node: HTMLButtonElement | null) => void;
+  id: string;
+  'aria-haspopup': 'menu';
+  'aria-expanded': boolean;
+  'aria-controls': string | undefined;
+  onClick: () => void;
+  onKeyDown: (e: ReactKeyboardEvent<HTMLButtonElement>) => void;
+  disabled?: boolean;
+}
+
 export interface ActionMenuProps {
   /** Accessible name of the trigger. Make it specific to the row, e.g. "More actions for transfer order TO-1042". */
   label: string;
@@ -118,6 +131,17 @@ export interface ActionMenuProps {
   children: ReactNode;
   /** Figma "State=Disabled". */
   disabled?: boolean;
+  /**
+   * Figma "Show identity header" (Action Menu/Surface): an Avatar with user info and a divider above the items, for
+   * the account menu. Not an item: it is not focusable and does not take part in arrow-key movement. Size is "md".
+   */
+  identity?: Pick<AvatarIdentityProps, 'name' | 'secondary' | 'avatar'>;
+  /**
+   * Replaces the default "more actions" button, for example with an Avatar Button for the account menu:
+   * `trigger={(p) => <AvatarButton {...p} name="Priya Raman" expanded={p['aria-expanded']} />}`. Spread every prop onto
+   * a native button. `label` is then not used (the trigger names itself).
+   */
+  trigger?: (props: ActionMenuTriggerProps) => ReactNode;
   className?: string;
   /** Called when the menu opens or closes. */
   onOpenChange?: (open: boolean) => void;
@@ -126,7 +150,7 @@ export interface ActionMenuProps {
 type Placement = 'below' | 'above';
 
 export const ActionMenu = forwardRef<HTMLButtonElement, ActionMenuProps>(function ActionMenu(
-  { label, children, disabled, className, onOpenChange },
+  { label, children, disabled, identity, trigger: renderTrigger, className, onOpenChange },
   forwardedRef,
 ) {
   const id = useId();
@@ -249,11 +273,37 @@ export const ActionMenu = forwardRef<HTMLButtonElement, ActionMenuProps>(functio
             'z-50 box-border flex w-[min(var(--vc-action-menu-surface-width),calc(100vw-2rem))] min-w-[var(--vc-action-menu-surface-min-width)] flex-col rounded-container border border-action-menu-surface bg-action-menu-surface p-1 shadow-overlay'
           }
         >
+          {identity ? (
+            <>
+              <div role="presentation" data-vc-component="action-menu-identity" className="p-3">
+                <AvatarIdentity size="md" {...identity} />
+              </div>
+              <div aria-hidden className="border-t border-subtle" />
+            </>
+          ) : null}
           <Ctx.Provider value={{ close, focusMove }}>{children}</Ctx.Provider>
         </div>,
         document.body,
       )
     : null;
+
+  if (renderTrigger) {
+    return (
+      <>
+        {renderTrigger({
+          ref: setTrigger,
+          id: triggerId,
+          'aria-haspopup': 'menu',
+          'aria-expanded': open,
+          'aria-controls': open ? menuId : undefined,
+          onClick: () => (open ? close(true) : setOpen(true)),
+          onKeyDown: onTriggerKeyDown,
+          disabled,
+        })}
+        {surface}
+      </>
+    );
+  }
 
   return (
     <>
