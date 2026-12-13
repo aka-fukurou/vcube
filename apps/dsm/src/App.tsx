@@ -181,9 +181,9 @@ export function App() {
             menuOpen ? 'fixed inset-0 z-50 flex flex-col overflow-y-auto lg:static lg:z-auto lg:overflow-visible' : 'hidden lg:flex',
           )}
         >
-          <div className="hidden shrink-0 border-b border-subtle px-5 pb-5 pt-6 lg:block">
+          {/* Same 80 px as the top bar, so the two hairlines form one line across the page. */}
+          <div data-testid="brand-lockup" className="hidden h-20 shrink-0 items-center border-b border-subtle px-5 lg:flex">
             {lockup}
-            <p className="mt-3 px-2 type-meta-default text-secondary">Design System Manual</p>
           </div>
           <div className="flex items-center justify-between px-5 pt-5 lg:hidden">
             <span className="type-heading-group">Sections</span>
@@ -213,11 +213,12 @@ export function App() {
         </nav>
         <div className="min-w-0 flex-1">
           {/* Below 1024px the header scrolls away to save space. From 1024px it is a slim sticky bar with the theme controls on the right. */}
-          <header inert={menuOpen} className="z-40 border-b border-subtle bg-surface lg:sticky lg:top-0">
-            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 px-5 py-4 sm:px-8 lg:min-h-16 lg:px-12 lg:py-3">
+          <header inert={menuOpen} className="z-40 border-b border-subtle bg-surface lg:sticky lg:top-0 lg:h-20">
+            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 px-5 py-4 sm:px-8 lg:h-full lg:flex-nowrap lg:px-12 lg:py-0">
               <div className="flex min-w-0 items-center gap-4 lg:hidden">
                 {lockup}
               </div>
+              <p className="hidden type-heading-group text-secondary lg:block">Design System Manual</p>
               <button
                 ref={menuButton}
                 type="button"
