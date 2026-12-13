@@ -40,6 +40,8 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     check('Docs: the review note sits under the intro on the page', 'Dark-mode primary fill' in page.get_by_test_id('doc-status-note').inner_text())
     lockup = page.locator('#manual-nav [data-vc-component=logo-container] a[data-vc-part=home-link]')
     check('Docs: the VantageCube logo lockup tops the sidebar: one home link named "VantageCube home" to the overview, empty image alt', lockup.count() == 1 and lockup.get_attribute('aria-label') == 'VantageCube home' and lockup.get_attribute('href') == '#/overview' and all(i.get_attribute('alt') == '' for i in lockup.locator('img').all()))
+    bl = page.evaluate("() => { const l = document.querySelector('[data-testid=brand-lockup]').getBoundingClientRect(), h = document.querySelector('body header').getBoundingClientRect(); return [Math.round(l.top), Math.round(l.height), Math.round(l.bottom), Math.round(h.top), Math.round(h.height), Math.round(h.bottom)]; }")
+    check('Docs: the logo area and the top bar have the same height and share one bottom line (80 px)', bl[1] == bl[4] == 80 and bl[2] == bl[5] and bl[0] == bl[3] == 0, str(bl))
     check('Docs: the top bar offers Brand and Appearance only (no Density control)', page.locator('header select').count() == 2 and page.locator('header select[name=density]').count() == 0 and not page.get_by_role('combobox', name='Density').count())
 
     # ------------------------------------------------------------------ Deep links
