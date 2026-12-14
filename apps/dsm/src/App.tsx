@@ -144,7 +144,6 @@ export function App() {
     <LogoContainer
       brandName="VantageCube"
       homeHref="#/overview"
-      backing={theme.appearance === 'dark'}
       logo={<VantageCubeLogo />}
       className="bg-transparent"
     />

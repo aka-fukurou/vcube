@@ -52,7 +52,8 @@ export type LogoContainerProps = HeaderLogoContainerProps | CardLogoContainerPro
 
 // Elements passed as artwork fill the slot height and keep their ratio. They never shrink in width: a flex
 // container that squeezes the logo would distort it. If it does not fit, the container overflows; use a compact mark.
-const slotChildren = '[&>*]:h-full [&>*]:w-auto [&>*]:shrink-0';
+// The backing plate is not artwork: it is sized by its own insets (6 px sideways, 4 px up and down), so it is left out.
+const slotChildren = '[&>*:not([data-vc-part=backing])]:h-full [&>*:not([data-vc-part=backing])]:w-auto [&>*:not([data-vc-part=backing])]:shrink-0';
 
 export function LogoContainer(props: LogoContainerProps) {
   const { logo, backing = false, className } = props;
