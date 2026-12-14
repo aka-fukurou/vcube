@@ -339,6 +339,8 @@ with sync_playwright() as p:
     page.locator('label', has_text='Backing surface').click(); page.wait_for_timeout(150)
     set_theme(page, 'vcube', 'dark')
     bk = card.locator('[data-vc-part=backing]')
+    pg = card.evaluate("(e) => { const b = e.querySelector('[data-vc-part=backing]').getBoundingClientRect(); const a = e.querySelector('[data-vc-part=vantagecube-logo], [data-vc-component=logo-container] img, [data-vc-component=logo-container] svg'); const r = a.getBoundingClientRect(); return [Math.round(r.left - b.left), Math.round(b.right - r.right), Math.round(r.top - b.top), Math.round(b.bottom - r.bottom)]; }")
+    check('Logo Container: the backing plate extends 6px sideways and 4px above and below the artwork (Figma Backing)', pg == [6, 6, 4, 4], str(pg))
     check('Logo Container: Backing surface draws a white plate (logo-container/backing/background) on the dark theme', bk.count() == 1 and to_hex(bk.evaluate("(e) => getComputedStyle(e).backgroundColor")) == EXP['vcube-dark']['--vc-logo-container-backing-background'] == '#FFFFFF')
     for b, a in COMBOS:
         sc = page.locator(f'[data-testid=logo-theme-{b}-{a}]')
