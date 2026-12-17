@@ -32,7 +32,6 @@ const COMPONENTS: Row[] = [
 
 /** Named differences between Figma and code, 17 Dec 2026: [variable, Figma, code, note]. */
 const DIFFS: [string, string, string, string][] = [
-  ['Semantic / color/status/neutral/background', 'Light neutral/100, Dark neutral/950', 'Light neutral/50, Dark neutral/950', 'The one changed value. A fix for the Light value is waiting on a branch with no pull request.'],
   ['Input / input/target/icon-button', 'Pointer 40, Touch 44', 'Not in code', 'The touch size for Icon Button, which is 40 px on touch today.'],
   ['Responsive / responsive/breakpoint/min-width', 'Desktop 1024, Tablet 768, Mobile 0', 'Breakpoints are metadata in the token files', 'Same behavior; Figma holds them as variables.'],
   ['Responsive / responsive/breakpoint/wide', '1440 in every mode', 'Not in code', '1440 px is the width at which the Page Template shows the Pages panel.'],
@@ -87,8 +86,9 @@ export function SyncStatusPage() {
                 ['1 Dec 2026, Card and Data Table', '392', '0xf698e1c6'],
                 ['2 Dec 2026, Notifications', '418', '0xbd67f886'],
                 ['7 Dec 2026, Left Navigation', '444', '0xc489bc32'],
-                ['7 Dec 2026, Avatar (code baseline, last sync)', '452', '0x76e8e538'],
-                ['17 Dec 2026, Figma file (not synced)', '469', '0x9206aab4'],
+                ['7 Dec 2026, Avatar', '452', '0x76e8e538'],
+                ['17 Dec 2026, Light neutral status background (code baseline, last sync)', '452', '0xce3da292'],
+                ['17 Dec 2026, Figma file (17 variables not in code)', '469', '0x9206aab4'],
               ].map((r) => (
                 <tr key={r[0]} className="border-t border-subtle bg-surface">
                   <th scope="row" className="px-3 py-2 text-left type-heading-group">{r[0]}</th>
@@ -108,7 +108,7 @@ export function SyncStatusPage() {
           </ul>
         </Card>
       </Section>
-      <Section title="Differences since the last sync" intro="A named, per-variable comparison of the Figma file against the token files on 17 Dec 2026. 451 of 469 variables match by name and value; 18 do not. Nothing exists only in code. Token values change in Figma first, so the code is not changed to match until the design owner approves.">
+      <Section title="Differences since the last sync" intro="A named, per-variable comparison of the Figma file against the token files on 17 Dec 2026. 452 of 469 variables match by name and value; the other 17 exist only in Figma. Nothing exists only in code and no value differs. Token values change in Figma first, so the code is not changed to match until the design owner approves.">
         <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[52rem] border-collapse text-left">
             <thead className="bg-surface-subtle"><tr>{['Variable', 'Figma', 'Code', 'Note'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>

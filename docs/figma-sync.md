@@ -39,13 +39,12 @@ Every variable carries web code syntax `var(--vc-…)`. Color primitives and the
 
 ## Drift since the last sync (17 Dec 2026)
 
-The Figma file is **not** in parity with the code. Figma reads `{"count":469,"fnv":"0x9206aab4"}`; code reads `{"count":452,"fnv":"0x76e8e538"}` (`npm run figma:checksum`). The 7 Dec 2026 baseline below is the last time the two were equal.
+The Figma file is **not** in parity with the code: Figma holds 17 variables that are not in code. Figma reads `{"count":469,"fnv":"0x9206aab4"}`; code reads `{"count":452,"fnv":"0xce3da292"}` (`npm run figma:checksum`). Every one of the 452 code tokens matches Figma by name and value (the one changed value, `color/status/neutral/background`, was synced on 17 Dec 2026).
 
-A count and a hash cannot say what differs, so the comparison was repeated by name: every Figma variable was serialized with the snippet in [Parity check](#parity-check), each line was hashed, and the sets were compared against the lines generated from `packages/ui/tokens/*.json`. Result: 451 of 469 variables match by name and value; 1 changed; 17 exist only in Figma; none exist only in code.
+A count and a hash cannot say what differs, so the comparison was repeated by name: every Figma variable was serialized with the snippet in [Parity check](#parity-check), each line was hashed, and the sets were compared against the lines generated from `packages/ui/tokens/*.json`. Result on 17 Dec 2026, before the sync below: 451 of 469 variables matched by name and value; 1 changed; 17 existed only in Figma; none existed only in code. After the sync: 452 match, 17 only in Figma.
 
 | Variable | Figma | Code |
 | --- | --- | --- |
-| `Semantic / color/status/neutral/background` (changed) | Light `neutral/100`, Dark `neutral/950` | Light `neutral/50`, Dark `neutral/950` |
 | `Input / input/target/icon-button` | Pointer `40`, Touch `44` | none |
 | `Responsive / responsive/breakpoint/min-width` | Desktop `1024`, Tablet `768`, Mobile `0` | metadata only |
 | `Responsive / responsive/breakpoint/wide` | `1440` in every mode | none |
@@ -56,16 +55,18 @@ A count and a hash cannot say what differs, so the comparison was repeated by na
 
 - A new collection, **Data visualization** (Light, Dark; 12 variables), is in Figma only.
 - The raw hex values in `Semantic` and `Data visualization` break the three-tier rule (semantic tokens alias only the brand slot or primitives), so `npm run tokens` would fail on them. Fix them in Figma first (alias a primitive) or decide an exception; do not sync them as they are.
-- A one-line fix for `color/status/neutral/background` (Light `neutral.100`) exists on the unmerged branch `claude/upbeat-cannon-ljf317`.
+- `color/status/neutral/background` (Light `neutral/100`) was the one changed value; it is synced (see Last sync).
 - Text styles: Figma has 16, code 15. `Data/Metric Large` (Semi Bold 24/32) is not in code.
 - Effect styles: Figma has 5 (Elevation/Raised, Overlay, Modal, Header scrolled, Focus/Ring); code has the first three as `shadow-raised`, `shadow-overlay` and `shadow-modal`. The Figma shadow color is `rgb(15 20 28)` and the code uses `rgb(16 21 28)` for Overlay and Modal (1/255, not visible). Focus/Ring differs on purpose (see Focus below).
 - Nothing was changed in Figma or in the token files for this check. The full audit is in [audit-2026-12-17.md](audit-2026-12-17.md).
 
 ## Last sync
 
-**7 Dec 2026, Avatar**, Figma → code, baseline `{"count":452,"fnv":"0x76e8e538"}`: Semantic 92 (+8 `color/identity/{teal,violet,magenta,forest}/{background,text}`). Nothing else changed in variables; the Avatar components bind existing tokens. Text style `Label/Control Large` (18/24, 500) is now synced as `type.label.control-large` (it binds existing primitives). Verified equal in Figma and `npm run figma:checksum`. Nodes: page `Components / Avatar` `840:45` (Avatar `840:136`, Avatar/Identity `841:81`, Avatar/Group `841:136`), Avatar Button `844:1691` on `Components / Buttons`, Data Table/Cell content/Person `845:79959` on `Components / Tables`, Select/Option `95:734` and Multi-select/Option `455:56281` (Show avatar), Action Menu/Surface `168:1573` (Show identity header). Documentation `859:33530`, decision log `824:32845` (both in `_Documentation Framework`, section 14).
+**17 Dec 2026, Light neutral status background**, Figma → code, baseline `{"count":452,"fnv":"0xce3da292"}`: Semantic `color/status/neutral/background` Light changed from `neutral/50` to `neutral/100` (Dark stays `neutral/950`), matching Figma. Count unchanged. `npm test` 26/26, including the contrast pairings in all four themes.
 
 Previous baselines:
+
+**7 Dec 2026, Avatar**, Figma → code, baseline `{"count":452,"fnv":"0x76e8e538"}`: Semantic 92 (+8 `color/identity/{teal,violet,magenta,forest}/{background,text}`). Nothing else changed in variables; the Avatar components bind existing tokens. Text style `Label/Control Large` (18/24, 500) is now synced as `type.label.control-large` (it binds existing primitives). Verified equal in Figma and `npm run figma:checksum`. Nodes: page `Components / Avatar` `840:45` (Avatar `840:136`, Avatar/Identity `841:81`, Avatar/Group `841:136`), Avatar Button `844:1691` on `Components / Buttons`, Data Table/Cell content/Person `845:79959` on `Components / Tables`, Select/Option `95:734` and Multi-select/Option `455:56281` (Show avatar), Action Menu/Surface `168:1573` (Show identity header). Documentation `859:33530`, decision log `824:32845` (both in `_Documentation Framework`, section 14).
 
 **7 Dec 2026, Left Navigation**, Figma → code, baseline `{"count":444,"fnv":"0xc489bc32"}`: Semantic 84 (+`color/surface/selected-hover`), Density 21 (+`density/table/cell/padding-x`, `-y`, already in Figma), Component 176 (+23 `left-nav/*`). Text style Label/Status strong added to code; `Label/Control Large` (Figma only, from other work) is not synced. Verified equal in Figma and `npm run figma:checksum`. Nodes: section Left Navigation `782:571` on `Components / Navigation` (Rail Item `743:10564`, Page Item `743:10617`, Rail `749:10802`, Pages Panel `749:10803`, Left Navigation `749:11114`, Powered by `777:2815`, Drawer Row `781:15357`, Menu Button `781:15430`).
 

@@ -8,6 +8,10 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### Token sync, 17 Dec 2026
+
+One token value synced, Figma first and then code (the Figma value was already in place): `color/status/neutral/background`, Light `neutral/50` → `neutral/100`; Dark is unchanged (`neutral/950`). Parity: code is 452 / `0xce3da292`; Figma is 469 / `0x9206aab4` because of 17 variables that are not in code (listed on Figma sync status and in [figma-sync.md](figma-sync.md)). `npm test` 26/26 (contrast of the status pairings in all four themes), browser suite below. Needs the design owner's confirmation, like every provisional token value.
+
 ### Documentation sync, 17 Dec 2026
 
 Phase 2 of the audit in [audit-2026-12-17.md](audit-2026-12-17.md), scope "fix existing docs only" (approved). No library code, token or Figma change.
@@ -15,7 +19,7 @@ Phase 2 of the audit in [audit-2026-12-17.md](audit-2026-12-17.md), scope "fix e
 - **Fixed:** nine outdated Figma links now point at current nodes: eight pointed at deleted nodes (Select, Multi-select, Checkbox, Radio, Action Menu, Logo Container, Density & Responsive, Snackbar) and Tabs at a single variant instead of the set. The component registry (`docs.ts`) held its own copies of seven of them, found in QA and fixed in a second commit; "Component / Buttons" and "Component / Forms" are named "Components / …" as in Figma.
 - **Corrected:** the "In Figma, not in code" table on the component index now lists AI recommendation item, Breadcrumb, Delta indicator, Page Template, Sheet, Side panel, Snackbar and Status chip with what the Figma file records about each (Breadcrumb and Snackbar were wrongly called explorations). A second table, "In code, but Figma has more", lists Tabs, Logo Container and Data Table. Figma sync status no longer says the file and code are equal: it shows 469 / `0x9206aab4` against the code baseline 452 / `0x76e8e538`, with a named table of the differences (also in [figma-sync.md](figma-sync.md)).
 - **Not done (outside "existing docs only"):** pages for the eight Figma-only components, a standalone Avatar Button page, the token differences, any component code. They need separate approval.
-- **Still open:** the Light `color/status/neutral/background` fix (branch `claude/upbeat-cannon-ljf317`); raw hex in the new Figma `elevation/shadow/*` and `dataviz/*` variables; the Avatar Button accessible name (probable WCAG 2.5.3 failure, a code change); the Consumer file ("VCube Prototype") has not been audited.
+- **Still open:** raw hex in the new Figma `elevation/shadow/*` and `dataviz/*` variables; the Avatar Button accessible name (probable WCAG 2.5.3 failure, a code change); the Consumer file ("VCube Prototype") has not been audited.
 
 ### Documentation site, 11 Dec 2026
 
