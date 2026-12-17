@@ -127,7 +127,7 @@ export function TabsPage() {
   const [counts, setCounts] = useState(true);
   return (
     <>
-      <PageHeader title="Tabs" intro={<>A tab list of two to four tabs with a 1 px divider. Mirrors <FigmaLink node="262:139">Components / Navigation → Tabs</FigmaLink> and <FigmaLink node="262:138">Tabs/Tab</FigmaLink>. Height and side padding follow density; on touch the 44 px floor wins.</>} />
+      <PageHeader title="Tabs" intro={<>A tab list of two to four tabs with a 1 px divider. Mirrors <FigmaLink node="683:54210">Components / Navigation → Tabs</FigmaLink> and <FigmaLink node="262:138">Tabs/Tab</FigmaLink>. Height and side padding follow density; on touch the 44 px floor wins.</>} />
       <Section title="Try it" intro="Click a tab, or Tab to the selected tab and use Left/Right (they select at once), Home and End. Tab again moves into the panel.">
         <Card className="flex flex-col gap-4" data-testid="tabs-demo">
           <Tabs value={tab} onValueChange={setTab}>

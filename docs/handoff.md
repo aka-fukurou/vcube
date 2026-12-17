@@ -8,6 +8,15 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### Documentation sync, 17 Dec 2026
+
+Phase 2 of the audit in [audit-2026-12-17.md](audit-2026-12-17.md), scope "fix existing docs only" (approved). No library code, token or Figma change.
+
+- **Fixed:** nine broken Figma links (Select, Multi-select, Checkbox, Radio, Action Menu, Logo Container, Density & Responsive, Snackbar, Tabs) now point at nodes that exist; "Component / Buttons" and "Component / Forms" are named "Components / …" as in Figma.
+- **Corrected:** the "In Figma, not in code" table on the component index now lists AI recommendation item, Breadcrumb, Delta indicator, Page Template, Sheet, Side panel, Snackbar and Status chip with what the Figma file records about each (Breadcrumb and Snackbar were wrongly called explorations). A second table, "In code, but Figma has more", lists Tabs, Logo Container and Data Table. Figma sync status no longer says the file and code are equal: it shows 469 / `0x9206aab4` against the code baseline 452 / `0x76e8e538`, with a named table of the differences (also in [figma-sync.md](figma-sync.md)).
+- **Not done (outside "existing docs only"):** pages for the eight Figma-only components, a standalone Avatar Button page, the token differences, any component code. They need separate approval.
+- **Still open:** the Light `color/status/neutral/background` fix (branch `claude/upbeat-cannon-ljf317`); raw hex in the new Figma `elevation/shadow/*` and `dataviz/*` variables; the Avatar Button accessible name (probable WCAG 2.5.3 failure, a code change); the Consumer file ("VCube Prototype") has not been audited.
+
 ### Documentation site, 11 Dec 2026
 
 The DSM was extended into a browsable documentation site on `claude/youthful-ptolemy-kxx9o0`, built on the `integration/v2-design-system` merge (`e9136fd`: Notifications, Left Navigation and Avatar). Not merged, not published; Pages stays off. Authoring rules are in [dsm-authoring.md](dsm-authoring.md).
@@ -56,7 +65,7 @@ Seven-phase project (discovery → IA → visual exploration → component engin
 
 Figma first (Phase 1, approved by Tony on 2 Dec 2026 after two revision rounds), then code. Branch `claude/trusting-fermi-fz07u4`, stacked on `claude/practical-feynman-vi4cei` (PR #5).
 
-- **Figma:** pages `Components / Indicators` (`260:45`: Badge `260:68`, Tooltip `260:70`), `Components / Navigation` (`262:88`: Tabs/Tab `262:138`, Tabs `262:139`), Notification Button `263:344` on `Component / Buttons`, and `Patterns / Notifications` (`267:459`: Task item `267:733`, Update item `267:815`, Notification Center `268:1142`, prototype, examples board `275:1986`, documentation board `277:3643`).
+- **Figma:** pages `Components / Indicators` (`260:45`: Badge `260:68`, Tooltip `260:70`), `Components / Navigation` (`262:88`: Tabs/Tab `262:138`, Tabs `262:139`), Notification Button `263:344` on `Components / Buttons`, and `Patterns / Notifications` (`267:459`: Task item `267:733`, Update item `267:815`, Notification Center `268:1142`, prototype, examples board `275:1986`, documentation board `277:3643`).
 - **Tokens:** 25 component tokens (badge, tooltip, tab, notification-button, notification-center, notification-item) and the approved semantic token `color/status/danger/emphasis` (red/700 Light, red/300 Dark: the Attention badge measured 4.48:1 on red/600). Parity 418 / `0xbd67f886`, equal in Figma and code.
 - **Code:** `Badge` (+ `formatBadgeCount`), `Tooltip`, `Tabs` (`Tabs.List`, `Tabs.Tab`, `Tabs.Panel`), `NotificationButton` (+ `notificationButtonName`), `NotificationCenter` (+ `defaultNotificationTab`), `NotificationTaskItem`, `NotificationUpdateItem`. DSM pages: Buttons → Notification Button; Indicators → Badge, Tooltip; Navigation → Tabs; Patterns → Notification Center.
 - **Decided by Tony (1–2 Dec 2026):**

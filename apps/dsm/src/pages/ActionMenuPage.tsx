@@ -53,7 +53,7 @@ export function ActionMenuPage() {
 
   return (
     <>
-      <PageHeader title="Action Menu" intro={<>A three-dot button that opens a short menu of commands. Each item runs an action; none is a selectable option. Mirrors <FigmaLink node="168:1551">Components / Menus → Action Menu</FigmaLink> and uses the exported React components <code>ActionMenu</code> and <code>ActionMenuItem</code> from <code>@vcube/ui</code>.</>} />
+      <PageHeader title="Action Menu" intro={<>A three-dot button that opens a short menu of commands. Each item runs an action; none is a selectable option. Mirrors <FigmaLink node="168:1773">Components / Menus → Action Menu</FigmaLink> and uses the exported React components <code>ActionMenu</code> and <code>ActionMenuItem</code> from <code>@vcube/ui</code>.</>} />
       <Section title="Try it: transfer orders" intro="Each row has its own Action Menu. The order ID is a separate link before the trigger, so it stays directly reachable and the whole row is not the menu target. Open it with a click, or Tab to a trigger and press Enter, Space or Down Arrow, then use Up and Down, Home and End, Enter to run an item, Escape to close, or Tab to leave.">
         <div className="flex flex-col gap-3">
           <ul className="rounded-container border border-subtle bg-surface" data-testid="orders">

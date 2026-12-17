@@ -23,7 +23,7 @@ export function NotificationButtonPage() {
   const [disabled, setDisabled] = useState(false);
   return (
     <>
-      <PageHeader title="Notification Button" intro={<>The single global entry point to the Notification Center: an Icon Button with a Badge on its top-right corner. Mirrors <FigmaLink node="263:344">Component / Buttons → Notification Button</FigmaLink>.</>} />
+      <PageHeader title="Notification Button" intro={<>The single global entry point to the Notification Center: an Icon Button with a Badge on its top-right corner. Mirrors <FigmaLink node="263:344">Components / Buttons → Notification Button</FigmaLink>.</>} />
       <Section title="Try it" intro="The number is the total of unread notifications (tasks + updates). Hover or Tab to the button to see the tooltip.">
         <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-40 flex-col items-center justify-center gap-4">

@@ -16,7 +16,7 @@ export function RadioPage() {
   const first = useRef<HTMLInputElement>(null);
   return (
     <>
-      <PageHeader title="Radio and Radio Group" intro={<>A single choice from a short list. Radio is always used inside a Radio Group, which supplies the question, hint, required marker and the one group error. Mirrors <FigmaLink node="123:2757">Component / Forms → Radio, Radio Group</FigmaLink> and uses the exported React components <code>Radio</code> and <code>RadioGroup</code> from <code>@vcube/ui</code>.</>} />
+      <PageHeader title="Radio and Radio Group" intro={<>A single choice from a short list. Radio is always used inside a Radio Group, which supplies the question, hint, required marker and the one group error. Mirrors <FigmaLink node="123:2833">Components / Forms → Radio</FigmaLink> and <FigmaLink node="124:2871">Radio Group</FigmaLink> and uses the exported React components <code>Radio</code> and <code>RadioGroup</code> from <code>@vcube/ui</code>.</>} />
       <Section title="Try it: source facility" intro="Tab enters the group on the selected option (or the first); a second Tab leaves. Arrow keys move and select, wrapping at the ends. Press Continue with nothing selected to see the group error: it appears with an icon and text, focus moves to the first option, and it clears as soon as you choose.">
         <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex max-w-[24rem] flex-col gap-4">
