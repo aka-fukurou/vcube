@@ -35,7 +35,7 @@ const DIFFS: [string, string, string, string][] = [
   ['Semantic / color/status/neutral/background', 'Light neutral/100, Dark neutral/950', 'Light neutral/50, Dark neutral/950', 'The one changed value. A fix for the Light value is waiting on a branch with no pull request.'],
   ['Input / input/target/icon-button', 'Pointer 40, Touch 44', 'Not in code', 'The touch size for Icon Button, which is 40 px on touch today.'],
   ['Responsive / responsive/breakpoint/min-width', 'Desktop 1024, Tablet 768, Mobile 0', 'Breakpoints are metadata in the token files', 'Same behavior; Figma holds them as variables.'],
-  ['Responsive / responsive/breakpoint/wide', '1440 in every mode', 'Not in code', 'Shows the Pages panel at 1440 px in the Page Template.'],
+  ['Responsive / responsive/breakpoint/wide', '1440 in every mode', 'Not in code', '1440 px is the width at which the Page Template shows the Pages panel.'],
   ['Semantic / elevation/shadow/key and /ambient', 'Light #0F141C, Dark #000000 (raw hex)', 'Not in code', 'Raw hex in the semantic tier breaks the three-tier rule, so these need an alias in Figma first. Shadows are fixed values in the stylesheet.'],
   ['Data visualization / dataviz/series/1 to 5', 'Light and Dark ramps from the blue, teal, violet, magenta and neutral primitives', 'Not in code', 'A new collection of 12 variables for charts and the Delta indicator.'],
   ['Data visualization / dataviz/axis-label, gridline, track, favorable, unfavorable', 'Aliases of semantic tokens', 'Not in code', 'The tier model has no rule yet for a variable that aliases a semantic token.'],
