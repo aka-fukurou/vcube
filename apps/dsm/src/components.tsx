@@ -220,7 +220,7 @@ export function Swatch({ path, label, sub, size = 'md' }: { path: string; label?
 
 /* ---------- Figma references and specimen helpers */
 export const FIGMA_FILE = 'https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System';
-/** Link to a node in the V2 Figma file. `node` uses the colon form from the API, e.g. "168:1551". */
+/** Link to a node in the V2 Figma file. `node` uses the colon form from the API, e.g. "168:1773". */
 export function FigmaLink({ node, children }: { node: string; children: ReactNode }) {
   return (
     <a href={`${FIGMA_FILE}?node-id=${node.replace(':', '-')}`} target="_blank" rel="noreferrer" className="rounded-small text-link underline underline-offset-2 focus-visible:focus-ring">
