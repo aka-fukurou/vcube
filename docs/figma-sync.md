@@ -19,7 +19,7 @@ Figma is the design source of truth for token **values**. The JSON in `packages/
 
 The earlier QA specimens (`8:46`) and verification results (`16:45`) are no longer in the file.
 
-Pages: Cover, Foundations, Component / Buttons, Components / Branding, Component / Forms, Components / Menus, Components / Cards, Components / Tables, Components / Indicators, Components / Navigation, Patterns / Notifications, _Foundations QA. The DSM navigation mirrors the component pages (Buttons, Forms, Menus, Branding, Cards, Tables, Indicators, Navigation, Patterns).
+Pages (17 Dec 2026): Cover, Foundations, Components / Avatar, Components / Branding, Components / Buttons, Components / Forms, Components / Cards, Components / Tables, Components / Menus, Components / Indicators, Components / Navigation, Components / Side panel, Patterns / Notifications, Patterns / Data Table, Templates / Page Template, then the internal pages _Foundations QA and _Documentation Framework, and the exploration pages _Exploration / Left Navigation, Page Template, Breadcrumbs, Avatar and Status Chip. The DSM navigation mirrors the component pages (Buttons, Forms, Menus, Branding, Cards, Tables, Indicators, Navigation, Patterns).
 
 ### Variable collections
 
@@ -37,6 +37,30 @@ Text styles (14 in code): Title/Page (Bold 36/47), Title/Page Compact (Semi Bold
 
 Every variable carries web code syntax `var(--vc-…)`. Color primitives and the Brand collection are hidden from publishing and have no scopes. The library is **not published** yet.
 
+## Drift since the last sync (17 Dec 2026)
+
+The Figma file is **not** in parity with the code. Figma reads `{"count":469,"fnv":"0x9206aab4"}`; code reads `{"count":452,"fnv":"0x76e8e538"}` (`npm run figma:checksum`). The 7 Dec 2026 baseline below is the last time the two were equal.
+
+A count and a hash cannot say what differs, so the comparison was repeated by name: every Figma variable was serialized with the snippet in [Parity check](#parity-check), each line was hashed, and the sets were compared against the lines generated from `packages/ui/tokens/*.json`. Result: 451 of 469 variables match by name and value; 1 changed; 17 exist only in Figma; none exist only in code.
+
+| Variable | Figma | Code |
+| --- | --- | --- |
+| `Semantic / color/status/neutral/background` (changed) | Light `neutral/100`, Dark `neutral/950` | Light `neutral/50`, Dark `neutral/950` |
+| `Input / input/target/icon-button` | Pointer `40`, Touch `44` | none |
+| `Responsive / responsive/breakpoint/min-width` | Desktop `1024`, Tablet `768`, Mobile `0` | metadata only |
+| `Responsive / responsive/breakpoint/wide` | `1440` in every mode | none |
+| `Semantic / elevation/shadow/key`, `elevation/shadow/ambient` | Light `#0F141C`, Dark `#000000` (raw hex) | none |
+| `Data visualization / dataviz/series/1` to `5` | Light and Dark ramps of blue, teal, violet, magenta, neutral | none |
+| `dataviz/axis-label`, `gridline`, `track`, `favorable`, `unfavorable` | aliases of semantic tokens | none |
+| `dataviz/emphasis`, `dataviz/de-emphasis` | raw hex in Dark (de-emphasis also in Light) | none |
+
+- A new collection, **Data visualization** (Light, Dark; 12 variables), is in Figma only.
+- The raw hex values in `Semantic` and `Data visualization` break the three-tier rule (semantic tokens alias only the brand slot or primitives), so `npm run tokens` would fail on them. Fix them in Figma first (alias a primitive) or decide an exception; do not sync them as they are.
+- A one-line fix for `color/status/neutral/background` (Light `neutral.100`) exists on the unmerged branch `claude/upbeat-cannon-ljf317`.
+- Text styles: Figma has 16, code 15. `Data/Metric Large` (Semi Bold 24/32) is not in code.
+- Effect styles: Figma has 5 (Elevation/Raised, Overlay, Modal, Header scrolled, Focus/Ring); code has the first three as `shadow-raised`, `shadow-overlay` and `shadow-modal`. The Figma shadow color is `rgb(15 20 28)` and the code uses `rgb(16 21 28)` for Overlay and Modal (1/255, not visible). Focus/Ring differs on purpose (see Focus below).
+- Nothing was changed in Figma or in the token files for this check. The full audit is in [audit-2026-12-17.md](audit-2026-12-17.md).
+
 ## Last sync
 
 **7 Dec 2026, Avatar**, Figma → code, baseline `{"count":452,"fnv":"0x76e8e538"}`: Semantic 92 (+8 `color/identity/{teal,violet,magenta,forest}/{background,text}`). Nothing else changed in variables; the Avatar components bind existing tokens. Text style `Label/Control Large` (18/24, 500) is now synced as `type.label.control-large` (it binds existing primitives). Verified equal in Figma and `npm run figma:checksum`. Nodes: page `Components / Avatar` `840:45` (Avatar `840:136`, Avatar/Identity `841:81`, Avatar/Group `841:136`), Avatar Button `844:1691` on `Components / Buttons`, Data Table/Cell content/Person `845:79959` on `Components / Tables`, Select/Option `95:734` and Multi-select/Option `455:56281` (Show avatar), Action Menu/Surface `168:1573` (Show identity header). Documentation `859:33530`, decision log `824:32845` (both in `_Documentation Framework`, section 14).
@@ -53,7 +77,7 @@ Previous baselines:
 | --- | --- |
 | Page `Components / Indicators`: Badge, Tooltip | `260:45` (sets `260:68`, `260:70`) |
 | Page `Components / Navigation`: Tabs/Tab, Tabs | `262:88` (`262:138`, `262:139`) |
-| Notification Button (page `Component / Buttons`) | `263:344` |
+| Notification Button (page `Components / Buttons`) | `263:344` |
 | Page `Patterns / Notifications`: Task item, Update item, Notification Center, prototype, examples, documentation | `267:459` (`267:733`, `267:815`, `268:1142`, `272:660`, `275:1986`, `277:3643`) |
 
 **1 Dec 2026, Card and Data Table**, Figma → code, baseline `{"count":392,"fnv":"0xf698e1c6"}`: the density pilot plus `radius/16`, `radius/large`, `color/border/on-raised` (used by Card) and the effect style Elevation/Raised (`shadow-raised`). Verified equal in Figma and `npm run figma:checksum`.
@@ -79,8 +103,8 @@ Previous baseline (before the pilot):
 
 | What | Node |
 | --- | --- |
-| Page `Component / Buttons`: Button, Icon Button, Text Button | `3:105` (sets `39:393`, `54:217`, `84:273`) |
-| Page `Component / Forms`: Text Field, Select, Multi-select, Checkbox, Radio, Radio Group | `3:106` (sections `65:167`, `95:681`, `136:3471`, `120:2217`, `123:2757`) |
+| Page `Components / Buttons`: Button, Icon Button, Text Button | `3:105` (sets `39:393`, `54:217`, `84:273`) |
+| Page `Components / Forms`: Text Field, Select, Multi-select, Checkbox, Radio, Radio Group | `3:106` (sections `65:167`, `95:681`, `136:3471`, `120:2217`, `123:2757`) |
 | Page `Components / Menus`: Action Menu | `3:107` (section `168:1551`, trigger set `168:1773`, surface `168:1573`, item `168:1572`, review board `173:541`) |
 | Page `Components / Branding`: Logo Container | `151:10096` (section `151:10097`, component set `157:173`, spec `151:10293`) |
 | Page `Foundations` | `3:104` |

@@ -1,5 +1,5 @@
 import { FigmaLink, PageHeader, Section, StatusBadge } from '../components';
-import { DOCS, FIGMA_ONLY } from '../lib/docs';
+import { DOCS, FIGMA_AHEAD, FIGMA_ONLY } from '../lib/docs';
 
 const link = 'rounded-small text-link underline underline-offset-2 focus-visible:focus-ring';
 
@@ -26,15 +26,31 @@ export function ComponentIndex() {
           </table>
         </div>
       </Section>
-      <Section title="In Figma, not in code" intro="Pages in the Figma file that have no component in the library yet. Check Figma before building one: nothing is added to code that Figma does not have.">
+      <Section title="In Figma, not in code" intro="Components in the Figma file that have no component in the library yet, as of 17 Dec 2026. Being in Figma does not mean a design is approved: the note on each row says what the Figma file records. Nothing is added to code that Figma does not have.">
         <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[44rem] border-collapse text-left">
-            <thead className="bg-surface-subtle"><tr>{['Name', 'Figma page', 'Notes'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
+            <thead className="bg-surface-subtle"><tr>{['Name', 'Figma', 'Notes'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
             <tbody>
               {FIGMA_ONLY.map((f) => (
                 <tr key={f.name} className="border-t border-subtle bg-surface align-top">
                   <th scope="row" className="px-3 py-2 text-left type-heading-group">{f.name}</th>
                   <td className="px-3 py-2 type-body-compact"><FigmaLink node={f.node}>{f.page}</FigmaLink></td>
+                  <td className="px-3 py-2 type-body-compact">{f.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+      <Section title="In code, but Figma has more" intro="Components that are built, where the Figma file now has properties or parts that the code does not. Build them from Figma, one change at a time, after the design owner confirms them.">
+        <div className="relative overflow-x-auto rounded-container border border-subtle">
+          <table className="w-full min-w-[44rem] border-collapse text-left">
+            <thead className="bg-surface-subtle"><tr>{['Component', 'Figma', 'Not in code'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
+            <tbody>
+              {FIGMA_AHEAD.map((f) => (
+                <tr key={f.name} className="border-t border-subtle bg-surface align-top">
+                  <th scope="row" className="px-3 py-2 text-left type-heading-group">{f.name}</th>
+                  <td className="px-3 py-2 type-body-compact"><FigmaLink node={f.node}>Open in Figma</FigmaLink></td>
                   <td className="px-3 py-2 type-body-compact">{f.note}</td>
                 </tr>
               ))}

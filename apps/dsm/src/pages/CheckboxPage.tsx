@@ -32,7 +32,7 @@ export function CheckboxPage() {
 
   return (
     <>
-      <PageHeader title="Checkbox" intro={<>An independent on/off selection for filter options and table rows. Mirrors <FigmaLink node="120:2217">Component / Forms → Checkbox</FigmaLink> and uses the exported React component <code>Checkbox</code> from <code>@vcube/ui</code>.</>} />
+      <PageHeader title="Checkbox" intro={<>An independent on/off selection for filter options and table rows. Mirrors <FigmaLink node="455:58070">Components / Forms → Checkbox</FigmaLink> and uses the exported React component <code>Checkbox</code> from <code>@vcube/ui</code>.</>} />
       <Section title="Try it" intro="Click the box or the label, or Tab to it and press Space (Enter does not toggle). Hover, press and Tab show the other states.">
         <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-40 flex-col items-start justify-center gap-4">
