@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button, type ButtonSize, type ButtonVariant } from '@vcube/ui';
-import { Card, Code, FigmaLink, MaskIcon, Notes, PageHeader, Section, OptionSelect, comboLabel, useActiveTheme } from '../components';
+import { Card, Code, FigmaLink, MaskIcon, Notes, PageHeader, Section, OptionSelect, TokenTable, comboLabel, useActiveTheme } from '../components';
 import { byPath, valueIn } from '../lib/tokens';
 import { contrast, toHex } from '../lib/color';
 import { settled } from '../lib/settled';
@@ -209,6 +209,30 @@ export function ButtonPage() {
             </tbody>
           </table>
         </div>
+      </Section>
+      <Section title="Tokens" intro="Every Button token, with its value in the active theme. Types share the radius and focus ring; sizes only set the minimum height (density-bound, never below the input target).">
+        <TokenTable paths={[
+          'button.primary.background.default',
+          'button.primary.background.hover',
+          'button.primary.background.pressed',
+          'button.primary.text.default',
+          'button.primary.radius',
+          'button.secondary.border.default',
+          'button.secondary.text.default',
+          'button.secondary.background.hover',
+          'button.secondary.background.pressed',
+          'button.ghost.text.default',
+          'button.ghost.background.hover',
+          'button.ghost.background.pressed',
+          'button.disabled.background',
+          'button.disabled.border',
+          'button.disabled.text',
+          'button.focus.ring',
+          'button.radius',
+          'button.size.small.min-height',
+          'button.size.medium.min-height',
+          'button.size.large.min-height',
+        ]} />
       </Section>
       <Section title="Usage">
         <Code>{`import { Button } from '@vcube/ui';

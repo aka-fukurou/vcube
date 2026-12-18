@@ -109,7 +109,16 @@ export function LogoContainerPage() {
           )))}
         </div>
       </Section>
-      <Section title="Sizing and focus" intro={`Tokens and measurements for ${comboLabel(theme)}.`}>
+      <Section title="Contrast" intro={`Measured for ${comboLabel(theme)}. The artwork is supplied by each organization, so only the focus ring is measured.`}>
+        <Card className="flex flex-col gap-2">
+          <h3 className="type-heading-group">Focus ring contrast (WCAG 2.4.7, 1.4.11: 3:1)</h3>
+          <p className="type-body-compact" data-testid="logo-ring-contrast">
+            Ring on the header surface: {contrast(ring, surface).toFixed(2)}:1 {contrast(ring, surface) >= 3 ? '✓' : '✗'}. Ring on the page below the header: {contrast(ring, canvas).toFixed(2)}:1 {contrast(ring, canvas) >= 3 ? '✓' : '✗'}.
+          </p>
+          <p className="type-meta-default text-secondary">The ring is a 2px outline with a 2px offset, so the gap shows the surface behind it and the ring is measured against that surface. The Figma Focus/Ring effect style draws a fixed white gap instead; see the sync notes below.</p>
+        </Card>
+      </Section>
+      <Section title="Tokens" intro={`Sizes, backing and link target, with values for ${comboLabel(theme)}.`}>
         <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[40rem] border-collapse text-left">
             <thead className="bg-surface-subtle"><tr>{['Figma token', 'Value'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
@@ -126,13 +135,6 @@ export function LogoContainerPage() {
             </tbody>
           </table>
         </div>
-        <Card className="flex flex-col gap-2">
-          <h3 className="type-heading-group">Focus ring contrast (WCAG 2.4.7, 1.4.11: 3:1)</h3>
-          <p className="type-body-compact" data-testid="logo-ring-contrast">
-            Ring on the header surface: {contrast(ring, surface).toFixed(2)}:1 {contrast(ring, surface) >= 3 ? '✓' : '✗'}. Ring on the page below the header: {contrast(ring, canvas).toFixed(2)}:1 {contrast(ring, canvas) >= 3 ? '✓' : '✗'}.
-          </p>
-          <p className="type-meta-default text-secondary">The ring is a 2px outline with a 2px offset, so the gap shows the surface behind it and the ring is measured against that surface. The Figma Focus/Ring effect style draws a fixed white gap instead; see the sync notes below.</p>
-        </Card>
       </Section>
       <Section title="Usage">
         <Code>{`import { LogoContainer } from '@vcube/ui';

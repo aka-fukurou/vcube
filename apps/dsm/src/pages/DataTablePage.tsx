@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ActionMenu, ActionMenuItem, DataTable, DensityScope, DENSITIES, DENSITY_LABEL, type DataTableColumn, type DataTableSort } from '@vcube/ui';
-import { Card as Panel, Code, FigmaLink, Notes, PageHeader, Section, OptionSelect } from '../components';
+import { Card as Panel, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, OptionSelect, TokenTable } from '../components';
 
 interface Order { id: string; origin: string; destination: string; cases: number; status: string; updated: string }
 
@@ -92,6 +92,18 @@ export function DataTablePage() {
         </div>
       </Section>
 
+      <Section title="Contrast" intro="Measured for the active theme, for the pairs the table draws: cell text, the header, a hovered row, and the secondary text and sort arrows. Row dividers and the outer border (border/subtle) separate rows; sort state is also a button with aria-sort, so it never depends on the arrow alone.">
+        <ContrastTable testId="dt-contrast" pairs={[
+          ['Cell text on a row', 'color.text.primary', 'color.surface.default', 4.5, '1.4.3'],
+          ['Header text on the header', 'color.text.primary', 'color.surface.subtle', 4.5, '1.4.3'],
+          ['Cell text on a hovered row', 'color.text.primary', 'color.surface.subtle', 4.5, '1.4.3'],
+          ['Empty message and secondary text', 'color.text.secondary', 'color.surface.default', 4.5, '1.4.3'],
+          ['Unsorted arrow on the header', 'color.text.secondary', 'color.surface.subtle', 3, '1.4.11'],
+        ]} />
+      </Section>
+      <Section title="Tokens" intro="The Data Table has no component tokens of its own: it uses semantic tokens, plus the density tokens for row height and cell padding.">
+        <TokenTable paths={['color.surface.default', 'color.surface.subtle', 'color.border.subtle', 'color.text.primary', 'color.text.secondary', 'density.table.row.min-height', 'density.table.cell.padding-x', 'density.table.cell.padding-y', 'density.card.gap', 'input.target.min-size']} />
+      </Section>
       <Section title="Usage">
         <Code>{`const columns: DataTableColumn<Order>[] = [
   { key: 'id', header: 'Order', sortable: true, width: '8rem' },          // first column = row header
