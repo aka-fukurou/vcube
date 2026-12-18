@@ -150,7 +150,7 @@ export function LeftNavigation(props: LeftNavigationProps) {
   return (
     <>
       <div data-vc-component="left-navigation" data-pages={pages ? (shown ? 'shown' : 'hidden') : 'none'} className={cx('flex h-full max-md:hidden', pages && shown && 'pr-3', className)}>
-        <nav aria-label={text.navigation} className="flex h-full w-24 shrink-0 flex-col gap-1 overflow-x-hidden overflow-y-auto bg-left-nav-rail pt-2 pb-1">
+        <nav aria-label={text.navigation} className={cx('flex h-full w-24 shrink-0 flex-col gap-1 overflow-x-hidden overflow-y-auto bg-left-nav-rail pb-10', pages && !shown ? 'pt-2' : 'pt-10')}>
           {pages && !shown ? (
             <div className="flex h-10 w-24 shrink-0 items-center justify-center">
               <IconButton

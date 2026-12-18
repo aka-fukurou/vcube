@@ -36,14 +36,15 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
           pageCur: [...p.querySelectorAll('a[aria-current]')].map((a) => [a.textContent, a.getAttribute('aria-current')]),
           names: items.map((i) => i.querySelector('a').getAttribute('aria-label') || i.querySelector('a').textContent),
           roles: document.querySelectorAll(q.nav + ' [role=tab], ' + q.nav + ' [role=tablist], ' + q.nav + ' [role=menu], ' + q.nav + ' [role=menuitem]').length,
-          last: items[items.length - 1].getBoundingClientRect().bottom, railBottom: r.getBoundingClientRect().bottom }; }""",
+          last: items[items.length - 1].getBoundingClientRect().bottom, first: items[0].getBoundingClientRect().top, railTop: r.getBoundingClientRect().top, railBottom: r.getBoundingClientRect().bottom }; }""",
         {'nav': nav, 'rail': rail, 'panel': panel})
     check('Left Navigation 1440: rail 96 px + Pages panel 224 px, shown by default (Pages = Shown)', s['pages'] == 'shown' and s['rail'] == 96 and s['panel'] == 224 and not s['hidden'], str(s))
     check('Left Navigation: Rail Item 96 × 64, tab 88 × 64; the current tab is 92 wide and reaches the rail edge', s['item'] == [96, 64] and s['tab'] == [88, 64] and s['curTab'] == [92, 64], str([s['item'], s['tab'], s['curTab']]))
     check('Left Navigation: landmarks "Main" and "External Exchange pages"; no tab, tablist or menu roles', s['railName'] == 'Main' and s['panelName'] == 'External Exchange pages' and s['roles'] == 0, str(s))
     check('Left Navigation: current page aria-current="page"; its destination in the rail aria-current="true"', s['pageCur'] == [['Orders', 'page']] and s['curLabel'] == 'External' and s['curAria'] == 'true', str([s['pageCur'], s['curAria']]))
-    check('Left Navigation: shortened rail labels keep the full name (Internal → "Internal Exchange"); Settings pinned to the bottom',
-          s['names'] == ['Dashboard', 'Internal Exchange', 'External Exchange', 'Analytics', 'Settings'] and abs(s['railBottom'] - s['last']) <= 8, str([s['names'], s['last'], s['railBottom']]))
+    check('Left Navigation: shortened rail labels keep the full name (Internal → "Internal Exchange"); Settings pinned to the bottom, 40 px up',
+          s['names'] == ['Dashboard', 'Internal Exchange', 'External Exchange', 'Analytics', 'Settings'] and abs(s['railBottom'] - s['last'] - 40) <= 4, str([s['names'], s['last'], s['railBottom']]))
+    check('Left Navigation: the first rail item starts 40 px below the top, so the current tab\'s 12 px join has room', abs(s['first'] - s['railTop'] - 40) <= 4, str([s['first'], s['railTop']]))
     ty = page.evaluate("""(q) => { const c = document.querySelector(q + ' a[aria-current] > span:last-child'), d = document.querySelector(q + ' a:not([aria-current]) > span:last-child');
         return [getComputedStyle(c).fontWeight, getComputedStyle(d).fontWeight, getComputedStyle(c).fontSize, getComputedStyle(c).lineHeight]; }""", rail)
     check('Left Navigation: rail labels Label/Status 12/16; current Label/Status strong (600)', ty == ['600', '500', '12px', '16px'], str(ty))
