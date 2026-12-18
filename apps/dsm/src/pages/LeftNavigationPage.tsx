@@ -53,9 +53,17 @@ export function LeftNavigationPage() {
         intro={<>The product’s main navigation: a rail of destinations and a Pages panel for the current destination, which becomes a drawer on phones. Mirrors <FigmaLink node="749:11114">Components / Navigation → Left Navigation</FigmaLink> and its parts (<FigmaLink node="743:10564">Rail Item</FigmaLink>, <FigmaLink node="743:10617">Page Item</FigmaLink>, <FigmaLink node="781:15357">Drawer Row</FigmaLink>, <FigmaLink node="781:15430">Menu Button</FigmaLink>, <FigmaLink node="777:2815">Powered by</FigmaLink>).</>}
       />
       <Section
-        title="Try it"
+        title="Playground"
         intro="Follow the links: the rail and the panel move with you. From 1024 px the Pages panel is shown; from 768 to 1023 px it is docked but hidden until you choose Show pages; below 768 px use the Menu button to open the drawer."
       >
+        <Card>
+          <OptionSelect
+            label="Current destination"
+            value={dest}
+            options={DESTINATIONS.map((d) => ({ value: d.id, label: d.shortLabel ?? d.label }))}
+            onChange={(v) => { setDest(v); setPage(DESTINATIONS.find((d) => d.id === v)?.pages?.[0]?.id); }}
+          />
+        </Card>
         <Card className="flex flex-col overflow-hidden bg-canvas p-0" data-testid="ln-demo">
           <div className="flex h-14 shrink-0 items-center gap-2 border-b border-subtle bg-surface px-3">
             <MenuButton ref={menu} expanded={drawer} aria-controls="dsm-left-nav-drawer" onClick={() => setDrawer(true)} className="md:hidden" data-testid="ln-menu" />
@@ -114,22 +122,13 @@ export function LeftNavigationPage() {
           </Card>
         </div>
       </Section>
-      <Section title="Demo controls">
-        <Card>
-          <OptionSelect
-            label="Current destination"
-            value={dest}
-            options={DESTINATIONS.map((d) => ({ value: d.id, label: d.shortLabel ?? d.label }))}
-            onChange={(v) => { setDest(v); setPage(DESTINATIONS.find((d) => d.id === v)?.pages?.[0]?.id); }}
-          />
-        </Card>
-      </Section>
       <Section title="Behaviour" intro="Approved in Phases 2 to 6 (decision log in docs/navigation).">
         <Notes items={[
           'Desktop (1024 px and up): rail + Pages panel, shown by default. Tablet (768 to 1023 px): the same docked layout with the panel hidden by default; it never overlays the workspace.',
           'Hide pages and Show pages are disclosure buttons (aria-expanded, aria-controls). Focus moves to the button that replaces the one you pressed.',
           'A destination without pages (Dashboard, Analytics, Settings) has no panel (Figma “Pages = None”).',
           'Mobile (below 768 px): the Menu Button opens a modal drawer, 320 px wide. Destinations with pages are disclosure rows; the current one starts expanded. Escape, Close, the scrim or a link close it, and focus returns to the Menu Button.',
+          'The rail keeps 40 px above its first item and below its last, so the current tab’s 12 px join with the workspace is never clipped (a code change of 18 Dec 2026; the Figma rail still has 8 px above and 4 px below).',
           'Settings is pinned to the bottom of the rail and the drawer. Powered by sits at the foot of the panel and the drawer, and uses the light wordmark in Dark mode.',
         ]} />
       </Section>

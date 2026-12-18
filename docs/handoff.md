@@ -12,6 +12,10 @@ Nothing beyond foundations and one Button is approved to build. The next impleme
 
 One token value synced, Figma first and then code (the Figma value was already in place): `color/status/neutral/background`, Light `neutral/50` → `neutral/100`; Dark is unchanged (`neutral/950`). Parity: code is 452 / `0xce3da292`; Figma is 469 / `0x9206aab4` because of 17 variables that are not in code (listed on Figma sync status and in [figma-sync.md](figma-sync.md)). `npm test` 26/26 (contrast of the status pairings in all four themes), browser suite below. Needs the design owner's confirmation, like every provisional token value.
 
+### Left Navigation page feedback, 18 Dec 2026
+
+From the design owner's review of the Left Navigation page: the demo control ("Current destination") moved into the section under its intro, and that section is now named "Playground" like the Data Table and Card pages (the other component pages still say "Try it"). The rail now keeps 40 px above the first item and 40 px below the last (it was 8 px and 4 px), because the current tab's 12 px join was clipped against the header line (Dashboard) and the workspace bottom (Settings); the "Show pages" row on tablet is unchanged. Browser suite 667/667 with two new geometry checks. **The Figma Left Navigation still has the old offsets**; it needs the same change, which needs the design owner's go-ahead to edit Figma.
+
 ### Figma status sync, 18 Dec 2026
 
 The design owner confirmed that AI recommendation item, Breadcrumb, Delta indicator, Page Template, Side panel, Snackbar and Status chip are approved and published, and that Sheet is not. Figma was updated to match, labels and text only (no component, variable or layout change):
