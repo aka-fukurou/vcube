@@ -12,6 +12,16 @@ Nothing beyond foundations and one Button is approved to build. The next impleme
 
 One token value synced, Figma first and then code (the Figma value was already in place): `color/status/neutral/background`, Light `neutral/50` → `neutral/100`; Dark is unchanged (`neutral/950`). Parity: code is 452 / `0xce3da292`; Figma is 469 / `0x9206aab4` because of 17 variables that are not in code (listed on Figma sync status and in [figma-sync.md](figma-sync.md)). `npm test` 26/26 (contrast of the status pairings in all four themes), browser suite below. Needs the design owner's confirmation, like every provisional token value.
 
+### Figma status sync, 18 Dec 2026
+
+The design owner confirmed that AI recommendation item, Breadcrumb, Delta indicator, Page Template, Side panel, Snackbar and Status chip are approved and published, and that Sheet is not. Figma was updated to match, labels and text only (no component, variable or layout change):
+
+- `_Documentation Framework` section names 15 (Breadcrumbs), 16 (Side panel), 17 (Status chip) and 18 (Delta indicator) now end in "(approved)".
+- Side panel documentation (batch 16): header, four footers and banner now say Approved; Snackbar documentation: header and review gate now say Approved.
+- "Exploration — not published." was removed from the Breadcrumb and Page Template descriptions. That marks both components as changed, so the library may need a re-publish.
+- Not touched: Sheet, Navigation drawer (its description still says "Exploration — not published") and Avatar Button (batch 19 still says pending review), because they were not in the confirmation; the `_Exploration` pages; example data inside the Status chip documentation.
+- The DSM component index, the Figma sync status page and [figma-sync.md](figma-sync.md) say the same. Publication itself is the design owner's report: the Plugin API can't confirm it. No component code was added; the seven components are still not in code.
+
 ### Documentation sync, 17 Dec 2026
 
 Phase 2 of the audit in [audit-2026-12-17.md](audit-2026-12-17.md), scope "fix existing docs only" (approved). No library code, token or Figma change.

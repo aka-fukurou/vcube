@@ -35,7 +35,7 @@ Pages (17 Dec 2026): Cover, Foundations, Components / Avatar, Components / Brand
 
 Text styles (14 in code): Title/Page (Bold 36/47), Title/Page Compact (Semi Bold 24/32), Heading/Section, Heading/Group, Body/Reading, Body/Compact, Label/Control, Label/Control underline, Label/Status, Label/Status strong, Data/Value, Data/Value strong, Data/Metric, Meta/Default. Effect styles: Elevation/Overlay, Elevation/Modal, Focus/Ring.
 
-Every variable carries web code syntax `var(--vc-…)`. Color primitives and the Brand collection are hidden from publishing and have no scopes. The library is **not published** yet.
+Every variable carries web code syntax `var(--vc-…)`. Color primitives and the Brand collection are hidden from publishing and have no scopes. Publication: the design owner reports on 18 Dec 2026 that the library components AI recommendation item, Breadcrumb, Delta indicator, Page Template, Side panel, Snackbar and Status chip are approved and published, and that Sheet is not. The Figma approval labels were updated to match; publication itself can't be verified from the Plugin API (it reports every component as current).
 
 ## Drift since the last sync (17 Dec 2026)
 
