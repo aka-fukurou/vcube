@@ -104,7 +104,7 @@ export function SyncStatusPage() {
             <li><strong className="type-heading-group">Text and effect styles</strong> are not in the checksum; they are compared by hand. Figma has 16 text styles and 5 effect styles; code has 15 and the 3 shadows. <code className="type-data-value">Data/Metric Large</code> and <code className="type-data-value">Elevation/Header scrolled</code> are not in code.</li>
             <li><strong className="type-heading-group">Page titles:</strong> Title/Page is Inter Bold 36/47 and Title/Page Compact is Inter Semi Bold 24/32, both approved.</li>
             <li><strong className="type-heading-group">Focus/Ring effect:</strong> Figma draws a fixed white 2px gap; code draws a 2px outline with a 2px offset, so the gap shows the surface. Decided: Figma binds the gap to color/surface/default.</li>
-            <li><strong className="type-heading-group">Figma library:</strong> the project notes say it is not published yet; the Figma file reports its components as current. Publication is unconfirmed.</li>
+            <li><strong className="type-heading-group">Figma library:</strong> the design owner reports that the seven Figma-only components other than Sheet (AI recommendation item, Breadcrumb, Delta indicator, Page Template, Side panel, Snackbar, Status chip) are approved and published (18 Dec 2026); Sheet is not. The Figma file labels them approved, but publication itself can’t be checked from the Plugin API, which reports every component as current.</li>
           </ul>
         </Card>
       </Section>
