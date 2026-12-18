@@ -14,7 +14,7 @@ Evidence labels: VERIFIED (read or rendered in the file or code), DOCUMENTED (pu
 | AV-006 | Identity colours independent of Brand mode | Keeps people recognisable across VCube and Custom themes. | Approved · Gate 1 |
 | AV-007 | Avatar beside a visible name is decorative (empty alt) | W3C WAI images tutorial; Atlassian (DOCUMENTED). | Approved · Gate 1 |
 | AV-008 | No organization avatars; Logo Container owns organization identity | Product owner decision. | Decided · stakeholder |
-| AV-009 | Deprecate the legacy "VCube" library Avatar and Profile | Conflicting 48 px definitions. Executed only after Gate 4; **not yet done**. | Decided · stakeholder |
+| AV-009 | Deprecate the legacy "VCube" library Avatar and Profile | Conflicting 48 px definitions. Executed only after Gate 4; **not yet done**. On 18 Dec 2026 the deprecation was deferred: the legacy Avatar and Profile stay in the library for now, with no date set. | Decided · stakeholder · deprecation deferred 18 Dec 2026 |
 | AV-010 | App header height is 64 px | Resolves 56 px (Left Navigation exploration) vs 64 px (Notifications, Logo Container). | Decided · stakeholder |
 | AV-011 | Identity data comes from SSO / IdP: name, email, optional photo | Enterprise SSO expected. | Approved · Gate 1 |
 | AV-012 | Chat (person ↔ person and person ↔ AI) is a candidate use case | Raises the priority of Group and Presence. | Decided · stakeholder |
