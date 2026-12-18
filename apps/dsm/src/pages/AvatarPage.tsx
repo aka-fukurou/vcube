@@ -109,7 +109,7 @@ export function AvatarPage() {
     <>
       <PageHeader title="Avatar" intro={<>A round identity mark for a person or an AI agent, with a group, a user-info lockup and an account button. Mirrors <FigmaLink node="840:45">Components / Avatar</FigmaLink> and the Avatar Button on <FigmaLink node="844:1691">Components / Buttons</FigmaLink>; documentation in <FigmaLink node="859:33530">Documentation / Standard / Avatar</FigmaLink>. Exports <code>Avatar</code>, <code>AvatarGroup</code>, <code>AvatarIdentity</code>, <code>AvatarButton</code> and <code>PersonCell</code> from <code>@vcube/ui</code>.</>} />
 
-      <Section title="Try it" intro="The avatar is not interactive. Change the name to see initials derive and the fit rule shorten them at the smaller sizes.">
+      <Section title="Playground" intro="The avatar is not interactive. Change the name to see initials derive and the fit rule shorten them at the smaller sizes.">
         <Playground />
       </Section>
 
@@ -134,7 +134,7 @@ export function AvatarPage() {
         </Card>
       </Section>
 
-      <Section title="Colour" intro="Neutral for a single person (header, table, menus). Tinted initials only where several people appear together (chat, participants, activity, groups, selection). The tint comes from a stable key (a user ID), is the same in both brands, and never means status, role or team.">
+      <Section title="Color" intro="Neutral for a single person (header, table, menus). Tinted initials only where several people appear together (chat, participants, activity, groups, selection). The tint comes from a stable key (a user ID), is the same in both brands, and never means status, role or team.">
         <Card className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-4" data-testid="avatar-tints">
             {PEOPLE.slice(0, 6).map((p) => <Avatar key={p.id} name={p.name} colorKey={p.id} identityColor="auto" size="lg" />)}

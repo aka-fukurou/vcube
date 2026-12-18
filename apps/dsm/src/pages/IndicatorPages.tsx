@@ -13,7 +13,7 @@ export function BadgePage() {
   return (
     <>
       <PageHeader title="Badge" intro={<>A small, non-interactive indicator attached to another element. Mirrors <FigmaLink node="260:68">Components / Indicators → Badge</FigmaLink>. It is hidden from assistive technology: the element it belongs to must say the same thing in its accessible name.</>} />
-      <Section title="Try it">
+      <Section title="Playground">
         <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-40 items-center justify-center" data-testid="badge-demo">
             <Badge type={type} appearance={appearance} count={count} cutout={cutout} />
@@ -62,7 +62,7 @@ export function BadgePage() {
 // The badge is aria-hidden. Put the same information in the parent's name,
 // e.g. aria-label="Notifications, 5 unread". The parent decides when to hide it.`}</Code>
       </Section>
-      <Section title="Accessibility">
+      <Section title="Keyboard and accessibility">
         <Notes items={[
           'Never interactive and never the only carrier of information: it is aria-hidden, so the parent exposes the number in its accessible name (the real number, not "99+").',
           'Neutral and Accent are for routine counts. Attention is only for genuinely urgent conditions and is never a default.',
@@ -82,7 +82,7 @@ export function TooltipPage() {
   return (
     <>
       <PageHeader title="Tooltip" intro={<>A short label shown on hover and on keyboard focus of an icon-only control. Mirrors <FigmaLink node="260:70">Components / Indicators → Tooltip</FigmaLink>. It repeats the control's name; it is never the only name.</>} />
-      <Section title="Try it" intro="Hover the button (after a short delay) or Tab to it (at once). Escape hides the tooltip without moving focus; you can move the pointer onto the tooltip.">
+      <Section title="Playground" intro="Hover the button (after a short delay) or Tab to it (at once). Escape hides the tooltip without moving focus; you can move the pointer onto the tooltip.">
         <Card className="flex min-h-40 items-center justify-center gap-6" data-testid="tooltip-demo">
           <Tooltip content="Add to favorites" delay={300}>
             <IconButton aria-label="Add to favorites" icon={<Star />} data-testid="tooltip-trigger" />
@@ -128,7 +128,7 @@ export function TabsPage() {
   return (
     <>
       <PageHeader title="Tabs" intro={<>A tab list of two to four tabs with a 1 px divider. Mirrors <FigmaLink node="683:54210">Components / Navigation → Tabs</FigmaLink> and <FigmaLink node="262:138">Tabs/Tab</FigmaLink>. Height and side padding follow density; on touch the 44 px floor wins.</>} />
-      <Section title="Try it" intro="Click a tab, or Tab to the selected tab and use Left/Right (they select at once), Home and End. Tab again moves into the panel.">
+      <Section title="Playground" intro="Click a tab, or Tab to the selected tab and use Left/Right (they select at once), Home and End. Tab again moves into the panel.">
         <Card className="flex flex-col gap-4" data-testid="tabs-demo">
           <Tabs value={tab} onValueChange={setTab}>
             <Tabs.List aria-label="Example tabs">

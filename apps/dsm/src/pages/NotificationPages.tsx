@@ -24,7 +24,7 @@ export function NotificationButtonPage() {
   return (
     <>
       <PageHeader title="Notification Button" intro={<>The single global entry point to the Notification Center: an Icon Button with a Badge on its top-right corner. Mirrors <FigmaLink node="263:344">Components / Buttons → Notification Button</FigmaLink>.</>} />
-      <Section title="Try it" intro="The number is the total of unread notifications (tasks + updates). Hover or Tab to the button to see the tooltip.">
+      <Section title="Playground" intro="The number is the total of unread notifications (tasks + updates). Hover or Tab to the button to see the tooltip.">
         <div className="grid gap-6 @min-[56rem]:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
           <Card className="flex min-h-40 flex-col items-center justify-center gap-4">
             <NotificationButton unread={unread} unavailable={unavailable} expanded={expanded} disabled={disabled} onClick={() => setExpanded((v) => !v)} data-testid="nb-demo" />
@@ -142,7 +142,7 @@ export function NotificationCenterPage() {
   return (
     <>
       <PageHeader title="Notification Center" intro={<>The panel the Notification Button opens: My tasks (open work assigned to you) and Updates (events that need no action). Mirrors <FigmaLink node="268:1142">Patterns / Notifications → Notification Center</FigmaLink> and the task and update items (<FigmaLink node="267:733">267:733</FigmaLink>, <FigmaLink node="267:815">267:815</FigmaLink>).</>} />
-      <Section title="Try it" intro="A product header with the bell. Open the panel, switch tabs with Left/Right, Tab through the items, Escape to close. Below 768 px it becomes a full-screen sheet.">
+      <Section title="Playground" intro="A product header with the bell. Open the panel, switch tabs with Left/Right, Tab through the items, Escape to close. Below 768 px it becomes a full-screen sheet.">
         <Card className="flex flex-col gap-4 p-0">
           <div className="flex items-center justify-between gap-4 rounded-t-container border-b border-subtle px-4 py-3" data-testid="nc-header">
             <span className="type-heading-group">Global Dashboard</span>
