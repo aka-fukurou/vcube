@@ -30,6 +30,7 @@ import { DensityResponsivePage } from './pages/DensityResponsivePage';
 import { CardPage } from './pages/CardPage';
 import { DataTablePage } from './pages/DataTablePage';
 import { BadgePage, TabsPage, TooltipPage } from './pages/IndicatorPages';
+import { StatusChipPage } from './pages/StatusChipPage';
 import { NotificationButtonPage, NotificationCenterPage } from './pages/NotificationPages';
 import { LeftNavigationPage } from './pages/LeftNavigationPage';
 import { AvatarPage } from './pages/AvatarPage';
@@ -63,6 +64,7 @@ const PAGES: Record<string, () => JSX.Element> = {
   'avatar/avatar': AvatarPage,
   'indicators/badge': BadgePage,
   'indicators/tooltip': TooltipPage,
+  'indicators/status-chip': StatusChipPage,
   'navigation/left-navigation': LeftNavigationPage,
   'navigation/tabs': TabsPage,
   'patterns/notifications': NotificationCenterPage,

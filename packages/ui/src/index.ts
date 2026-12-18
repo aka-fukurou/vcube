@@ -38,6 +38,8 @@ export type { DataTableProps, DataTableColumn, DataTableSort, SortDirection } fr
 export type { CardProps, CardAppearance, CardHeaderProps, CardTitleProps, CardFooterProps } from './components/Card/Card';
 export { Badge, formatBadgeCount } from './components/Badge/Badge';
 export type { BadgeProps, BadgeAppearance } from './components/Badge/Badge';
+export { StatusChip } from './components/StatusChip/StatusChip';
+export type { StatusChipProps, StatusChipTone, StatusChipAppearance } from './components/StatusChip/StatusChip';
 export { Tooltip } from './components/Tooltip/Tooltip';
 export type { TooltipProps } from './components/Tooltip/Tooltip';
 export { Tabs } from './components/Tabs/Tabs';
