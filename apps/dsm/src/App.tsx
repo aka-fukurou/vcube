@@ -31,6 +31,7 @@ import { CardPage } from './pages/CardPage';
 import { DataTablePage } from './pages/DataTablePage';
 import { BadgePage, TabsPage, TooltipPage } from './pages/IndicatorPages';
 import { StatusChipPage } from './pages/StatusChipPage';
+import { DeltaIndicatorPage } from './pages/DeltaIndicatorPage';
 import { NotificationButtonPage, NotificationCenterPage } from './pages/NotificationPages';
 import { LeftNavigationPage } from './pages/LeftNavigationPage';
 import { AvatarPage } from './pages/AvatarPage';
@@ -65,6 +66,7 @@ const PAGES: Record<string, () => JSX.Element> = {
   'indicators/badge': BadgePage,
   'indicators/tooltip': TooltipPage,
   'indicators/status-chip': StatusChipPage,
+  'indicators/delta-indicator': DeltaIndicatorPage,
   'navigation/left-navigation': LeftNavigationPage,
   'navigation/tabs': TabsPage,
   'patterns/notifications': NotificationCenterPage,

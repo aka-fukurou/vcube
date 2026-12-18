@@ -75,7 +75,8 @@ export function SyncStatusPage() {
                 ['1 Dec 2026, Card and Data Table', '392', '0xf698e1c6'],
                 ['2 Dec 2026, Notifications', '418', '0xbd67f886'],
                 ['7 Dec 2026, Left Navigation', '444', '0xc489bc32'],
-                ['7 Dec 2026, Avatar (current baseline)', '452', '0x76e8e538'],
+                ['7 Dec 2026, Avatar', '452', '0x76e8e538'],
+                ['18 Dec 2026, neutral status background (code; not yet compared with Figma)', '452', '0xce3da292'],
               ].map((r) => (
                 <tr key={r[0]} className="border-t border-subtle bg-surface">
                   <th scope="row" className="px-3 py-2 text-left type-heading-group">{r[0]}</th>

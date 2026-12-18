@@ -2,6 +2,8 @@
 
 The JSON files in `packages/ui/tokens/` are the version-controlled source for code. They mirror the VCube Design System V2 Figma file. At the 2 Dec 2026 sync all 418 Figma variables matched the JSON by checksum (`0xbd67f886`; see figma-sync.md for the per-collection counts). Values are provisional until the Figma review is approved.
 
+**18 Dec 2026:** Light `color/status/neutral/background` is `neutral.100` (was `neutral.50`); the repo hash is now `0xce3da292` and has not yet been compared with Figma. Figma's Data visualization collection (`dataviz/favorable`, `dataviz/unfavorable`) is not in the JSON; the Delta indicator uses `color/status/success/icon` and `color/status/danger/icon`, which those variables alias.
+
 ## Three tiers, kept as aliases
 
 | Tier | File(s) | Modes | May alias |

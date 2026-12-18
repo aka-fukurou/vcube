@@ -39,6 +39,8 @@ Every variable carries web code syntax `var(--vc-…)`. Color primitives and the
 
 ## Last sync
 
+**18 Dec 2026, Status chip (code side only)**: Light `color/status/neutral/background` is now `{color.neutral.100}` (was `neutral.50`), changed in Figma first. Repo baseline `{"count":452,"fnv":"0xce3da292"}`. **Not compared with a Figma-side hash**; run the checksum in Figma before treating this as parity. Figma's Data visualization collection (`dataviz/favorable`, `dataviz/unfavorable`; Light and Dark) is not in the token JSON, so a future sync will report those variables as Figma-only. Components added: `StatusChip`, `DeltaIndicator`; they use existing tokens only.
+
 **7 Dec 2026, Avatar**, Figma → code, baseline `{"count":452,"fnv":"0x76e8e538"}`: Semantic 92 (+8 `color/identity/{teal,violet,magenta,forest}/{background,text}`). Nothing else changed in variables; the Avatar components bind existing tokens. Text style `Label/Control Large` (18/24, 500) is now synced as `type.label.control-large` (it binds existing primitives). Verified equal in Figma and `npm run figma:checksum`. Nodes: page `Components / Avatar` `840:45` (Avatar `840:136`, Avatar/Identity `841:81`, Avatar/Group `841:136`), Avatar Button `844:1691` on `Components / Buttons`, Data Table/Cell content/Person `845:79959` on `Components / Tables`, Select/Option `95:734` and Multi-select/Option `455:56281` (Show avatar), Action Menu/Surface `168:1573` (Show identity header). Documentation `859:33530`, decision log `824:32845` (both in `_Documentation Framework`, section 14).
 
 Previous baselines:

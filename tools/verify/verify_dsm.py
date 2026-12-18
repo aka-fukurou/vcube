@@ -357,6 +357,8 @@ with sync_playwright() as p:
     table_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS)
     import notification_checks
     notification_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
+    import indicator_checks
+    indicator_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
     import navigation_checks
     navigation_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
     import avatar_checks

@@ -8,6 +8,17 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### Status chip and Delta indicator, 18 Dec 2026
+
+Figma-first redesign of the Status chip, documentation and a new property for the Delta indicator, then both built in code. Tony approved and published the Figma release; the code and DSM pages are **awaiting review**. Not merged, no PR.
+
+- **Figma (`Components / Indicators`):** Status chip `1099:520` now has `Appearance` = Filled (24 px, Label/Status 12/16) or Minimal (20 px, Body/Compact 14/20) × five tones, plus `Show icon`; original variant IDs, keys, instances and overrides were preserved (80 consumer instances verified, none detached). Delta indicator `1099:499` gained `Show icon` (default on; 102 consumer instances verified, the 55 plain-text ones render unchanged). Both have documentation frames on `_Documentation Framework` (sections 17 and 18), with measured contrast matrices.
+- **Tokens:** Light `color/status/neutral/background` changed from `neutral/50` to `neutral/100` (commit `931b090`). No other token changed. The repo baseline is now `{"count":452,"fnv":"0xce3da292"}`; **it has not been compared with a Figma-side hash**, so parity is unconfirmed until it is. Figma also holds a Data visualization collection (`dataviz/favorable`, `dataviz/unfavorable`, aliasing `color/status/success/icon` and `color/status/danger/icon`) that is **not in the token JSON**; the Delta indicator uses the status icon tokens directly.
+- **Code:** `StatusChip` and `DeltaIndicator` in `@vcube/ui` (six new icon assets, taken unmodified from the Figma icon components), DSM pages `indicators/status-chip` and `indicators/delta-indicator`, browser checks in `tools/verify/indicator_checks.py` (runner `run_indicators.py`).
+- **Decisions:** tone is the visual meaning and the status word is the label; the Figma default label "Critical" is kept for compatibility, code has no default label. Direction and meaning are separate on the Delta indicator. Overdue and urgency belong to severity, not to the chip.
+- **Stays separate:** `Data Table/Cell content/Status` (97 instances; the API cannot link a nested label, so it was not folded in); it already shares the Minimal glyphs and tokens and is not built in code. A Severity indicator and `color/severity/*` are unresolved. The legacy EE/IE/O Status components in the older file are a separate, higher-risk track.
+- **Not verified by a person:** screen readers, forced colors (a 1 px outline is set on Filled), color-vision simulation, the Figma "Invalid assets (5)" notice in the publish dialog, and the Figma-side parity hash.
+
 ### Documentation site, 11 Dec 2026
 
 The DSM was extended into a browsable documentation site on `claude/youthful-ptolemy-kxx9o0`, built on the `integration/v2-design-system` merge (`e9136fd`: Notifications, Left Navigation and Avatar). Not merged, not published; Pages stays off. Authoring rules are in [dsm-authoring.md](dsm-authoring.md).
