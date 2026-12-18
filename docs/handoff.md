@@ -19,7 +19,8 @@ The design owner confirmed that AI recommendation item, Breadcrumb, Delta indica
 - `_Documentation Framework` section names 15 (Breadcrumbs), 16 (Side panel), 17 (Status chip) and 18 (Delta indicator) now end in "(approved)".
 - Side panel documentation (batch 16): header, four footers and banner now say Approved; Snackbar documentation: header and review gate now say Approved.
 - "Exploration — not published." was removed from the Breadcrumb and Page Template descriptions. That marks both components as changed, so the library may need a re-publish.
-- Not touched: Sheet, Navigation drawer (its description still says "Exploration — not published") and Avatar Button (batch 19 still says pending review), because they were not in the confirmation; the `_Exploration` pages; example data inside the Status chip documentation.
+- Not touched: Sheet; the `_Exploration` pages; example data inside the Status chip documentation.
+- Follow-up, same day: the design owner confirmed Navigation drawer and Avatar Button as approved and published too. Figma: section 19 is now "19 · Avatar Button batch (approved)" (its banner already said approved); "Exploration — not published." was removed from the Navigation drawer description (another component marked as changed, so the library may need a re-publish). Both components are already in code; no code change.
 - The DSM component index, the Figma sync status page and [figma-sync.md](figma-sync.md) say the same. Publication itself is the design owner's report: the Plugin API can't confirm it. No component code was added; the seven components are still not in code.
 
 ### Documentation sync, 17 Dec 2026
