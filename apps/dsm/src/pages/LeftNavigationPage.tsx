@@ -122,7 +122,7 @@ export function LeftNavigationPage() {
           </Card>
         </div>
       </Section>
-      <Section title="Behaviour" intro="Approved in Phases 2 to 6 (decision log in docs/navigation).">
+      <Section title="Behavior" intro="Approved in Phases 2 to 6 (decision log in docs/navigation).">
         <Notes items={[
           'Desktop (1024 px and up): rail + Pages panel, shown by default. Tablet (768 to 1023 px): the same docked layout with the panel hidden by default; it never overlays the workspace.',
           'Hide pages and Show pages are disclosure buttons (aria-expanded, aria-controls). Focus moves to the button that replaces the one you pressed.',

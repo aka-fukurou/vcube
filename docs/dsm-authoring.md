@@ -27,7 +27,7 @@ Labels follow `docs/handoff.md`, never an author's opinion. When the handoff cha
 
 ## Page shape
 
-Component pages follow one order: header (title, label, intro, At a glance), **Try it** (a live example in the real component), variants and states, **Contrast** (measured in the active theme), **Tokens**, **Usage** (import and code), then **Keyboard and accessibility**. Open design questions go last. Use the library component, imported from `@vcube/ui`, never a copy.
+Component pages follow one order: header (title, label, intro, At a glance), **Playground** (a live example in the real component; a suffix such as "Playground: transfer orders" is fine when the example needs a name), variants and states, **Contrast** (measured in the active theme), **Tokens**, **Usage** (import and code), then **Keyboard and accessibility**. Open design questions go last. Section titles use US spelling, as the token names do (Color, Behavior), and the last section is always named **Keyboard and accessibility**, except where a page needs a different heading for different content. Use the library component, imported from `@vcube/ui`, never a copy.
 
 ## Public repository checklist
 

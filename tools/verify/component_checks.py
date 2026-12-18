@@ -191,7 +191,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         check('Text Field: Tab order is input, then Clear (still visible while it has focus), with its own ring', page.evaluate("document.activeElement.getAttribute('aria-label')") == 'Clear Email address' and page.evaluate(ring)[0] == 'solid')
         page.keyboard.press('Enter'); page.wait_for_timeout(120)
         check('Text Field: Enter on Clear empties only this field and returns focus to the input', f.input_value() == '' and page.evaluate("document.activeElement.id") == f.get_attribute('id') and clear().count() == 0)
-        f.type('xyz'); page.get_by_role('heading', name='Try it').click(); page.wait_for_timeout(120)
+        f.type('xyz'); page.get_by_role('heading', name='Playground').click(); page.wait_for_timeout(120)
         check('Text Field: Clear is hidden again when focus leaves the field (the value stays)', not clear().is_visible() and f.input_value() == 'xyz')
         page.get_by_label('Trailing icon (decorative)').check(); page.get_by_label('Trailing action (functional)').check(); page.wait_for_timeout(120)
         f.click(); page.wait_for_timeout(120)
@@ -334,7 +334,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, only=None):
         set_theme(page, 'vcube', 'light')
         page.get_by_role('button', name='Clear facility filter').click() if page.get_by_role('button', name='Clear facility filter').count() else None
         # search: filtering hides options but keeps their selection and counts them
-        ts = page.locator('section').filter(has_text='Try it').first
+        ts = page.locator('section').filter(has_text='Playground').first
         ts.locator('label', has_text='Searchable').click(); page.wait_for_timeout(120)
         mt = ts.locator('button[aria-haspopup=listbox]').first
         mt.click(); page.wait_for_timeout(250)
