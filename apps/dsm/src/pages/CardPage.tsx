@@ -14,7 +14,7 @@ import {
   ThemeScope,
   type CardAppearance,
 } from '@vcube/ui';
-import { Card as Panel, Code, FigmaLink, Notes, PageHeader, Section, OptionSelect, Toggle } from '../components';
+import { Card as Panel, Code, ContrastTable, FigmaLink, Notes, PageHeader, Section, OptionSelect, TokenTable, Toggle } from '../components';
 
 /** A realistic body: excess inventory offered for exchange. Long values on purpose. */
 function ExcessBody() {
@@ -160,6 +160,17 @@ export function CardPage() {
         </div>
       </Section>
 
+      <Section title="Contrast" intro="Measured for the active theme: the two text colors on both surfaces. The 1px border and the Elevated shadow separate a card from its page; they are not needed to read it, so they are not measured here.">
+        <ContrastTable testId="card-contrast" pairs={[
+          ['Title on an Outlined card', 'color.text.primary', 'color.surface.default', 4.5, '1.4.3'],
+          ['Description and body on an Outlined card', 'color.text.secondary', 'color.surface.default', 4.5, '1.4.3'],
+          ['Title on an Elevated card', 'color.text.primary', 'color.surface.raised', 4.5, '1.4.3'],
+          ['Description and body on an Elevated card', 'color.text.secondary', 'color.surface.raised', 4.5, '1.4.3'],
+        ]} />
+      </Section>
+      <Section title="Tokens" intro="The Card has no component tokens of its own: it uses semantic tokens, plus the density tokens for padding and gap. The Elevated shadow is the Figma effect style Elevation/Raised.">
+        <TokenTable paths={['color.surface.default', 'color.surface.raised', 'color.border.subtle', 'color.border.on-raised', 'color.text.primary', 'color.text.secondary', 'density.card.padding', 'density.card.gap']} />
+      </Section>
       <Section title="Usage">
         <Code>{`<Card as="section" appearance="outlined">
   <Card.Header divider>
