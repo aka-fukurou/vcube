@@ -89,6 +89,18 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
           [gr['xs4']['overlap'], gr['sm4']['overlap'], gr['md4']['overlap']] == [2, 4, 6] and all(v['ring'] and v['hidden'] and v['role'] == 'group' and v['name'] for v in gr.values()), str({k: [v['overlap'], v['ring'], v['hidden']] for k, v in gr.items()}))
     check('Avatar Group: heights 24 / 32 / 40', [gr['xs4']['h'], gr['sm4']['h'], gr['md4']['h']] == [24, 32, 40], str([gr['xs4']['h'], gr['sm4']['h'], gr['md4']['h']]))
 
+    # Right to left: the overlap is a logical margin, so every neighbouring pair overlaps by the same amount and the first member is on the right.
+    page.evaluate("document.documentElement.dir = 'rtl'"); page.wait_for_timeout(150)
+    rtl = page.evaluate("""() => { const out = {}; for (const s of ['xs', 'sm', 'md']) { const g = document.querySelector(`[data-testid=avatar-group-${s}-4]`);
+        const r = [...g.children].map((k) => k.getBoundingClientRect());
+        out[s] = { overlaps: r.slice(1).map((b, i) => Math.round(b.right - r[i].left)), firstOnRight: r.every((b) => b.right <= r[0].right + 0.5) }; }
+        const chip = document.querySelector('[data-testid=avatar-group-sm-7] [data-vc-component=avatar-overflow]'); const cap = document.querySelector('[data-testid=avatar-group-sm-120] [data-vc-component=avatar-overflow]');
+        out.chip = [chip.textContent, getComputedStyle(chip).direction, cap.textContent, getComputedStyle(cap).direction]; return out; }""")
+    page.evaluate("document.documentElement.dir = 'ltr'")
+    check('Avatar Group in right-to-left: every neighbouring pair overlaps by 2 / 4 / 6 px and the first member is on the right',
+          all(rtl[s]['overlaps'] == [want] * 3 and rtl[s]['firstOnRight'] for s, want in (('xs', 2), ('sm', 4), ('md', 6))), str(rtl))
+    check('Avatar Group in right-to-left: the overflow chip keeps its written order ("+4" and "99+" are not flipped)', rtl['chip'] == ['+4', 'ltr', '99+', 'ltr'], str(rtl['chip']))
+
     # ------------------------------------------------------------------ Avatar with user info
     idn = page.evaluate("""() => [...document.querySelectorAll('[data-testid=avatar-identity] [data-vc-component=avatar-identity]')].map((c) => { const a = c.querySelector('[data-vc-component=avatar]'); const sp = c.querySelectorAll(':scope > span > span'); const r = a.getBoundingClientRect(); const name = c.querySelector(':scope > span > span > span');
         return [c.dataset.size, Math.round(r.width), a.getAttribute('aria-hidden'), getComputedStyle(name).fontSize + '/' + getComputedStyle(name).fontWeight, !!c.querySelector('[data-vc-component=ai-label]'), c.querySelector('[data-vc-component=ai-label]') && c.querySelector('[data-vc-component=ai-label]').textContent, getComputedStyle(c).columnGap, c.textContent]; })""")
