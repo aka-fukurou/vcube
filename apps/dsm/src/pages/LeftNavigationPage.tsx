@@ -128,7 +128,7 @@ export function LeftNavigationPage() {
           'Hide pages and Show pages are disclosure buttons (aria-expanded, aria-controls). Focus moves to the button that replaces the one you pressed.',
           'A destination without pages (Dashboard, Analytics, Settings) has no panel (Figma “Pages = None”).',
           'Mobile (below 768 px): the Menu Button opens a modal drawer, 320 px wide. Destinations with pages are disclosure rows; the current one starts expanded. Escape, Close, the scrim or a link close it, and focus returns to the Menu Button.',
-          'The rail keeps 40 px above its first item and below its last, so the current tab’s 12 px join with the workspace is never clipped (a code change of 18 Dec 2026; the Figma rail still has 8 px above and 4 px below).',
+          'The rail keeps 40 px above its first item and below its last, so the current tab’s 12 px join with the workspace is never clipped (the same 40 px is in the Figma Left Navigation/Rail, space/10). With the panel hidden on tablet, code keeps 8 px above the Show pages row; Figma keeps 40 px there.',
           'Settings is pinned to the bottom of the rail and the drawer. Powered by sits at the foot of the panel and the drawer, and uses the light wordmark in Dark mode.',
         ]} />
       </Section>
