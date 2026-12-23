@@ -79,7 +79,7 @@ Set `dir="rtl"` on `<html>` (devtools) or use an Arabic or Hebrew language setti
 
 | ID | Case | Expected |
 | --- | --- | --- |
-| D1 | Avatar Group overlap | Members overlap consistently by 2, 4 or 6 px and the first member is on the right. **Suspected defect:** the overlap is written with a physical left margin (`not-first:-ml-*` in `AvatarGroup.tsx`), so it probably does not mirror. Confirm, then record. |
+| D1 | Avatar Group overlap and overflow chip | Members overlap consistently by 2, 4 or 6 px and the first member is on the right. The chip reads "+4" and "99+" as written, not flipped. **Found by reading the code and confirmed in Chromium, then fixed** (logical margin `-ms-*`, `dir="ltr"` on the chip; two browser checks added). Re-confirm in Safari and Firefox. |
 | D2 | Avatar and name, user info, person cell | Avatar on the right, text aligned to the start (right), chevron on the left in the Avatar Button. |
 | D3 | Account menu | Opens next to the button and stays on screen; item text aligned to the start; the focus order and arrow keys unchanged. |
 | D4 | Mixed-direction names | A Latin name inside an RTL page and an Arabic name inside an LTR page: initials come from the first and last word and are not reversed or split. |

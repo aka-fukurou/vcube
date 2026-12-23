@@ -30,7 +30,7 @@ export interface AvatarGroupProps extends Omit<HTMLAttributes<HTMLSpanElement>, 
   label: string;
 }
 
-const overlap: Record<AvatarGroupSize, string> = { xs: 'not-first:-ml-0.5', sm: 'not-first:-ml-1', md: 'not-first:-ml-1.5' };
+const overlap: Record<AvatarGroupSize, string> = { xs: 'not-first:-ms-0.5', sm: 'not-first:-ms-1', md: 'not-first:-ms-1.5' };
 const ring = 'shadow-[0_0_0_var(--vc-border-width-2)_var(--vc-color-surface-default)]';
 const cap: Record<AvatarGroupSize, number> = { xs: 9, sm: 99, md: 99 };
 
@@ -72,6 +72,7 @@ export const AvatarGroup = forwardRef<HTMLSpanElement, AvatarGroupProps>(functio
       {overflow ? (
         <span
           aria-hidden
+          dir="ltr"
           data-vc-component="avatar-overflow"
           className={cx(avatarDisc(size, 'bg-surface-subtle text-secondary'), overlap[size], ring, avatarText[size], 'whitespace-nowrap')}
         >
