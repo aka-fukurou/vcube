@@ -14,7 +14,7 @@ One token value synced, Figma first and then code (the Figma value was already i
 
 ### DSM Contrast and Tokens sections, 18 Dec 2026
 
-The sections the structure audit found missing: **Button** gets a Tokens table (all 20 `button.*` tokens). **Card** and **Data Table** get Contrast (measured live in the active theme: 4 and 5 pairs, all passing in the four themes) and Tokens; neither has component tokens of its own, so the tables list the semantic and density tokens they use, and each page says so. **Logo Container** already had a token table and a focus-ring measurement inside "Sizing and focus"; that section is now split into Contrast and Tokens (in that order). Borders, dividers and the Elevated shadow are stated as separation, not information, and are not measured: the design owner should confirm that reading. Text-only DSM change, no library code.
+The sections the structure audit found missing: **Button** gets a Tokens table (all 20 `button.*` tokens). **Card** and **Data Table** get Contrast (measured live in the active theme: 4 and 5 pairs, all passing in the four themes) and Tokens; neither has component tokens of its own, so the tables list the semantic and density tokens they use, and each page says so. **Logo Container** already had a token table and a focus-ring measurement inside "Sizing and focus"; that section is now split into Contrast and Tokens (in that order). Borders, dividers and the Elevated shadow are stated as separation, not information, and are not measured: the design owner confirmed that reading on 24 Dec 2026: borders are separation only and need no contrast measurement. Text-only DSM change, no library code.
 
 ### DSM structure consistency, 18 Dec 2026
 
