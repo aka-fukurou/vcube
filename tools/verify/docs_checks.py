@@ -144,3 +144,45 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
             if o > 1: over.append((w, route, o))
     check('Docs: no page-level horizontal overflow at 320 and 390px on the documentation pages', not over, str(over))
     go('overview')
+
+    # ------------------------------------------------------------------ Avatar Button and Breadcrumb pages
+    go('buttons/avatar-button')
+    btn = page.locator('[data-testid="avatar-button-playground"]')
+    box = btn.bounding_box()
+    check('Avatar Button page: Avatar and name is 48 px high and Avatar only is 44 × 44',
+          round(box['height']) == 48 and (lambda b: round(b['width']) == 44 and round(b['height']) == 44)(page.locator('[data-testid="avatar-button-layouts-page"] button').first.bounding_box()), str(box))
+    btn.click(); page.wait_for_timeout(120)
+    check('Avatar Button page: pressing the playground button toggles aria-expanded', btn.get_attribute('aria-expanded') == 'true')
+    menu_btn = page.locator('[data-testid="avatar-button-menu-demo"]')
+    menu_btn.click(); page.wait_for_timeout(250)
+    check('Avatar Button page: the account menu opens from the button', page.locator('[role="menu"]').count() == 1 and menu_btn.get_attribute('aria-expanded') == 'true')
+    page.keyboard.press('Escape'); page.wait_for_timeout(200)
+    check('Avatar Button page: Escape closes the menu and returns focus to the button', page.locator('[role="menu"]').count() == 0 and page.evaluate("document.activeElement.getAttribute('data-testid')") == 'avatar-button-menu-demo')
+    fails = []
+    for brand in ('VCube', 'Custom'):
+        for app in ('Light', 'Dark'):
+            choose(page, brand); choose(page, app)
+            for tid in ('avatar-button-contrast',):
+                if '✗' in page.locator(f'[data-testid="{tid}"]').inner_text(): fails.append((brand, app, tid))
+    choose(page, 'VCube'); choose(page, 'Light')
+    check('Avatar Button page: every measured contrast pair passes in all four themes', not fails, str(fails))
+    go('navigation/breadcrumb')
+    fails = []
+    for brand in ('VCube', 'Custom'):
+        for app in ('Light', 'Dark'):
+            choose(page, brand); choose(page, app)
+            if '✗' in page.locator('[data-testid="breadcrumb-contrast"]').inner_text(): fails.append((brand, app))
+    choose(page, 'VCube'); choose(page, 'Light')
+    check('Breadcrumb page: every measured contrast pair passes in all four themes', not fails, str(fails))
+    check('Breadcrumb page: documentation only, so it has no live example and says so', page.locator('main button').count() == 0 and 'no live example' in page.locator('main').inner_text())
+    over = []
+    for route in ('buttons/avatar-button', 'navigation/breadcrumb'):
+        for w in (320, 375, 1440):
+            go(route, w, 800)
+            o = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            if o > 1: over.append((route, w, o))
+    check('Avatar Button and Breadcrumb pages: no page-level horizontal overflow at 320, 375 and 1440px', not over, str(over))
+    go('components')
+    idx = page.locator('[data-testid="component-index"]').inner_text()
+    check('Component index: Avatar Button is in the library table and Breadcrumb is not', 'Avatar Button' in idx and 'Breadcrumb' not in idx)
+    go('overview')

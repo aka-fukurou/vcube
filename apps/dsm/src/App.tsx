@@ -33,6 +33,8 @@ import { BadgePage, TabsPage, TooltipPage } from './pages/IndicatorPages';
 import { NotificationButtonPage, NotificationCenterPage } from './pages/NotificationPages';
 import { LeftNavigationPage } from './pages/LeftNavigationPage';
 import { AvatarPage } from './pages/AvatarPage';
+import { AvatarButtonPage } from './pages/AvatarButtonPage';
+import { BreadcrumbPage } from './pages/BreadcrumbPage';
 
 const PAGES: Record<string, () => JSX.Element> = {
   overview: Overview,
@@ -61,6 +63,8 @@ const PAGES: Record<string, () => JSX.Element> = {
   'tables/data-table': DataTablePage,
   'buttons/notification-button': NotificationButtonPage,
   'avatar/avatar': AvatarPage,
+  'buttons/avatar-button': AvatarButtonPage,
+  'navigation/breadcrumb': BreadcrumbPage,
   'indicators/badge': BadgePage,
   'indicators/tooltip': TooltipPage,
   'navigation/left-navigation': LeftNavigationPage,
