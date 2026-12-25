@@ -40,6 +40,8 @@ export { Badge, formatBadgeCount } from './components/Badge/Badge';
 export type { BadgeProps, BadgeAppearance } from './components/Badge/Badge';
 export { Tooltip } from './components/Tooltip/Tooltip';
 export type { TooltipProps } from './components/Tooltip/Tooltip';
+export { Breadcrumb } from './components/Breadcrumb/Breadcrumb';
+export type { BreadcrumbProps, BreadcrumbItem, BreadcrumbLayout } from './components/Breadcrumb/Breadcrumb';
 export { Tabs } from './components/Tabs/Tabs';
 export type { TabsProps, TabsListProps, TabProps, TabsPanelProps } from './components/Tabs/Tabs';
 export { NotificationButton, notificationButtonName } from './components/NotificationButton/NotificationButton';

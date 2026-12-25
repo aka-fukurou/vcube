@@ -174,7 +174,6 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
             if '✗' in page.locator('[data-testid="breadcrumb-contrast"]').inner_text(): fails.append((brand, app))
     choose(page, 'VCube'); choose(page, 'Light')
     check('Breadcrumb page: every measured contrast pair passes in all four themes', not fails, str(fails))
-    check('Breadcrumb page: documentation only, so it has no live example and says so', page.locator('main button').count() == 0 and 'no live example' in page.locator('main').inner_text())
     over = []
     for route in ('buttons/avatar-button', 'navigation/breadcrumb'):
         for w in (320, 375, 1440):
@@ -184,5 +183,5 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     check('Avatar Button and Breadcrumb pages: no page-level horizontal overflow at 320, 375 and 1440px', not over, str(over))
     go('components')
     idx = page.locator('[data-testid="component-index"]').inner_text()
-    check('Component index: Avatar Button is in the library table and Breadcrumb is not', 'Avatar Button' in idx and 'Breadcrumb' not in idx)
+    check('Component index: Avatar Button and Breadcrumb are in the library table', 'Avatar Button' in idx and 'Breadcrumb' in idx)
     go('overview')
