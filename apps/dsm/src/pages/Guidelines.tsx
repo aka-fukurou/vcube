@@ -75,7 +75,7 @@ export function Guidelines() {
       </Section>
       <Section title="Not in code yet" intro="Pages that exist in the Figma file with no component in the library. See the table on the component index.">
         <Notes items={[
-          <>AI recommendation item, Breadcrumb, Delta indicator, Page Template, Sheet, Side panel, Snackbar and Status chip. <a className={link} href="#/components/in-figma-not-in-code">See the list</a>.</>,
+          <>AI recommendation item, Delta indicator, Page Template, Sheet, Side panel, Snackbar and Status chip. <a className={link} href="#/components/in-figma-not-in-code">See the list</a>.</>,
           <>Not built inside built components: the Data Table selection, status, link and skeleton cells and its toolbar, bulk action bar, pagination and message patterns; Tabs Large size and scrolling; the Logo Container Header compact placement and a dark wordmark; avatar presence (reserved); Data Table inline editing and sticky columns. <a className={link} href="#/components/in-code-but-figma-has-more">See the list</a>.</>,
           'The library is not published. It is private and unlicensed for redistribution.',
         ]} />

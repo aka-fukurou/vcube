@@ -1,6 +1,17 @@
-import { Card, ContrastTable, FigmaLink, Notes, PageHeader, Section, SpecTable, TokenTable } from '../components';
+import { useState } from 'react';
+import { Breadcrumb, type BreadcrumbLayout } from '@vcube/ui';
+import { Card, Code, ContrastTable, FigmaLink, Notes, OptionSelect, PageHeader, Section, SpecTable, TokenTable, Toggle } from '../components';
 
 const link = 'rounded-small text-link underline underline-offset-2 focus-visible:focus-ring';
+const HERE = '#/navigation/breadcrumb';
+
+type Levels = '2' | '3' | '4';
+const TRAIL = [
+  { label: 'Internal Exchange', href: HERE },
+  { label: 'Replenishment', href: HERE },
+  { label: 'Transfer Orders', href: HERE },
+];
+const ancestorsFor = (levels: Levels) => (levels === '2' ? [TRAIL[0]] : levels === '3' ? [TRAIL[0], TRAIL[2]] : TRAIL);
 
 const CONTRAST: [string, string, string, number, string][] = [
   ['Ancestor link', 'text-button.text.default', 'color.canvas.default', 4.5, 'WCAG 1.4.3'],
@@ -10,17 +21,45 @@ const CONTRAST: [string, string, string, number, string][] = [
   ['Focus ring', 'color.focus.ring', 'color.canvas.default', 3, 'WCAG 1.4.11'],
 ];
 
+function Playground() {
+  const [layout, setLayout] = useState<BreadcrumbLayout>('full');
+  const [levels, setLevels] = useState<Levels>('3');
+  const [showCurrent, setShowCurrent] = useState(true);
+  return (
+    <div className="grid gap-4 @min-[48rem]:grid-cols-[minmax(0,1fr)_18rem] [&>*]:min-w-0">
+      <Card className="flex min-h-40 items-center">
+        <Breadcrumb
+          data-testid="breadcrumb-demo"
+          className="w-full"
+          ancestors={ancestorsFor(levels)}
+          current="TO-104727"
+          layout={layout}
+          showCurrent={showCurrent}
+        />
+      </Card>
+      <Card className="flex flex-col gap-3">
+        <OptionSelect<BreadcrumbLayout> label="Layout" value={layout} options={[{ value: 'full', label: 'Full' }, { value: 'compact', label: 'Compact' }, { value: 'auto', label: 'Automatic (follows the viewport)' }]} onChange={setLayout} />
+        <OptionSelect<Levels> label="Levels" value={levels} options={[{ value: '2', label: '2' }, { value: '3', label: '3' }, { value: '4', label: '4' }]} onChange={setLevels} />
+        <Toggle label="Show current page" checked={showCurrent} onChange={setShowCurrent} />
+      </Card>
+    </div>
+  );
+}
+
 export function BreadcrumbPage() {
   return (
     <>
-      <PageHeader title="Breadcrumb" intro={<>The location trail on a record detail page. It shows which exchange and list a record belongs to and links back up. Mirrors the component set <FigmaLink node="958:2726">Components / Navigation → Breadcrumb</FigmaLink> and its documentation <FigmaLink node="1088:57125">Breadcrumbs component</FigmaLink>. It is documented here from Figma only: there is no Breadcrumb component in <code>@vcube/ui</code> yet, so this page has no live example.</>} />
+      <PageHeader title="Breadcrumb" intro={<>The location trail on a record detail page. It shows which exchange and list a record belongs to and links back up. Mirrors the component set <FigmaLink node="958:2726">Components / Navigation → Breadcrumb</FigmaLink> and its documentation <FigmaLink node="1088:57125">Breadcrumbs component</FigmaLink>.</>} />
 
-      <Section title="Not built yet" intro="What that means for a team using this page.">
-        <Notes items={[
-          <>The design is approved and published in Figma (confirmed by the design owner, 18 Dec 2026). The component is not in the library, so build it from the Figma component set, one change at a time, and add it to <code>@vcube/ui</code> with its own page behavior and browser checks.</>,
-          <>The accessibility section below is the proposed implementation from the Figma documentation. It is not tested in a browser or with assistive technology.</>,
-          <>It is listed with the other Figma-only components on the <a className={link} href="#/components/in-figma-not-in-code">component index</a>.</>,
-        ]} />
+      <Section title="Playground" intro="Change the layout, the number of levels and whether the current page shows. Tab through the links; in Compact with 4 levels, open the “…” button. Links go nowhere in this manual.">
+        <Playground />
+      </Section>
+
+      <Section title="In a page header" intro="The trail above the page title on a detail page. Automatic layout is Full from 768 px and Compact below it, so resize the window to see the difference.">
+        <Card className="flex flex-col gap-2">
+          <Breadcrumb data-testid="breadcrumb-header" ancestors={ancestorsFor('4')} current="TO-104727" />
+          <h3 className="type-heading-section">Transfer order TO-104727</h3>
+        </Card>
       </Section>
 
       <Section title="When to use it" intro="Where the trail belongs, and where it does not.">
@@ -44,20 +83,28 @@ export function BreadcrumbPage() {
         />
       </Section>
 
-      <Section title="Variants and states" intro="Layout is Full or Compact; Levels is 2, 3 or 4. Full is for Desktop and Tablet, Compact for Mobile.">
+      <Section title="Variants and states" intro="Layout is Full or Compact; Levels is 2, 3 or 4 (items including the current page). Full is for Desktop and Tablet, Compact for Mobile.">
         <SpecTable
           testId="breadcrumb-variants"
           head={['Layout', 'Levels', 'What shows']}
           rows={[
             ['Full', '2 · 3 · 4', 'Every ancestor, then the current page.'],
-            ['Compact', '2 · 3 · 4', 'The exchange and the parent list. Middle ancestors move into the overflow button. Compact 4 levels is the only one with the overflow button.'],
+            ['Compact', '2 · 3 · 4', 'The exchange and the parent list. The current page is hidden, because the page title names it. At 4 levels the middle ancestor moves into the overflow button; more ancestors collapse the same way.'],
           ]}
         />
+        <div className="flex flex-col gap-3" data-testid="breadcrumb-specimens">
+          {(['2', '3', '4'] as Levels[]).flatMap((n) => (['full', 'compact'] as BreadcrumbLayout[]).map((l) => (
+            <Card key={n + l} className="flex flex-col gap-1">
+              <span className="type-meta-default text-secondary">{l === 'full' ? 'Full' : 'Compact'} · {n} levels</span>
+              <Breadcrumb ancestors={ancestorsFor(n)} current="TO-104727" layout={l} label={`Breadcrumb, ${l} ${n} levels`} />
+            </Card>
+          )))}
+        </div>
         <SpecTable
           head={['State', 'Notes']}
           rows={[
             ['Default', 'Ancestors are underlined at rest, so they are not told apart from the current page by color alone.'],
-            ['Hover', 'Comes from the Text Button instance. In Figma, Hover currently looks the same as Default; the intended hover color is an open question (below).'],
+            ['Hover', 'Not styled. In Figma, Hover looks the same as Default; the intended hover color is an open question (below).'],
             ['Pressed', 'Distinct from Default (text-button/text/pressed).'],
             ['Focus visible', 'The focus ring is drawn on the ancestor link. Disabled is not used for ancestors.'],
           ]}
@@ -69,15 +116,15 @@ export function BreadcrumbPage() {
         <SpecTable
           head={['Property', 'Value']}
           rows={[
-            ['Layout', 'Full · Compact (Desktop and Tablet · Mobile)'],
-            ['Levels', '2 · 3 · 4 (Compact 4 collapses the middle ancestor into the overflow button)'],
-            ['Current page', 'Text property, one line, truncates with an ellipsis and fills the remaining width.'],
-            ['Show current page', 'Boolean, on by default. Hidden first when the row is too narrow.'],
-            ['Ancestor 1 to 3', 'Exposed Text Button instances (Medium, underlined). Edit the label on the nested instance.'],
-            ['Overflow', 'Exposed Icon Button “Show more breadcrumbs” (more_horiz).'],
+            ['Layout', 'Full · Compact. In code also “auto”: Full from 768 px, Compact below.'],
+            ['Levels', '2 · 3 · 4. In code, 1 to 3 ancestors plus the current page; more collapse in Compact.'],
+            ['Current page', 'Text, one line, truncates with an ellipsis and fills the remaining width.'],
+            ['Show current page', 'Boolean, on by default.'],
+            ['Ancestors', 'Links styled as a Text Button (Medium, underlined).'],
+            ['Overflow', 'Icon Button “Show more breadcrumbs” (more_horiz).'],
             ['Row height', '40 px (Medium). Items never wrap.'],
             ['Item spacing', '4 px (space/1).'],
-            ['Narrow widths', 'Truncate, then hide the current record first, then move middle ancestors into the “…” overflow button. The exchange and the parent list are never hidden.'],
+            ['Narrow widths', 'The current record is hidden first, then middle ancestors move into the “…” overflow button. The exchange and the parent list are never hidden.'],
           ]}
         />
       </Section>
@@ -86,29 +133,44 @@ export function BreadcrumbPage() {
         <ContrastTable pairs={CONTRAST} testId="breadcrumb-contrast" />
       </Section>
 
-      <Section title="Tokens" intro="The token bindings in the Figma component set. They are tokens that already exist in code.">
+      <Section title="Tokens" intro="The token bindings in the Figma component set. They are tokens that already exist in code; Breadcrumb has no component tokens of its own.">
         <TokenTable paths={['text-button.text.default', 'text-button.text.pressed', 'color.text.secondary', 'space.1', 'button.radius', 'button.size.medium.min-height']} />
         <Card>
-          <p className="type-body-compact">The ancestor label uses the Label/Control underline text style, and the current page uses Body/Compact. The separator is chevron_right in color/text/secondary.</p>
+          <p className="type-body-compact">The ancestor label uses the Label/Control underline text style, and the current page uses Body/Compact. The separator is chevron_right in color/text/secondary. The overflow list borrows the Action Menu surface tokens (see the open questions).</p>
         </Card>
       </Section>
 
-      <Section title="Keyboard and accessibility" intro="A proposed implementation from the Figma documentation. Verified in Figma: the focus ring on the first ancestor. Everything else needs browser and assistive-technology testing.">
+      <Section title="Usage">
+        <Code>{`import { Breadcrumb } from '@vcube/ui';
+
+<Breadcrumb
+  ancestors={[
+    { label: 'Internal Exchange', href: '/internal' },
+    { label: 'Transfer Orders', href: '/internal/transfer-orders' },
+  ]}
+  current="TO-104727"
+/>
+
+// layout: 'auto' (default: Full from 768 px), 'full' or 'compact'
+// showCurrent={false} hides the current record (Full)`}</Code>
+      </Section>
+
+      <Section title="Keyboard and accessibility">
         <Notes items={[
-          <>Wrap the trail in <code>{'<nav aria-label="Breadcrumb">'}</code> so it is a labelled navigation landmark.</>,
-          <>Use an ordered list: each item is an <code>li</code>. Ancestors are links; the current record is plain text with <code>aria-current="page"</code>.</>,
-          <>Separators are CSS or <code>aria-hidden</code> icons and are never announced.</>,
-          <>The overflow is a disclosure button labelled “Show more breadcrumbs” with <code>aria-expanded</code> and <code>aria-controls</code>. It reveals a list of links, not <code>role="menu"</code>.</>,
-          <>Keyboard: Tab and Shift+Tab move through the links. Enter or Space opens the overflow; Escape closes it and returns focus to the button.</>,
-          <>The focus ring uses the Focus/Ring style (2 px gap and 2 px ring) on <code>:focus-visible</code>. Links are underlined so they do not depend on color alone.</>,
+          <>It renders <code>{'<nav aria-label="Breadcrumb"><ol>'}</code>. Ancestors are links in list items; the current record is plain text with <code>aria-current="page"</code>. Separators are decorative and never announced.</>,
+          <>Hidden parts (the current record in Compact, the middle ancestors in Full, the overflow button in Full) are removed from the accessibility tree, not just from view.</>,
+          <>The overflow is a disclosure button labelled “Show more breadcrumbs” with <code>aria-expanded</code> and <code>aria-controls</code>. It reveals a list of links, not <code>role="menu"</code>. Tab and Shift+Tab move through the links; Enter or Space opens the overflow; Escape closes it and returns focus to the button. A link choice or tabbing out also closes it.</>,
+          <>The focus ring uses <code>focus-visible:focus-ring</code> on each link and the button. Links are underlined, so they do not depend on color alone. Each link is at least 44 px wide and 40 px high.</>,
+          <>Not yet verified with a person: screen-reader output (VoiceOver, NVDA), forced colors, 200% text size, and real truncation at narrow widths.</>,
         ]} />
       </Section>
 
       <Section title="Open design questions">
         <Notes items={[
-          <>Hover: the intended hover color (<code>text-button/text/pressed</code>) is not yet drawn; Hover looks the same as Default in Figma.</>,
-          <>Arrow keys inside the overflow list are an open question.</>,
-          <>Not verified: landmark and list semantics, aria-current, the overflow keyboard behavior, focus return, and truncation at real widths.</>,
+          <>Hover: the intended hover color (<code>text-button/text/pressed</code>) is not drawn; Hover looks the same as Default in Figma, so it is not styled in code.</>,
+          <>The overflow list is not drawn in Figma. In code it borrows the <a className={link} href="#/menus/action-menu">Action Menu</a> surface (border, fill, shadow and width) and link rows of the same height. This needs the design owner’s review.</>,
+          <>Arrow keys inside the overflow list are an open question; today it is a list of links reached with Tab.</>,
+          <>Levels above 4 are not in Figma. In code the middle ancestors collapse into the overflow button.</>,
         ]} />
       </Section>
     </>

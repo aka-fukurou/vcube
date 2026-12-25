@@ -361,6 +361,8 @@ with sync_playwright() as p:
     navigation_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
     import avatar_checks
     avatar_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
+    import breadcrumb_checks
+    breadcrumb_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
     import docs_checks
     docs_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
 
