@@ -49,8 +49,19 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
 
     # ---- Look
     ancestor = page.locator(spec('full', '3') + ' a').first
-    css = ancestor.evaluate("(e) => { const s = getComputedStyle(e); return [s.textDecorationLine, s.minHeight, s.color]; }")
-    check('Breadcrumb: ancestors are underlined at rest and 40 px high', 'underline' in css[0] and css[1] == '40px', str(css))
+    look = lambda: ancestor.evaluate("(e) => { const s = getComputedStyle(e); return [s.textDecorationLine, s.color, s.minHeight, s.fontWeight]; }")
+    V = EXP['vcube-light']
+    page.mouse.move(0, 0); page.wait_for_timeout(150)
+    rest = look()
+    check('Breadcrumb: Default ancestors have no underline, the primary color, and are 40 px high', rest[0] == 'none' and to_hex(rest[1]) == V['--vc-text-button-text-default'] and rest[2] == '40px', str(rest))
+    check('Breadcrumb: at rest, links differ from the current record by weight as well as color', int(rest[3]) > int(page.locator(spec('full', '3') + ' [aria-current="page"]').evaluate("(e) => getComputedStyle(e).fontWeight")), str(rest))
+    ancestor.hover(); page.wait_for_timeout(200)
+    hov = look()
+    check('Breadcrumb: Hover underlines the link and keeps the primary color', hov[0] == 'underline' and hov[1] == rest[1], str(hov))
+    page.mouse.down(); page.wait_for_timeout(200)
+    prs = look()
+    page.mouse.move(0, 0); page.mouse.up(); page.wait_for_timeout(150)
+    check('Breadcrumb: Pressed is underlined in text-button/text/pressed', prs[0] == 'underline' and to_hex(prs[1]) == V['--vc-text-button-text-pressed'], str(prs))
     cur = page.locator(spec('full', '3') + ' [aria-current="page"]').evaluate("(e) => { const s = getComputedStyle(e); return [s.textDecorationLine, s.color]; }")
     check('Breadcrumb: the current record is not underlined', 'underline' not in cur[0], str(cur))
     for brand, app in COMBOS:
