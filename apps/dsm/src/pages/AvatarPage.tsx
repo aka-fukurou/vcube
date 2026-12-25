@@ -173,7 +173,7 @@ export function AvatarPage() {
         </Card>
       </Section>
 
-      <Section title="Avatar Button and account menu" intro="The account control in the global header. At least 44 × 44. Above 1024 px it shows the name and role; below, only the avatar. It opens an Action Menu surface with an identity header.">
+      <Section title="Avatar Button and account menu" intro={<>The account control in the global header. Its own page, <a className="rounded-small text-link underline underline-offset-2 focus-visible:focus-ring" href="#/buttons/avatar-button">Avatar Button</a>, has the states, tokens and contrast. At least 44 × 44. Above 1024 px it shows the name and role; below, only the avatar. It opens an Action Menu surface with an identity header.</>}>
         <Card><AccountMenuDemo /></Card>
         <Card className="flex flex-wrap items-center gap-6" data-testid="avatar-button-layouts">
           <AvatarButton name="Priya Raman" showName={false} expanded={false} />

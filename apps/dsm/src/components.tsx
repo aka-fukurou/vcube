@@ -305,6 +305,26 @@ export function TokenTable({ paths }: { paths: string[] }) {
 }
 
 /** A labeled checkbox for playground controls (the manual's own control, not the library Checkbox). */
+/** A two- or three-column facts table: property, value, and optionally a note. Cells take text or elements. */
+export function SpecTable({ head, rows, testId }: { head: string[]; rows: ReactNode[][]; testId?: string }) {
+  return (
+    <div className="relative overflow-x-auto rounded-container border border-subtle">
+      <table className="w-full min-w-[40rem] border-collapse text-left" data-testid={testId}>
+        <thead className="bg-surface-subtle"><tr>{head.map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="border-t border-subtle bg-surface align-top">
+              {r.map((c, j) => j === 0
+                ? <th key={j} scope="row" className="px-3 py-2 text-left type-heading-group">{c}</th>
+                : <td key={j} className="px-3 py-2 type-body-compact">{c}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
     <label className="flex items-center gap-2 type-label-control">
