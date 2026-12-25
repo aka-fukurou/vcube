@@ -16,14 +16,14 @@ import { IconButton } from '../IconButton/IconButton';
  *    last (the parent list) are never hidden. "auto" (the default) is Full from 768 px and Compact below it.
  *  - Levels 2, 3 and 4 in Figma are 1, 2 and 3 ancestors plus the current record. More ancestors collapse the
  *    same way: everything between the first and the last.
- *  - Ancestors are links styled as a Text Button (Medium, Label/Control underline, underlined at rest so they
- *    never rely on color alone). The current record truncates with an ellipsis. Separators are decorative.
+ *  - Ancestors are links with the Text Button (Medium) states: Default has no underline, Hover adds it, and
+ *    Pressed adds it in text-button/text/pressed. At rest they differ from the current record by weight as well
+ *    as color. The current record truncates with an ellipsis. Separators are decorative.
  *  - The overflow is a disclosure button (not a menu) that reveals a list of links. Escape closes it and
  *    returns focus to the button. The popup surface is not drawn in Figma; it borrows the Action Menu surface
  *    and sits under the trail, from its left edge, so it stays inside the viewport.
  *
- * Markup: <nav aria-label="Breadcrumb"><ol>…</ol></nav>. Hover looks the same as Default in Figma (the intended
- * hover color is an open question), so it is not styled; Pressed uses text-button/text/pressed.
+ * Markup: <nav aria-label="Breadcrumb"><ol>…</ol></nav>.
  */
 export interface BreadcrumbItem {
   label: string;
@@ -49,8 +49,9 @@ export interface BreadcrumbProps extends Omit<HTMLAttributes<HTMLElement>, 'chil
 
 const link =
   'inline-flex min-h-[max(var(--vc-button-size-medium-min-height),var(--vc-input-target-min-size))] min-w-11 items-center justify-center rounded-button px-1 ' +
-  'type-label-control-underline text-text-button select-none whitespace-nowrap ' +
-  'active:text-text-button-pressed focus-visible:focus-ring';
+  'type-label-control text-text-button select-none whitespace-nowrap transition-colors duration-100 ' +
+  'hover:type-label-control-underline ' +
+  'active:type-label-control-underline active:text-text-button-pressed focus-visible:focus-ring';
 const popupLink =
   'flex min-h-[max(var(--vc-select-option-min-height),var(--vc-input-target-min-size))] w-full items-center rounded-small px-3 py-1 no-underline select-none ' +
   'type-body-compact text-action-menu-item hover:bg-action-menu-item-hover ' +

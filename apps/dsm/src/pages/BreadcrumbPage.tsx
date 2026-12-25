@@ -51,7 +51,7 @@ export function BreadcrumbPage() {
     <>
       <PageHeader title="Breadcrumb" intro={<>The location trail on a record detail page. It shows which exchange and list a record belongs to and links back up. Mirrors the component set <FigmaLink node="958:2726">Components / Navigation → Breadcrumb</FigmaLink> and its documentation <FigmaLink node="1088:57125">Breadcrumbs component</FigmaLink>.</>} />
 
-      <Section title="Playground" intro="Change the layout, the number of levels and whether the current page shows. Tab through the links; in Compact with 4 levels, open the “…” button. Links go nowhere in this manual.">
+      <Section title="Playground" intro="Change the layout, the number of levels and whether the current page shows. Hover for the underline, press for the pressed color, and Tab through the links; in Compact with 4 levels, open the “…” button. Links go nowhere in this manual.">
         <Playground />
       </Section>
 
@@ -75,7 +75,7 @@ export function BreadcrumbPage() {
         <SpecTable
           head={['Part', 'What it is']}
           rows={[
-            ['1 Ancestor link', 'Underlined text button for the exchange and the parent list.'],
+            ['1 Ancestor link', 'A link that looks like a Text Button, for the exchange and the parent list.'],
             ['2 Separator', 'A chevron. Decorative and hidden from assistive technology.'],
             ['3 Current page', 'Quiet text, not a link, marked aria-current="page".'],
             ['4 Overflow', 'In Compact, a “…” icon button replaces the middle ancestors.'],
@@ -83,7 +83,7 @@ export function BreadcrumbPage() {
         />
       </Section>
 
-      <Section title="Variants and states" intro="Layout is Full or Compact; Levels is 2, 3 or 4 (items including the current page). Full is for Desktop and Tablet, Compact for Mobile.">
+      <Section title="Variants and states" intro={<>Layout is Full or Compact; Levels is 2, 3 or 4 (items including the current page). Full is for Desktop and Tablet, Compact for Mobile. The link states are the same as <a className={link} href="#/buttons/text-button">Text Button</a>.</>}>
         <SpecTable
           testId="breadcrumb-variants"
           head={['Layout', 'Levels', 'What shows']}
@@ -103,10 +103,10 @@ export function BreadcrumbPage() {
         <SpecTable
           head={['State', 'Notes']}
           rows={[
-            ['Default', 'Ancestors are underlined at rest, so they are not told apart from the current page by color alone.'],
-            ['Hover', 'Not styled. In Figma, Hover looks the same as Default; the intended hover color is an open question (below).'],
-            ['Pressed', 'Distinct from Default (text-button/text/pressed).'],
-            ['Focus visible', 'The focus ring is drawn on the ancestor link. Disabled is not used for ancestors.'],
+            ['Default', 'Primary color, no underline (text-button/text/default). The heavier Label/Control weight also sets links apart from the current page.'],
+            ['Hover', 'Primary color, underlined.'],
+            ['Pressed', 'Underlined, in text-button/text/pressed.'],
+            ['Focus visible', 'The focus ring is drawn on the ancestor link, with no underline. Disabled is not used for ancestors.'],
           ]}
         />
         <p className="type-body-compact max-w-[80ch] text-secondary">Light and Dark use the same semantic tokens, with no per-theme overrides.</p>
@@ -120,7 +120,7 @@ export function BreadcrumbPage() {
             ['Levels', '2 · 3 · 4. In code, 1 to 3 ancestors plus the current page; more collapse in Compact.'],
             ['Current page', 'Text, one line, truncates with an ellipsis and fills the remaining width.'],
             ['Show current page', 'Boolean, on by default.'],
-            ['Ancestors', 'Links styled as a Text Button (Medium, underlined).'],
+            ['Ancestors', 'Links with the Text Button (Medium) styles and states.'],
             ['Overflow', 'Icon Button “Show more breadcrumbs” (more_horiz).'],
             ['Row height', '40 px (Medium). Items never wrap.'],
             ['Item spacing', '4 px (space/1).'],
@@ -136,7 +136,7 @@ export function BreadcrumbPage() {
       <Section title="Tokens" intro="The token bindings in the Figma component set. They are tokens that already exist in code; Breadcrumb has no component tokens of its own.">
         <TokenTable paths={['text-button.text.default', 'text-button.text.pressed', 'color.text.secondary', 'space.1', 'button.radius', 'button.size.medium.min-height']} />
         <Card>
-          <p className="type-body-compact">The ancestor label uses the Label/Control underline text style, and the current page uses Body/Compact. The separator is chevron_right in color/text/secondary. The overflow list borrows the Action Menu surface tokens (see the open questions).</p>
+          <p className="type-body-compact">The ancestor label uses the Label/Control text style, and Label/Control underline on Hover and Pressed; the current page uses Body/Compact. The separator is chevron_right in color/text/secondary. The overflow list borrows the Action Menu surface tokens (see the open questions).</p>
         </Card>
       </Section>
 
@@ -160,14 +160,13 @@ export function BreadcrumbPage() {
           <>It renders <code>{'<nav aria-label="Breadcrumb"><ol>'}</code>. Ancestors are links in list items; the current record is plain text with <code>aria-current="page"</code>. Separators are decorative and never announced.</>,
           <>Hidden parts (the current record in Compact, the middle ancestors in Full, the overflow button in Full) are removed from the accessibility tree, not just from view.</>,
           <>The overflow is a disclosure button labelled “Show more breadcrumbs” with <code>aria-expanded</code> and <code>aria-controls</code>. It reveals a list of links, not <code>role="menu"</code>. Tab and Shift+Tab move through the links; Enter or Space opens the overflow; Escape closes it and returns focus to the button. A link choice or tabbing out also closes it.</>,
-          <>The focus ring uses <code>focus-visible:focus-ring</code> on each link and the button. Links are underlined, so they do not depend on color alone. Each link is at least 44 px wide and 40 px high.</>,
+          <>The focus ring uses <code>focus-visible:focus-ring</code> on each link and the button. Links are not underlined at rest: they differ from the current page by weight as well as color, and by their place in the trail. Each link is at least 44 px wide and 40 px high.</>,
           <>Not yet verified with a person: screen-reader output (VoiceOver, NVDA), forced colors, 200% text size, and real truncation at narrow widths.</>,
         ]} />
       </Section>
 
       <Section title="Open design questions">
         <Notes items={[
-          <>Hover: the intended hover color (<code>text-button/text/pressed</code>) is not drawn; Hover looks the same as Default in Figma, so it is not styled in code.</>,
           <>The overflow list is not drawn in Figma. In code it borrows the <a className={link} href="#/menus/action-menu">Action Menu</a> surface (border, fill, shadow and width) and link rows of the same height. This needs the design owner’s review.</>,
           <>Arrow keys inside the overflow list are an open question; today it is a list of links reached with Tab.</>,
           <>Levels above 4 are not in Figma. In code the middle ancestors collapse into the overflow button.</>,
