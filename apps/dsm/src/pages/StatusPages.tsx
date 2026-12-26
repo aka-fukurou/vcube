@@ -28,6 +28,7 @@ const COMPONENTS: Row[] = [
   { name: 'Data Table', figma: 'Components / Tables', node: '264:118', repo: 'packages/ui/src/components/DataTable', status: 'Figma has more', note: 'Semantic table, density rows, stacked items below 640 px of container width. Figma also has a Selection cell, Status, Link, Missing and Skeleton cell contents, and the Toolbar, Bulk action bar, Pagination and Message patterns; none are in code. Inline editing and sticky columns are not built either.' },
   { name: 'Left Navigation', figma: 'Components / Navigation', node: '749:11114', repo: 'packages/ui/src/components/LeftNavigation', status: 'In code', note: `Rail, Pages panel and mobile drawer; 96 px rail. ${tokenCount('left-nav.')} tokens.` },
   { name: 'Breadcrumb', figma: 'Components / Navigation', node: '958:2726', repo: 'packages/ui/src/components/Breadcrumb', status: 'In code', note: 'Full and Compact layouts, 2 to 4 levels, an overflow disclosure. It reuses existing Text Button, color and spacing tokens; no new tokens. The overflow list is not drawn in Figma.' },
+  { name: 'Side panel', figma: 'Components / Side panel', node: '1102:125', repo: 'packages/ui/src/components/SidePanel', status: 'In code', note: 'Small, Medium and Large, with header, content and actions regions and the Title and Body blocks. It reuses existing color and spacing tokens; no new tokens. The AI recommendation item on the same Figma page is not in code.' },
   { name: 'Avatar', figma: 'Components / Avatar', node: '840:45', repo: 'packages/ui/src/components/Avatar', status: 'In code', note: 'Avatar, Group, Identity, Avatar Button and Person cell. 8 semantic color/identity tokens and the Label/Control Large text style.' },
 ];
 
@@ -132,8 +133,8 @@ export function SyncStatusPage() {
           'Components / Buttons → Buttons: Button, Icon Button, Text Button.',
           'Components / Forms → Forms: Text Field, Select, Multi-select, Checkbox, Radio.',
           'Components / Menus → Menus.',
-          'Components / Cards, Tables, Avatar, Indicators and Navigation, and Patterns / Notifications → the groups of the same name. Patterns / Data Table (toolbar, bulk action bar, pagination, message) is not in code.',
-          'Not in code: Status chip, Delta indicator, Snackbar, Sheet, Side panel, AI recommendation item and Page Template. See the component index. The exploration pages are for review only and are not documented here.',
+          'Components / Cards, Tables, Avatar, Indicators, Navigation and Side panel, and Patterns / Notifications → the groups of the same name. Patterns / Data Table (toolbar, bulk action bar, pagination, message) is not in code.',
+          'Not in code: Status chip, Delta indicator, Snackbar, Sheet, AI recommendation item and Page Template. See the component index. The exploration pages are for review only and are not documented here.',
           'Components / Branding → Branding.',
         ]} />
       </Section>

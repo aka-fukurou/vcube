@@ -196,9 +196,9 @@ with sync_playwright() as p:
     page.set_viewport_size({'width': 1440, 'height': 900}); page.goto(BASE + '#/overview'); page.wait_for_timeout(300)
     nav = page.get_by_role('navigation', name='Manual')
     links = [a.locator('span').first.inner_text() for a in nav.locator('li a').all()]
-    check('sidebar links follow the documentation structure, then the Figma pages', links == ['Overview', 'Getting started', 'Component index', 'Guidelines', 'Accessibility', 'Figma sync status', 'Tokens', 'Colors', 'Typography', 'Spacing & shape', 'Density & Responsive', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Notification Button', 'Avatar Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'Action Menu', 'Logo Container', 'Card', 'Data Table', 'Avatar', 'Badge', 'Tooltip', 'Left Navigation', 'Breadcrumb', 'Tabs', 'Notification Center'], str(links))
+    check('sidebar links follow the documentation structure, then the Figma pages', links == ['Overview', 'Getting started', 'Component index', 'Guidelines', 'Accessibility', 'Figma sync status', 'Tokens', 'Colors', 'Typography', 'Spacing & shape', 'Density & Responsive', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Notification Button', 'Avatar Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'Action Menu', 'Logo Container', 'Card', 'Data Table', 'Avatar', 'Badge', 'Tooltip', 'Left Navigation', 'Breadcrumb', 'Tabs', 'Side panel', 'Notification Center'], str(links))
     heads = [e.text_content() for e in nav.locator('[data-nav-group]').all()]  # text_content: the label is uppercased by CSS
-    check('sidebar groups: Foundations, Buttons, Forms, Menus, Branding, Cards, Tables, Avatar, Indicators, Navigation, Patterns', heads == ['Foundations', 'Buttons', 'Forms', 'Menus', 'Branding', 'Cards', 'Tables', 'Avatar', 'Indicators', 'Navigation', 'Patterns'], str(heads))
+    check('sidebar groups: Foundations, Buttons, Forms, Menus, Branding, Cards, Tables, Avatar, Indicators, Navigation, Side panel, Patterns', heads == ['Foundations', 'Buttons', 'Forms', 'Menus', 'Branding', 'Cards', 'Tables', 'Avatar', 'Indicators', 'Navigation', 'Side panel', 'Patterns'], str(heads))
 
     # 8. Button: three types x three sizes from the same component
     page.goto(BASE + '#/buttons/button'); page.wait_for_timeout(400)
@@ -363,6 +363,8 @@ with sync_playwright() as p:
     avatar_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
     import breadcrumb_checks
     breadcrumb_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
+    import side_panel_checks
+    side_panel_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
     import docs_checks
     docs_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
 

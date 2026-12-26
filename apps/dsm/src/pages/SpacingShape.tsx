@@ -76,8 +76,8 @@ export function SpacingShape() {
           {[
             ['Level 0 · canvas', '', 'Page background'],
             ['Level 1 · surface + border/subtle', 'bg-surface border border-subtle', 'Cards, tables, panels. No shadow.'],
-            ['Level 2 · raised + shadow-overlay', 'bg-surface-raised border border-subtle shadow-overlay', 'Menus, popovers, side panel'],
-            ['Level 3 · raised + shadow-modal', 'bg-surface-raised shadow-modal', 'Dialogs above a scrim'],
+            ['Level 2 · raised + shadow-overlay', 'bg-surface-raised border border-subtle shadow-overlay', 'Menus, popovers'],
+            ['Level 3 · raised + shadow-modal', 'bg-surface-raised shadow-modal', 'Dialogs above a scrim. The Side panel uses the same shadow on surface/default.'],
           ].map(([name, cls, use]) => (
             <div key={name} className={`flex min-h-24 flex-col gap-1 rounded-container p-4 ${cls}`}>
               <span className="type-heading-group">{name}</span>
