@@ -42,6 +42,8 @@ export { Tooltip } from './components/Tooltip/Tooltip';
 export type { TooltipProps } from './components/Tooltip/Tooltip';
 export { Breadcrumb } from './components/Breadcrumb/Breadcrumb';
 export type { BreadcrumbProps, BreadcrumbItem, BreadcrumbLayout } from './components/Breadcrumb/Breadcrumb';
+export { SidePanel } from './components/SidePanel/SidePanel';
+export type { SidePanelProps, SidePanelSize, SidePanelCloseReason, SidePanelTitleProps } from './components/SidePanel/SidePanel';
 export { Tabs } from './components/Tabs/Tabs';
 export type { TabsProps, TabsListProps, TabProps, TabsPanelProps } from './components/Tabs/Tabs';
 export { NotificationButton, notificationButtonName } from './components/NotificationButton/NotificationButton';

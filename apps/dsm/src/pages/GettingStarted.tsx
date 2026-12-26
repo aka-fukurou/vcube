@@ -24,7 +24,7 @@ export function GettingStarted() {
           'Values change in Figma first. This manual and the code follow, and a checksum confirms they match.',
           'Use the Brand and Appearance controls in the top bar to see any page in all four themes, and the preview controls on Density & Responsive to see the three densities, before you review it.',
           'A page’s review label tells you whether its guidance is approved. Read the open items in its note before you design against it.',
-          'The Figma file has components with no component in code yet (for example Status chip, Snackbar, Side panel and Page Template). They are listed in the Figma-only table on the component index, with what the Figma file records about each.',
+          'The Figma file has components with no component in code yet (for example Status chip, Snackbar and Page Template). They are listed in the Figma-only table on the component index, with what the Figma file records about each.',
         ]} />
       </Section>
       <Section title="For developers" intro="The library is private and not published to any registry. Work from the repository.">
