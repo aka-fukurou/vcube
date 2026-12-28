@@ -65,7 +65,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     cur = page.locator(spec('full', '3') + ' [aria-current="page"]').evaluate("(e) => { const s = getComputedStyle(e); return [s.textDecorationLine, s.color]; }")
     check('Breadcrumb: the current record is not underlined', 'underline' not in cur[0], str(cur))
     for brand, app in COMBOS:
-        choose(page, {'vcube': 'VCube', 'custom': 'Custom'}[brand]); choose(page, {'light': 'Light', 'dark': 'Dark'}[app])
+        choose(page, {'vcube': 'VCube', 'custom': 'Custom'}[brand]); choose(page, {'light': 'Light', 'dark': 'Dark'}[app]); page.wait_for_timeout(200)  # links fade to the new color over 100 ms
         c = page.locator(spec('full', '3') + ' a').first.evaluate("(e) => getComputedStyle(e).color")
         t = page.locator(spec('full', '3') + ' [aria-current="page"]').evaluate("(e) => getComputedStyle(e).color")
         check(f'Breadcrumb {brand}-{app}: ancestor color is text-button/text/default and the current page is color/text/secondary',
