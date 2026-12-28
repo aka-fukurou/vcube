@@ -16,10 +16,10 @@ One token value synced, Figma first and then code (the Figma value was already i
 
 The design owner reported that the opening slide didn't look right. Figma: Move in, direction Left, ease out, 300 ms; closing is the same move in reverse.
 
-- **Cause found:** Tailwind's `ease-out` is much steeper than the standard curve, so the panel covered about 44% of the distance in the first 60 ms and seemed to pop into place. The slide also depended on CSS `@starting-style`; a browser without it shows no opening slide.
+- **Cause found:** Tailwind's `ease-out` is much steeper than the standard curve, so the panel covered about 44% of the distance in the first 60 ms and seemed to pop into place. The slide also depended on CSS `@starting-style`, which did not work here in Safari's engine: the panel was in its final position from the first frame.
 - **Fixed:** `styles.css` sets `--ease-out` and `--ease-in` to the standard curves. The panel closes with ease-in, the true reverse. The start position no longer uses `@starting-style`.
 - **Unchanged:** when the person prefers reduced motion, the panel appears at once.
-- **Checked** in Chromium at fixed points of the animation. Safari and Firefox were not tested.
+- **Checked** in Chromium at fixed points of the animation, and by hand in WebKitGTK 2.52 (Safari's engine, on Linux): the old version did not slide in, the new one does. The browser suite runs in Chromium only. Safari itself and Firefox were not tested.
 
 ### Snackbar component, 28 Dec 2026
 
