@@ -32,11 +32,15 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     check('Status chip: the icon is 16 × 16 and vertically centered', all(c['isize'] == '16x16' and c['cy'] < 0.6 for c in chips), str([(c['isize'], c['cy']) for c in chips]))
     check('Status chip: each tone has its own icon, the same in both appearances', len({c['mask'] for c in filled}) == 5 and [c['mask'] for c in filled] == [c['mask'] for c in minimal])
 
-    # Figma measures: "Critical" is 77 px wide Filled and 67 px Minimal
+    # Figma measures: "Critical" is 77 px wide Filled and 67 px Minimal. The headless browser used in CI rounds each
+    # letter to whole pixels (Minimal is 65 there, 66.4 in full Chromium), so the total may differ by up to 2 px, but
+    # everything around the word (padding, icon, gap) must be exact.
+    around = lambda: demo.evaluate("(e) => { const q = document.createRange(); q.selectNodeContents(e.lastChild); return Math.round((e.getBoundingClientRect().width - q.getBoundingClientRect().width) * 10) / 10; }")
     label = page.get_by_label('Label', exact=True)
-    label.fill('Critical'); page.wait_for_timeout(100); w1 = demo.bounding_box()
-    page.get_by_label('Appearance', exact=True).last.select_option('minimal'); page.wait_for_timeout(100); w2 = demo.bounding_box()
-    check('Status chip: "Critical" is 77 × 24 Filled and 67 × 20 Minimal, as in Figma', abs(w1['width'] - 77) <= 1 and w1['height'] == 24 and abs(w2['width'] - 67) <= 1 and w2['height'] == 20, f'{w1} {w2}')
+    label.fill('Critical'); page.wait_for_timeout(100); w1 = demo.bounding_box(); a1 = around()
+    page.get_by_label('Appearance', exact=True).last.select_option('minimal'); page.wait_for_timeout(100); w2 = demo.bounding_box(); a2 = around()
+    check('Status chip: "Critical" is 77 × 24 Filled and 67 × 20 Minimal, as in Figma', abs(w1['width'] - 77) <= 2 and w1['height'] == 24 and abs(w2['width'] - 67) <= 2 and w2['height'] == 20, f'{w1} {w2}')
+    check('Status chip: padding, icon and gap take exactly 36 px Filled and 20 px Minimal', [a1, a2] == [36, 20], str([a1, a2]))
     page.get_by_label('Appearance', exact=True).last.select_option('filled')
     page.get_by_label('Show icon', exact=True).click(); page.wait_for_timeout(100)
     check('Status chip: Show icon off removes the icon and its gap', demo.locator('span').count() == 0 and abs(demo.bounding_box()['width'] - 57) <= 1, str(demo.bounding_box()))
