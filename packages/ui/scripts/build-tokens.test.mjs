@@ -483,3 +483,16 @@ test('Delta indicator pairings meet WCAG contrast on every surface in all four c
   }
   assert.deepEqual(failures, []);
 });
+
+test('Snackbar pairings meet WCAG contrast in all four combinations', () => {
+  const failures = [];
+  const icons = ['neutral', 'info', 'success', 'warning', 'danger'].map((t) => [`color.status.${t}.icon`, 3]);
+  // The container border is separation only, so it is not measured.
+  for (const [fg, min] of [...icons, ['color.text.primary', 4.5], ['text-button.text.default', 4.5], ['icon-button.foreground.default', 3], ['button.focus.ring', 3]]) {
+    for (const c of COMBOS) {
+      const r = ratio(resolve(t, fg, c).value, resolve(t, 'color.surface.raised', c).value);
+      if (r < min) failures.push(`${c.brand}-${c.appearance}: ${fg} = ${r.toFixed(2)} < ${min}`);
+    }
+  }
+  assert.deepEqual(failures, []);
+});

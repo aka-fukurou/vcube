@@ -183,5 +183,5 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     check('Avatar Button and Breadcrumb pages: no page-level horizontal overflow at 320, 375 and 1440px', not over, str(over))
     go('components')
     idx = page.locator('[data-testid="component-index"]').inner_text()
-    check('Component index: Avatar Button, Breadcrumb, Delta indicator, Side panel and Status chip are in the library table', all(n in idx for n in ('Avatar Button', 'Breadcrumb', 'Delta indicator', 'Side panel', 'Status chip')))
+    check('Component index: Avatar Button, Breadcrumb, Delta indicator, Side panel, Snackbar and Status chip are in the library table', all(n in idx for n in ('Avatar Button', 'Breadcrumb', 'Delta indicator', 'Side panel', 'Snackbar', 'Status chip')))
     go('overview')

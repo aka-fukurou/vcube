@@ -31,6 +31,7 @@ export function AccessibilityPage() {
                 ['Tabs', 'Tab to the selected tab; Left and Right select at once; Home and End jump; Tab moves into the panel.'],
                 ['Tooltip', 'Shown on hover (after a short delay) and on keyboard focus; Escape hides it without moving focus; the pointer can move onto it (WCAG 1.4.13).'],
                 ['Notification Center', 'Tabs with Left and Right; Tab through the items; Escape closes. Below 768 px it is a modal sheet with the background inert and focus contained. New Critical tasks are announced politely while the panel is open.'],
+                ['Snackbar', 'Focus never moves to it on its own. Tab reaches the action and Close; Escape dismisses it, and focus returns to where it was. Announced politely.'],
                 ['Left Navigation', 'Route links with aria-current. Hide or show the Pages panel with a disclosure button. Below 768 px a modal drawer: focus lands on the current page, Tab stays inside, Escape closes and returns focus.'],
                 ['Data Table', 'The scroll region is focusable and labelled; sortable headers announce aria-sort and the change; the first column is a row header.'],
               ].map((r) => (

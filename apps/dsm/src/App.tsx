@@ -37,6 +37,7 @@ import { AvatarButtonPage } from './pages/AvatarButtonPage';
 import { BreadcrumbPage } from './pages/BreadcrumbPage';
 import { SidePanelPage } from './pages/SidePanelPage';
 import { DeltaIndicatorPage } from './pages/DeltaIndicatorPage';
+import { SnackbarPage } from './pages/SnackbarPage';
 import { StatusChipPage } from './pages/StatusChipPage';
 
 const PAGES: Record<string, () => JSX.Element> = {
@@ -76,6 +77,7 @@ const PAGES: Record<string, () => JSX.Element> = {
   'navigation/left-navigation': LeftNavigationPage,
   'navigation/tabs': TabsPage,
   'patterns/notifications': NotificationCenterPage,
+  'patterns/snackbar': SnackbarPage,
 };
 
 
