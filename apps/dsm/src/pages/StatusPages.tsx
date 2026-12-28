@@ -28,6 +28,7 @@ const COMPONENTS: Row[] = [
   { name: 'Data Table', figma: 'Components / Tables', node: '264:118', repo: 'packages/ui/src/components/DataTable', status: 'Figma has more', note: 'Semantic table, density rows, stacked items below 640 px of container width. Figma also has a Selection cell, Status, Link, Missing and Skeleton cell contents, and the Toolbar, Bulk action bar, Pagination and Message patterns; none are in code. Inline editing and sticky columns are not built either.' },
   { name: 'Left Navigation', figma: 'Components / Navigation', node: '749:11114', repo: 'packages/ui/src/components/LeftNavigation', status: 'In code', note: `Rail, Pages panel and mobile drawer; 96 px rail. ${tokenCount('left-nav.')} tokens.` },
   { name: 'Breadcrumb', figma: 'Components / Navigation', node: '958:2726', repo: 'packages/ui/src/components/Breadcrumb', status: 'In code', note: 'Full and Compact layouts, 2 to 4 levels, an overflow disclosure. It reuses existing Text Button, color and spacing tokens; no new tokens. The overflow list is not drawn in Figma.' },
+  { name: 'Delta indicator', figma: 'Components / Indicators', node: '1099:499', repo: 'packages/ui/src/components/DeltaIndicator', status: 'In code', note: 'Five pairs of change and meaning. Figma binds the arrow to dataviz/favorable and dataviz/unfavorable; code uses the color/status icon tokens they alias. No new tokens.' },
   { name: 'Status chip', figma: 'Components / Indicators', node: '1099:520', repo: 'packages/ui/src/components/StatusChip', status: 'In code', note: 'Filled and Minimal, in five tones, with one fixed icon per tone. It reuses the color/status tokens; no new tokens. The Severity indicator in Figma is an exploration and is not in code.' },
   { name: 'Side panel', figma: 'Components / Side panel', node: '1102:125', repo: 'packages/ui/src/components/SidePanel', status: 'In code', note: 'Small, Medium and Large, with header, content and actions regions and the Title and Body blocks. It reuses existing color and spacing tokens; no new tokens. The AI recommendation item on the same Figma page is not in code.' },
   { name: 'Avatar', figma: 'Components / Avatar', node: '840:45', repo: 'packages/ui/src/components/Avatar', status: 'In code', note: 'Avatar, Group, Identity, Avatar Button and Person cell. 8 semantic color/identity tokens and the Label/Control Large text style.' },
@@ -40,7 +41,7 @@ const DIFFS: [string, string, string, string][] = [
   ['Responsive / responsive/breakpoint/wide', '1440 in every mode', 'Not in code', '1440 px is the width at which the Page Template shows the Pages panel.'],
   ['Semantic / elevation/shadow/key and /ambient', 'Light #0F141C, Dark #000000 (raw hex)', 'Not in code', 'Raw hex in the semantic tier breaks the three-tier rule, so these need an alias in Figma first. Shadows are fixed values in the stylesheet.'],
   ['Data visualization / dataviz/series/1 to 5', 'Light and Dark ramps from the blue, teal, violet, magenta and neutral primitives', 'Not in code', 'A new collection of 12 variables for charts and the Delta indicator.'],
-  ['Data visualization / dataviz/axis-label, gridline, track, favorable, unfavorable', 'Aliases of semantic tokens', 'Not in code', 'The tier model has no rule yet for a variable that aliases a semantic token.'],
+  ['Data visualization / dataviz/axis-label, gridline, track, favorable, unfavorable', 'Aliases of semantic tokens', 'Not in code', 'The tier model has no rule yet for a variable that aliases a semantic token. Delta indicator uses the color/status icon tokens that favorable and unfavorable alias.'],
   ['Data visualization / dataviz/emphasis and de-emphasis', 'Raw hex in Dark (and in Light for de-emphasis)', 'Not in code', 'Raw hex breaks the three-tier rule.'],
 ];
 
@@ -135,7 +136,7 @@ export function SyncStatusPage() {
           'Components / Forms → Forms: Text Field, Select, Multi-select, Checkbox, Radio.',
           'Components / Menus → Menus.',
           'Components / Cards, Tables, Avatar, Indicators, Navigation and Side panel, and Patterns / Notifications → the groups of the same name. Patterns / Data Table (toolbar, bulk action bar, pagination, message) is not in code.',
-          'Not in code: Delta indicator, Snackbar, Sheet, AI recommendation item and Page Template. See the component index. The exploration pages are for review only and are not documented here.',
+          'Not in code: Snackbar, Sheet, AI recommendation item and Page Template. See the component index. The exploration pages are for review only and are not documented here.',
           'Components / Branding → Branding.',
         ]} />
       </Section>

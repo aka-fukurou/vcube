@@ -12,6 +12,18 @@ Nothing beyond foundations and one Button is approved to build. The next impleme
 
 One token value synced, Figma first and then code (the Figma value was already in place): `color/status/neutral/background`, Light `neutral/50` → `neutral/100`; Dark is unchanged (`neutral/950`). Parity: code is 452 / `0xce3da292`; Figma is 469 / `0x9206aab4` because of 17 variables that are not in code (listed on Figma sync status and in [figma-sync.md](figma-sync.md)). `npm test` 26/26 (contrast of the status pairings in all four themes), browser suite below. Needs the design owner's confirmation, like every provisional token value.
 
+### Delta indicator component, 28 Dec 2026
+
+`DeltaIndicator` is built in `@vcube/ui` from Figma `Delta indicator` (`1099:499`, documentation `1310:72871`). The design is approved and published in Figma; the build has not been reviewed.
+
+- **API:** `value`, `change` (`increase`, `decrease`, `no-change`), `meaning` (`favorable`, `unfavorable`; `no-change` is always `neutral`), `comparison`, `showMeaning` (default false), `showIcon` (default true).
+- **Different from Figma on purpose:** `change` and `meaning` have no default, because a wrong default would state something false about a metric. `comparison` has no default text; leaving it out hides it.
+- **No new tokens.** Figma binds the arrow to `dataviz/favorable` and `dataviz/unfavorable`. The Data visualization collection is not in code, and the tier rules do not cover it yet. Those two alias `color/status/success/icon` and `color/status/danger/icon`, so code uses these. When the collection is synced, switch the arrow to it.
+- **New icon files** `arrow-upward.svg`, `arrow-downward.svg` and `trending-flat.svg`, with paths taken from the icons in the Figma set.
+- **DSM page:** `#/indicators/delta-indicator`. Browser checks: `tools/verify/delta_indicator_checks.py`. A unit test covers contrast on three surfaces in the four themes.
+- **Not checked by a person:** screen readers (including how the minus sign is read), real forced colors, color-vision differences, 200% text size.
+- **Open:** a rise or fall that is neither good nor bad has no variant in Figma.
+
 ### Icons in forced-colors mode, 28 Dec 2026
 
 Icons disappeared in forced-colors mode (Windows contrast themes), because they were drawn as background colors and that mode replaces those. Found while building the Status chip.

@@ -472,3 +472,14 @@ test('Status chip pairings meet WCAG contrast in all four combinations and ignor
   }
   assert.deepEqual(failures, []);
 });
+
+test('Delta indicator pairings meet WCAG contrast on every surface in all four combinations', () => {
+  const failures = [];
+  for (const [fg, min] of [['color.status.success.icon', 3], ['color.status.danger.icon', 3], ['color.text.secondary', 4.5], ['color.text.primary', 4.5]]) {
+    for (const bg of ['color.surface.default', 'color.canvas.default', 'color.surface.subtle']) for (const c of COMBOS) {
+      const r = ratio(resolve(t, fg, c).value, resolve(t, bg, c).value);
+      if (r < min) failures.push(`${c.brand}-${c.appearance}: ${fg} on ${bg} = ${r.toFixed(2)} < ${min}`);
+    }
+  }
+  assert.deepEqual(failures, []);
+});
