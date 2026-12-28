@@ -455,3 +455,20 @@ test('Avatar utilities exist for every tint and the Large initials style is sync
   assert.equal(l.extensions.figmaTextStyle, 'Label/Control Large');
   assert.deepEqual([l.value.fontSize, l.value.lineHeight, l.value.fontWeight], ['{font.size.18}', '{font.line-height.24}', '{font.weight.500}']);
 });
+
+test('Status chip pairings meet WCAG contrast in all four combinations and ignore the brand', () => {
+  const failures = [];
+  for (const tone of ['neutral', 'info', 'success', 'warning', 'danger']) {
+    const icon = `color.status.${tone}.icon`, fill = `color.status.${tone}.background`;
+    // Glyph on its fill (Filled) and on the surfaces a Minimal chip can sit on; label on its fill.
+    const pairs = [[icon, fill, 3], ...['color.surface.default', 'color.canvas.default', 'color.surface.subtle'].map((bg) => [icon, bg, 3]), ['color.text.primary', fill, 4.5]];
+    for (const c of COMBOS) for (const [fg, bg, min] of pairs) {
+      const r = ratio(resolve(t, fg, c).value, resolve(t, bg, c).value);
+      if (r < min) failures.push(`${c.brand}-${c.appearance}: ${fg} on ${bg} = ${r.toFixed(2)} < ${min}`);
+    }
+    for (const appearance of ['light', 'dark']) for (const token of [icon, fill]) {
+      assert.equal(resolve(t, token, { brand: 'vcube', appearance }).value, resolve(t, token, { brand: 'custom', appearance }).value, `${token} differs by brand`);
+    }
+  }
+  assert.deepEqual(failures, []);
+});
