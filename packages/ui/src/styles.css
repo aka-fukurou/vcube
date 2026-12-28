@@ -11,6 +11,12 @@
 
 @source "./";
 
+/* Motion follows Figma, whose "ease out" is the standard curve. Tailwind's own ease-out covers most of the distance in the first few frames. */
+@theme {
+  --ease-in: cubic-bezier(0.42, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.58, 1);
+}
+
 /*
  * Fills a shape with the surrounding text color: masked icons, the radio dot, the checkbox dash.
  *

@@ -12,6 +12,15 @@ Nothing beyond foundations and one Button is approved to build. The next impleme
 
 One token value synced, Figma first and then code (the Figma value was already in place): `color/status/neutral/background`, Light `neutral/50` → `neutral/100`; Dark is unchanged (`neutral/950`). Parity: code is 452 / `0xce3da292`; Figma is 469 / `0x9206aab4` because of 17 variables that are not in code (listed on Figma sync status and in [figma-sync.md](figma-sync.md)). `npm test` 26/26 (contrast of the status pairings in all four themes), browser suite below. Needs the design owner's confirmation, like every provisional token value.
 
+### Side panel slide, 28 Dec 2026
+
+The design owner reported that the opening slide didn't look right. Figma: Move in, direction Left, ease out, 300 ms; closing is the same move in reverse.
+
+- **Cause found:** Tailwind's `ease-out` is much steeper than the standard curve, so the panel covered about 44% of the distance in the first 60 ms and seemed to pop into place. The slide also depended on CSS `@starting-style`; a browser without it shows no opening slide.
+- **Fixed:** `styles.css` sets `--ease-out` and `--ease-in` to the standard curves. The panel closes with ease-in, the true reverse. The start position no longer uses `@starting-style`.
+- **Unchanged:** when the person prefers reduced motion, the panel appears at once.
+- **Checked** in Chromium at fixed points of the animation. Safari and Firefox were not tested.
+
 ### Snackbar component, 28 Dec 2026
 
 `Snackbar`, `SnackbarProvider` and `useSnackbar` are built in `@vcube/ui` from Figma `Snackbar` (`1100:7694`, documentation `1150:45`). The design is approved and published in Figma; the build has not been reviewed.

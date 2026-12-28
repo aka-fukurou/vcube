@@ -126,8 +126,19 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
         if (e) out.push(Math.round(e.getBoundingClientRect().left)); performance.now() - t0 < 450 ? requestAnimationFrame(f) : res(out); }; f(); })""", P)
     tr = css(P, ['transition-duration', 'transition-property'])
     check('Side panel: it slides in from the right edge in 300 ms', max(xs) > 960 and xs[-1] == 960 and xs == sorted(xs, reverse=True) and '0.3s' in tr[0], f'{xs[:3]}…{xs[-1]} {tr}')
+    # Figma: Move in, Left, ease out, 300 ms; closing plays the same move in reverse. Read the panel at fixed points of the
+    # animation, so the result doesn't depend on the machine's speed. Standard ease-out is 68% of the way at half time.
+    AT = """(s) => { const e = document.querySelector(s), a = e.getAnimations()[0]; if (!a) return null; a.pause();
+        const at = (t) => { a.currentTime = t; return Math.round(e.getBoundingClientRect().left); }; const r = [at(0), at(75), at(150), at(225), at(299.9)]; a.play(); return r; }"""
+    page.keyboard.press('Escape'); closed()
+    ins = page.evaluate("([s, at]) => new Promise((res) => { document.querySelector('[data-testid=\"side-panel-open\"]').click(); requestAnimationFrame(() => res(eval(at)(s))); })", [P, AT]); page.wait_for_timeout(400)
+    page.keyboard.press('Escape'); outs = page.evaluate(AT, P); closed()
+    near = lambda got, want: bool(got) and all(abs(g - w) <= 3 for g, w in zip(got, want))
+    check('Side panel: it starts fully outside the right edge and moves left with a standard ease-out (Figma)', near(ins, [1440, 1259, 1111, 1005, 960]), str(ins))
+    check('Side panel: it closes with the same move in reverse', near(outs, ins[::-1]), f'{outs} {ins}')
+    page.locator('[data-testid="side-panel-open"]').click(); page.wait_for_timeout(400)
     over = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
-    page.keyboard.press('Escape'); page.wait_for_timeout(120)
+    page.keyboard.press('Escape'); page.wait_for_timeout(150)
     mid = page.evaluate("(s) => { const e = document.querySelector(s); return e ? [e.dataset.state, Math.round(e.getBoundingClientRect().left), e.closest('[data-vc-portal]').hasAttribute('inert')] : null; }", P)
     closed()
     check('Side panel: it slides out to the right and is inert while it does', bool(mid) and mid[0] == 'closing' and mid[1] > 960 and mid[2] and over <= 0, str(mid))

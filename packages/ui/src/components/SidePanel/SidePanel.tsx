@@ -5,6 +5,7 @@ import {
   useEffect,
   useId,
   useImperativeHandle,
+  useLayoutEffect,
   useRef,
   useState,
   type HTMLAttributes,
@@ -32,8 +33,9 @@ import { IconButton } from '../IconButton/IconButton';
  *
  * Behavior: a MODAL dialog with no scrim. The page stays visible, but it is inert and does not scroll. Tab stays
  * inside. Close and Escape close it; a click outside only does with `closeOnOutsideClick`. Focus moves to the
- * panel on open and back to the control that opened it on close. It slides in from the right and out again
- * (300ms, ease-out), or appears at once when the user prefers reduced motion. Show one panel at a time.
+ * panel on open and back to the control that opened it on close. It slides in from the right edge, moving right to
+ * left (300ms, ease-out), and closes with the same move in reverse (ease-in). It appears at once when the user
+ * prefers reduced motion. Show one panel at a time.
  */
 
 export type SidePanelSize = 'small' | 'medium' | 'large';
@@ -109,6 +111,14 @@ const SidePanelRoot = forwardRef<HTMLDivElement, SidePanelProps>(function SidePa
     const t = setTimeout(() => setMounted(false), reduced ? 0 : SLIDE_MS);
     return () => clearTimeout(t);
   }, [open]);
+
+  // The slide in: the panel is first placed outside the right edge, then moved. Reading its position in between makes the
+  // browser register the starting point, so the slide also works where CSS @starting-style doesn't.
+  const [entered, setEntered] = useState(false);
+  useLayoutEffect(() => {
+    if (open && mounted) panel.current?.getBoundingClientRect();
+    setEntered(open && mounted);
+  }, [open, mounted]);
 
   // Modal while open: the page is inert and doesn't scroll, and focus moves in, then back out.
   const active = open && mounted;
@@ -190,9 +200,9 @@ const SidePanelRoot = forwardRef<HTMLDivElement, SidePanelProps>(function SidePa
                 data-state={open ? 'open' : 'closing'}
                 className={cx(
                   'fixed inset-y-0 right-0 z-50 box-border flex w-full flex-col border-l border-subtle bg-surface text-primary shadow-modal outline-none',
-                  'transition-transform duration-300 ease-out starting:translate-x-full motion-reduce:transition-none',
+                  'transition-transform duration-300 motion-reduce:transition-none',
                   widths[size],
-                  open ? 'translate-x-0' : 'translate-x-full',
+                  open && entered ? 'translate-x-0 ease-out' : 'translate-x-full ease-in',
                   className,
                 )}
               >
