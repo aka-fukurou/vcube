@@ -12,6 +12,19 @@ Nothing beyond foundations and one Button is approved to build. The next impleme
 
 One token value synced, Figma first and then code (the Figma value was already in place): `color/status/neutral/background`, Light `neutral/50` → `neutral/100`; Dark is unchanged (`neutral/950`). Parity: code is 452 / `0xce3da292`; Figma is 469 / `0x9206aab4` because of 17 variables that are not in code (listed on Figma sync status and in [figma-sync.md](figma-sync.md)). `npm test` 26/26 (contrast of the status pairings in all four themes), browser suite below. Needs the design owner's confirmation, like every provisional token value.
 
+### Snackbar component, 28 Dec 2026
+
+`Snackbar`, `SnackbarProvider` and `useSnackbar` are built in `@vcube/ui` from Figma `Snackbar` (`1100:7694`, documentation `1150:45`). The design is approved and published in Figma; the build has not been reviewed.
+
+- **`Snackbar`** is the visual part: `message`, `tone`, `layout`, `width`, and `actionLabel` with `onAction` and `onClose`.
+- **`SnackbarProvider`** applies the documented rules: 6 s without an action (paused on hover and focus, at least 3 s left afterwards), no timer with an action, one message at a time, a queue of one with a 5 s cut-off, combining repeats, `onCommit`, Escape, and placement. Props: `container` (the content area to center on from 768 px) and `bottomOffset` (the height of a sticky bar).
+- **Different from Figma on purpose:** Close always comes with an action. Figma has a Show close property, but its documentation requires Close whenever there is an action.
+- **The app must call `dismiss()` on route changes** if the provider stays mounted, so the pending action is committed when the user leaves the page.
+- **No new tokens.** New icon files `info-round.svg`, `check-circle-round.svg`, `warning-round.svg` and `error-round.svg`, with paths taken from the Figma icons.
+- **DSM page:** `#/patterns/snackbar`, with a working demo. Browser checks: `tools/verify/snackbar_checks.py` (timing runs on a fake clock). A unit test covers contrast in the four themes.
+- **Not checked by a person:** screen readers, a real on-screen keyboard, real forced colors, 200% text size.
+- **Open:** enter and exit motion is not specified in Figma, so there is none; the keyboard shortcut that moves focus to the message is not chosen (`useSnackbar().focus()` is ready for it).
+
 ### Delta indicator component, 28 Dec 2026
 
 `DeltaIndicator` is built in `@vcube/ui` from Figma `Delta indicator` (`1099:499`, documentation `1310:72871`). The design is approved and published in Figma; the build has not been reviewed.
