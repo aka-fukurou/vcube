@@ -36,6 +36,7 @@ import { AvatarPage } from './pages/AvatarPage';
 import { AvatarButtonPage } from './pages/AvatarButtonPage';
 import { BreadcrumbPage } from './pages/BreadcrumbPage';
 import { SidePanelPage } from './pages/SidePanelPage';
+import { DeltaIndicatorPage } from './pages/DeltaIndicatorPage';
 import { StatusChipPage } from './pages/StatusChipPage';
 
 const PAGES: Record<string, () => JSX.Element> = {
@@ -69,6 +70,7 @@ const PAGES: Record<string, () => JSX.Element> = {
   'navigation/breadcrumb': BreadcrumbPage,
   'side-panel/side-panel': SidePanelPage,
   'indicators/badge': BadgePage,
+  'indicators/delta-indicator': DeltaIndicatorPage,
   'indicators/status-chip': StatusChipPage,
   'indicators/tooltip': TooltipPage,
   'navigation/left-navigation': LeftNavigationPage,

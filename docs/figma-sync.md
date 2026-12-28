@@ -50,7 +50,7 @@ A count and a hash cannot say what differs, so the comparison was repeated by na
 | `Responsive / responsive/breakpoint/wide` | `1440` in every mode | none |
 | `Semantic / elevation/shadow/key`, `elevation/shadow/ambient` | Light `#0F141C`, Dark `#000000` (raw hex) | none |
 | `Data visualization / dataviz/series/1` to `5` | Light and Dark ramps of blue, teal, violet, magenta, neutral | none |
-| `dataviz/axis-label`, `gridline`, `track`, `favorable`, `unfavorable` | aliases of semantic tokens | none |
+| `dataviz/axis-label`, `gridline`, `track`, `favorable`, `unfavorable` | aliases of semantic tokens | none (Delta indicator uses `color/status/success/icon` and `color/status/danger/icon`, which `favorable` and `unfavorable` alias) |
 | `dataviz/emphasis`, `dataviz/de-emphasis` | raw hex in Dark (de-emphasis also in Light) | none |
 
 - A new collection, **Data visualization** (Light, Dark; 12 variables), is in Figma only.
