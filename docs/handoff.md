@@ -12,6 +12,18 @@ Nothing beyond foundations and one Button is approved to build. The next impleme
 
 One token value synced, Figma first and then code (the Figma value was already in place): `color/status/neutral/background`, Light `neutral/50` → `neutral/100`; Dark is unchanged (`neutral/950`). Parity: code is 452 / `0xce3da292`; Figma is 469 / `0x9206aab4` because of 17 variables that are not in code (listed on Figma sync status and in [figma-sync.md](figma-sync.md)). `npm test` 26/26 (contrast of the status pairings in all four themes), browser suite below. Needs the design owner's confirmation, like every provisional token value.
 
+### Status chip component, 28 Dec 2026
+
+`StatusChip` is built in `@vcube/ui` from Figma `Status chip` (`1099:520`, documentation `1302:65487`). The design is approved and published in Figma; the build has not been reviewed.
+
+- **API:** `label` (required), `tone` (`neutral` default, `info`, `success`, `warning`, `danger`), `appearance` (`filled` default, `minimal`), `showIcon` (default true). These mirror the Figma properties. The icon is fixed per tone and can't be swapped.
+- **No new tokens.** It uses the existing `color/status/<tone>/background` and `/icon`, `color/text/primary`, `space/1`, `space/2` and `radius/large`.
+- **New icon files** `info.svg`, `check-circle.svg` and `warning.svg`, with paths taken from the icons in the Figma set. `schedule.svg` and `error.svg` were already in the library and have the same shapes.
+- **Two additions in code that Figma can't show:** Minimal lines up with plain text in a table cell, and the icon uses the system text color in forced-colors mode.
+- **DSM page:** `#/indicators/status-chip`. Browser checks: `tools/verify/status_chip_checks.py`. A unit test covers contrast for every tone in the four themes.
+- **Not checked by a person:** screen readers, real forced colors, color-vision differences, 200% text size.
+- **Open:** in Dark, a Filled Neutral chip placed directly on the page background has no visible container (same color); Severity is still a Figma exploration; the Data Table Status cell (`317:638`) stays a separate Figma component and is not in code.
+
 ### Side panel component, 26 Dec 2026
 
 The design owner asked for the Side panel to be built from Figma (component set `1102:125`, with Side panel / Title `1172:371` and Side panel / Body `1172:392`). It is in `@vcube/ui` as `SidePanel` (`packages/ui/src/components/SidePanel`), with `SidePanel.Title` and `SidePanel.Body`, and has a page at `#/side-panel/side-panel`. It follows Figma: Small 360, Medium 480 (default) and Large 640 px, full height, square corners, a 1 px left border, Elevation/Modal, no dimmed background; the header is fixed, only the content scrolls, the actions are pinned to the bottom, and Close is 40 × 40, 16 px from the top and right. It is a modal dialog named by its title: the page is inert, Tab stays inside, Escape and Close close it, and focus returns to the control that opened it. It slides in and out in 300 ms, or not at all with reduced motion. No new tokens; the three widths are plain sizes in Figma, not variables.
