@@ -111,9 +111,9 @@ export function SidePanelPage() {
         <SpecTable
           head={['State', 'Notes']}
           rows={[
-            ['Opening', 'Slides in from the right edge: 300 ms, ease-out. It appears at once when the person prefers reduced motion.'],
+            ['Opening', 'Slides in from the right edge of the viewport, moving right to left: 300 ms, ease-out. It appears at once when the person prefers reduced motion.'],
             ['Open', 'The page stays visible but can’t be used or scrolled.'],
-            ['Closing', 'Slides out to the right. The page is usable again straight away, and focus is back on the control that opened the panel.'],
+            ['Closing', 'Slides out to the right: the same move in reverse. The page is usable again straight away, and focus is back on the control that opened the panel.'],
           ]}
         />
       </Section>
