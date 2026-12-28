@@ -363,6 +363,8 @@ with sync_playwright() as p:
     avatar_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
     import breadcrumb_checks
     breadcrumb_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
+    import forced_colors_checks
+    forced_colors_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
     import status_chip_checks
     status_chip_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
     import side_panel_checks

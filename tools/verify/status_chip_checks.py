@@ -88,7 +88,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     if browser:
         ctx = browser.new_context(viewport={'width': 1200, 'height': 800}, forced_colors='active'); fc = ctx.new_page()
         fc.goto(BASE + '#/' + ROUTE); fc.wait_for_load_state('networkidle'); fc.wait_for_timeout(300)
-        f = fc.evaluate("""(sel) => [...document.querySelectorAll(sel)].map((e) => [getComputedStyle(e.querySelector('span')).backgroundColor, getComputedStyle(e).color, getComputedStyle(document.body).backgroundColor])""", SPEC)
+        f = fc.evaluate("""(sel) => [...document.querySelectorAll(sel)].map((e) => [getComputedStyle(e.querySelector('span'), '::before').borderTopColor, getComputedStyle(e).color, getComputedStyle(document.body).backgroundColor])""", SPEC)
         check('Status chip forced colors (emulated): the icon is drawn in the system text color, not hidden', len(f) == 10 and all(i == c and i != bg for i, c, bg in f), str(f[:1]))
         fc.locator('[data-testid="status-chip-specimens"]').screenshot(path=str(SHOTS / 'shot-status-chip-forced.png')); ctx.close()
 

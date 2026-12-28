@@ -74,7 +74,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
           {...rest}
         />
         <span aria-hidden className={indicator}>
-          <span className="hidden size-[var(--vc-radio-size-dot)] rounded-pill bg-current text-radio-dot group-has-[input:checked]:block group-has-[input:disabled]:text-radio-dot-disabled" />
+          <span className="hidden size-[var(--vc-radio-size-dot)] rounded-pill paint-current text-radio-dot group-has-[input:checked]:block group-has-[input:disabled]:text-radio-dot-disabled" />
         </span>
       </span>
       {label !== undefined || helperText ? (

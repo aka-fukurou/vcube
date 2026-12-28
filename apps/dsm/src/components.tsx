@@ -235,7 +235,7 @@ export function MaskIcon({ src, width, height, className }: { src: string; width
   return (
     <span
       aria-hidden
-      className={cx('inline-block shrink-0 bg-current', className)}
+      className={cx('inline-block shrink-0 paint-current', className)}
       style={{ width, height, maskImage: url, WebkitMaskImage: url, maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat', maskSize: '100% 100%', WebkitMaskSize: '100% 100%' }}
     />
   );
