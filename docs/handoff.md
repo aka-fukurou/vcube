@@ -12,6 +12,15 @@ Nothing beyond foundations and one Button is approved to build. The next impleme
 
 One token value synced, Figma first and then code (the Figma value was already in place): `color/status/neutral/background`, Light `neutral/50` → `neutral/100`; Dark is unchanged (`neutral/950`). Parity: code is 452 / `0xce3da292`; Figma is 469 / `0x9206aab4` because of 17 variables that are not in code (listed on Figma sync status and in [figma-sync.md](figma-sync.md)). `npm test` 26/26 (contrast of the status pairings in all four themes), browser suite below. Needs the design owner's confirmation, like every provisional token value.
 
+### Icons in forced-colors mode, 28 Dec 2026
+
+Icons disappeared in forced-colors mode (Windows contrast themes), because they were drawn as background colors and that mode replaces those. Found while building the Status chip.
+
+- **Fixed in one place:** the new utility `paint-current` (`packages/ui/src/styles.css`), used by `Glyph`, the Action Menu dots, the Radio dot, the Checkbox "mixed" dash and the DSM's own icons. Shapes take the system color of the text around them, including link and disabled text. Outside forced colors nothing changes.
+- **Checked** by `tools/verify/forced_colors_checks.py`: every shape on every DSM page, in a light and a dark palette, with Chromium's emulation.
+- **Not checked by a person:** real Windows contrast themes, and Firefox. Fills that show a state (for example a selected or expanded item) are also removed in this mode and were not reviewed.
+- **Seen, not fixed:** in this mode the Left Navigation rail does not show which item is current, and part of the "Powered by" logo is dark on a dark palette (it is an image). Both need a design decision.
+
 ### Status chip component, 28 Dec 2026
 
 `StatusChip` is built in `@vcube/ui` from Figma `Status chip` (`1099:520`, documentation `1302:65487`). The design is approved and published in Figma; the build has not been reviewed.

@@ -66,7 +66,7 @@ export const StatusChip = forwardRef<HTMLSpanElement, StatusChipProps>(function 
       )}
       {...rest}
     >
-      {showIcon ? <Glyph src={t.src} width={t.width} height={t.height} size={16} className={cx(t.icon, 'forced-colors:bg-[CanvasText]')} /> : null}
+      {showIcon ? <Glyph src={t.src} width={t.width} height={t.height} size={16} className={t.icon} /> : null}
       {label}
     </span>
   );

@@ -53,7 +53,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
         <input ref={setRef} type="checkbox" disabled={disabled} className="peer absolute inset-0 z-10 m-0 size-full cursor-pointer opacity-0" {...rest} />
         <span aria-hidden className={box}>
           <Glyph src={checkIcon} width={17.59} height={13.41} size={16} className={cx('hidden group-has-[input:checked:not(:indeterminate)]:inline-block', markColor)} />
-          <span className={cx('hidden h-0.5 w-2.5 rounded-pill bg-current group-has-[input:indeterminate]:block', markColor)} />
+          <span className={cx('hidden h-0.5 w-2.5 rounded-pill paint-current group-has-[input:indeterminate]:block', markColor)} />
         </span>
       </span>
       {label !== undefined || helperText ? (

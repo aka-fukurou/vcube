@@ -31,6 +31,7 @@ White-label design system for **VantageCube**, a B2B supply-chain exchange platf
 - **DSM:** a static HTML site (`npm run build` → `apps/dsm/dist/index.html`), published to GitHub Pages from `main` (docs/deploy.md). Responsive: sidebar from 1024px, a Menu button below; page titles are Title/Page Compact below 768px and Title/Page from 768px. It renders the same `@vcube/ui` components the dashboard will use, imported only from the public entry point `@vcube/ui`.
 - **Tailwind:** the default palette, font sizes, radii and shadows are removed. Style only with token-backed utilities. No hex values in components; an arbitrary value is only allowed as `var(--vc-…)`. Write class names as literal strings, because Tailwind can't see names built at runtime.
 - **Focus:** use `focus-visible:focus-ring` (an outline with an offset, which survives forced-colors mode). Every interactive element needs it.
+- **Icons:** use `Glyph`, or `paint-current` for other single-color shapes; never `bg-current`, which disappears in forced-colors mode.
 
 ## Working rules
 

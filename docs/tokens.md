@@ -101,5 +101,6 @@ The same trace is asserted in `packages/ui/scripts/build-tokens.test.mjs`. It's 
 
 - **Units:** type sizes, line heights and spacing are `rem` (14px = 0.875rem), so text enlargement works. Radius and borders stay `px`.
 - **Focus:** Figma draws focus with an effect style. Code uses `outline` with an offset, which survives Windows forced-colors mode.
+- **Icons and forced colors:** draw icons and other single-color shapes with `paint-current` (in `packages/ui/src/styles.css`), not `bg-current`. Forced-colors mode replaces background colors, so a `bg-current` shape disappears there.
 - **Tabular figures:** `type-data-*` utilities set `font-variant-numeric: tabular-nums`. In Figma it is set by hand on the Data text styles (Numbers → Monospace uppercase/lining), because the API can't set it.
 - **Font:** the `font/family/sans` value "Inter" becomes a stack with the bundled `Inter Variable` first.

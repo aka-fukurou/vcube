@@ -11,6 +11,26 @@
 
 @source "./";
 
+/*
+ * Fills a shape with the surrounding text color: masked icons, the radio dot, the checkbox dash.
+ *
+ * Forced-colors mode (Windows contrast themes) replaces every background color with the page color, which would
+ * hide the shape. It does keep borders and draws them in the forced text color, so there the shape is filled by a
+ * border that is taller than any icon and clipped to the shape. The result follows its context: button text, link
+ * text, disabled text or plain text.
+ */
+@utility paint-current {
+  background-color: currentColor;
+  @media (forced-colors: active) {
+    overflow: hidden;
+    &::before {
+      content: "";
+      display: block;
+      border-top: 100px solid;
+    }
+  }
+}
+
 @layer base {
   html {
     font-family: var(--vc-font-family-sans);

@@ -331,7 +331,7 @@ export const ActionMenu = forwardRef<HTMLButtonElement, ActionMenuProps>(functio
         {/* The Figma glyph file, drawn as a mask so it takes the token color (currentColor). */}
         <span
           aria-hidden
-          className="size-5 bg-current"
+          className="size-5 paint-current"
           style={{
             maskImage: `url("${ellipsisVertical}")`, // quoted: Vite may inline the file as a data URI that contains single quotes
             WebkitMaskImage: `url("${ellipsisVertical}")`,
