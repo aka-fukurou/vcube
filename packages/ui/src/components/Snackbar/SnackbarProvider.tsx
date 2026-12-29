@@ -6,7 +6,7 @@ import { useMediaQuery } from '../LeftNavigation/useMediaQuery';
 import { Snackbar, type SnackbarTone } from './Snackbar';
 
 /*
- * Shows Snackbars one at a time, with the timing and queue rules from the Figma documentation (1150:45, sections 6,
+ * Shows Snackbars one at a time, with the timing and queue rules from the Figma documentation (1418:52140, sections 6,
  * 7 and 10). Put one provider around the app and call useSnackbar().show() from event handlers.
  *
  *  - Without an action: goes away after 6 s. Hover or focus pauses it; it then stays at least 3 s more.

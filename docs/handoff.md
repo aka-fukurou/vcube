@@ -24,7 +24,7 @@ Decided by the design owner: the Snackbar slides in from the bottom of the viewp
 - **Margin:** `space/16` at every width, phones included. It moves up only when a sticky bar (`bottomOffset`) or the on-screen keyboard needs more room, and then stays 16 px above it.
 - **Repeats that combine** change the text without sliding in again.
 - **Checked** in Chromium by the browser suite, and by hand in WebKitGTK 2.52 (Safari's engine, on Linux).
-- **Figma is behind:** the Snackbar documentation (`1150:45`, section 06) still says 16 to 24 px from the bottom, and that motion is not specified.
+- **Figma updated,** 29 Dec 2026, text only: the Snackbar documentation (`1418:52140`, sections 06 and 07) now gives the 64 px margin and the slide. The documentation frame had been rebuilt in Figma with a new ID (it was `1150:45`), so the link on the Snackbar page was changed. Every other Figma link on the site was checked and still works.
 
 ### Side panel slide, 28 Dec 2026
 
@@ -37,7 +37,7 @@ The design owner reported that the opening slide didn't look right. Figma: Move 
 
 ### Snackbar component, 28 Dec 2026
 
-`Snackbar`, `SnackbarProvider` and `useSnackbar` are built in `@vcube/ui` from Figma `Snackbar` (`1100:7694`, documentation `1150:45`). The design is approved and published in Figma; the build has not been reviewed.
+`Snackbar`, `SnackbarProvider` and `useSnackbar` are built in `@vcube/ui` from Figma `Snackbar` (`1100:7694`, documentation `1418:52140`). The design is approved and published in Figma; the build has not been reviewed.
 
 - **`Snackbar`** is the visual part: `message`, `tone`, `layout`, `width`, and `actionLabel` with `onAction` and `onClose`.
 - **`SnackbarProvider`** applies the documented rules: 6 s without an action (paused on hover and focus, at least 3 s left afterwards), no timer with an action, one message at a time, a queue of one with a 5 s cut-off, combining repeats, `onCommit`, Escape, and placement. Props: `container` (the content area to center on from 768 px) and `bottomOffset` (the height of a sticky bar).
