@@ -12,6 +12,20 @@ Nothing beyond foundations and one Button is approved to build. The next impleme
 
 One token value synced, Figma first and then code (the Figma value was already in place): `color/status/neutral/background`, Light `neutral/50` → `neutral/100`; Dark is unchanged (`neutral/950`). Parity: code is 452 / `0xce3da292`; Figma is 469 / `0x9206aab4` because of 17 variables that are not in code (listed on Figma sync status and in [figma-sync.md](figma-sync.md)). `npm test` 26/26 (contrast of the status pairings in all four themes), browser suite below. Needs the design owner's confirmation, like every provisional token value.
 
+### Notifications section, 29 Dec 2026
+
+Decided by the design owner: in the DSM sidebar, the Notification Center and the Snackbar are now in a **Notifications** section, which replaces Patterns. The Notification Button stays under Buttons. The page addresses (`#/patterns/notifications`, `#/patterns/snackbar`) are unchanged, so existing links work. In Figma both are on the page "Patterns / Notifications", which is also unchanged. Patterns can return when Page Template is built.
+
+### Snackbar slide and margin, 29 Dec 2026
+
+Decided by the design owner: the Snackbar slides in from the bottom of the viewport and sits 64 px above its bottom edge.
+
+- **Motion:** 300 ms, ease-out, starting below the viewport. It leaves with the same move in reverse, and with reduced motion it appears and goes at once. The duration, the curve and the exit follow the Side panel; the design owner specified only the entry.
+- **Margin:** `space/16` at every width, phones included. It moves up only when a sticky bar (`bottomOffset`) or the on-screen keyboard needs more room, and then stays 16 px above it.
+- **Repeats that combine** change the text without sliding in again.
+- **Checked** in Chromium by the browser suite, and by hand in WebKitGTK 2.52 (Safari's engine, on Linux).
+- **Figma is behind:** the Snackbar documentation (`1150:45`, section 06) still says 16 to 24 px from the bottom, and that motion is not specified.
+
 ### Side panel slide, 28 Dec 2026
 
 The design owner reported that the opening slide didn't look right. Figma: Move in, direction Left, ease out, 300 ms; closing is the same move in reverse.
@@ -19,7 +33,7 @@ The design owner reported that the opening slide didn't look right. Figma: Move 
 - **Cause found:** Tailwind's `ease-out` is much steeper than the standard curve, so the panel covered about 44% of the distance in the first 60 ms and seemed to pop into place. The slide also depended on CSS `@starting-style`, which did not work here in Safari's engine: the panel was in its final position from the first frame.
 - **Fixed:** `styles.css` sets `--ease-out` and `--ease-in` to the standard curves. The panel closes with ease-in, the true reverse. The start position no longer uses `@starting-style`.
 - **Unchanged:** when the person prefers reduced motion, the panel appears at once.
-- **Checked** in Chromium at fixed points of the animation, and by hand in WebKitGTK 2.52 (Safari's engine, on Linux): the old version did not slide in, the new one does. The browser suite runs in Chromium only. Safari itself and Firefox were not tested.
+- **Checked** in Chromium at fixed points of the animation, and by hand in WebKitGTK 2.52 (Safari's engine, on Linux): the old version did not slide in, the new one does. The browser suite runs in Chromium only. The design owner confirmed on 28 Dec 2026 that it works in Safari. Firefox was not tested.
 
 ### Snackbar component, 28 Dec 2026
 
@@ -32,7 +46,7 @@ The design owner reported that the opening slide didn't look right. Figma: Move 
 - **No new tokens.** New icon files `info-round.svg`, `check-circle-round.svg`, `warning-round.svg` and `error-round.svg`, with paths taken from the Figma icons.
 - **DSM page:** `#/patterns/snackbar`, with a working demo. Browser checks: `tools/verify/snackbar_checks.py` (timing runs on a fake clock). A unit test covers contrast in the four themes.
 - **Not checked by a person:** screen readers, a real on-screen keyboard, real forced colors, 200% text size.
-- **Open:** enter and exit motion is not specified in Figma, so there is none; the keyboard shortcut that moves focus to the message is not chosen (`useSnackbar().focus()` is ready for it).
+- **Open:** the keyboard shortcut that moves focus to the message is not chosen (`useSnackbar().focus()` is ready for it).
 
 ### Delta indicator component, 28 Dec 2026
 

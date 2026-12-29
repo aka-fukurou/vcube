@@ -103,7 +103,7 @@ export function SnackbarPage() {
           <Playground />
         </Section>
 
-        <Section title="Try it on this page" intro="Messages appear at the bottom of the content area. Reset filter goes away after 6 seconds. The other two wait for you. Hide several widgets in a row to see them combine.">
+        <Section title="Try it on this page" intro="Messages slide up from the bottom of the viewport. Reset filter goes away after 6 seconds. The other two wait for you. Hide several widgets in a row to see them combine.">
           <LiveDemo sticky={sticky} setSticky={setSticky} />
         </Section>
 
@@ -152,9 +152,11 @@ export function SnackbarPage() {
               ['One at a time', 'A new action message replaces the current one and commits it.'],
               ['Queue', 'A message without an action waits behind an action message. One at most, the newest wins, and it is dropped if it would show after 5 seconds.'],
               ['Combine', 'Repeats of the same action become one message: “3 widgets hidden.”'],
-              ['From 768px', 'Bottom center of the content area, 24 px from the edge. It never covers the navigation rail.'],
-              ['Below 768px', 'The viewport width minus 32 px, 16 px from the edge, above the on-screen keyboard. Stacked where 328 px or less is left.'],
-              ['Sticky bars', 'Pass their height as bottomOffset, so the message never covers them or the focused control.'],
+              ['Motion', 'Slides up from below the bottom edge of the viewport: 300 ms, ease-out. It leaves with the same move in reverse. With reduced motion it appears and goes at once.'],
+              ['Bottom margin', '64 px to the bottom edge of the viewport, at every width.'],
+              ['From 768px', 'Centered on the content area, so it never covers the navigation rail.'],
+              ['Below 768px', 'The viewport width minus 32 px. Stacked where 328 px or less is left.'],
+              ['Sticky bars', 'Pass their height as bottomOffset. The message moves up only if the bar needs more than the 64 px, and then stays 16 px above it. The on-screen keyboard works the same way.'],
             ]}
           />
         </Section>
@@ -224,7 +226,7 @@ snackbar.dismiss(); // when the user leaves the page`}</Code>
 
         <Section title="Open design questions">
           <Notes items={[
-            <>Enter and exit motion is not specified in Figma, so the message appears and disappears at once.</>,
+            <>The 64 px margin and the slide were decided by the design owner on 29 Dec 2026. The Figma documentation still says 16 to 24 px and that motion is not specified, and needs updating.</>,
             <>Which keyboard shortcut moves focus to the message?</>,
           ]} />
         </Section>

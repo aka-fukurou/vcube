@@ -8,7 +8,7 @@ from header_controls import choose
 
 ROUTE = 'patterns/snackbar'
 TONES = ['neutral', 'info', 'success', 'warning', 'danger']
-LIVE = '[data-vc-part="snackbar-region"] [data-vc-component="snackbar"]'
+LIVE = '[data-vc-part="snackbar-region"] [data-vc-component="snackbar"][data-state="open"]'  # not one that is sliding out
 
 
 def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
@@ -59,6 +59,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     result = lambda: p.locator('[data-testid="snack-result"]').inner_text().replace('Last result: ', '')
     wait = lambda ms: (p.clock.run_for(ms), p.evaluate('() => 0'))
     away = lambda: p.mouse.move(700, 5)
+    settle = lambda: p.wait_for_timeout(450)  # the slide runs on real time, not on the fake clock
     region = p.evaluate("""() => { const r = document.querySelector('[data-vc-part=snackbar-region]'), s = r.querySelector('[role=status]'), a = r.querySelector('[role=alert]'); return [s.getAttribute('aria-atomic'), a.getAttribute('aria-atomic'), s.textContent + a.textContent, r.parentElement.parentElement === document.body]; }""")
     check('Snackbar: polite and assertive live regions are in the page before any message, under the body', region == ['true', 'true', '', True], str(region))
 
@@ -66,7 +67,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     check('Snackbar: shows in the polite region, and focus stays on the button', p.locator('[role=status] [data-vc-component="snackbar"]').count() == 1 and p.evaluate('document.activeElement.textContent') == 'Reset filter', str(text()))
     wait(5500); still = live.count(); wait(700)
     check('Snackbar: without an action it goes away after 6 seconds', still == 1 and live.count() == 0, f'{still} {live.count()}')
-    btn('Reset filter'); away(); wait(5000); live.hover(); wait(20000); held = live.count(); away(); wait(2700); mid = live.count(); wait(600)
+    btn('Reset filter'); away(); wait(5000); settle(); live.hover(); wait(20000); held = live.count(); away(); wait(2700); mid = live.count(); wait(600)
     check('Snackbar: hover pauses the timer, and at least 3 seconds are left afterwards', [held, mid, live.count()] == [1, 1, 0], str([held, mid, live.count()]))
 
     btn('Hide a widget'); away(); wait(60000)
@@ -89,13 +90,13 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     p.keyboard.press('Tab'); on_close = p.evaluate("document.activeElement.getAttribute('aria-label')"); p.keyboard.press('Enter'); p.wait_for_timeout(50); wait(20)
     check('Snackbar: Tab goes from the action to Close, and focus returns to where it was', on_close == 'Close' and live.count() == 0 and opener.evaluate('(e) => e === document.activeElement'), f"{on_close} {p.evaluate('document.activeElement.outerHTML.slice(0,80)')}")
 
-    btn('Create draft')
+    btn('Create draft'); settle()
     PLACE = """() => { const s = document.querySelector('[data-vc-part=snackbar-region] [data-vc-component=snackbar]').getBoundingClientRect(), a = document.querySelector('[data-testid=snack-variants]').getBoundingClientRect(); return [Math.round(Math.abs((s.left + s.right) - (a.left + a.right)) / 2), Math.round(innerHeight - s.bottom), s.width, Math.round(s.left)]; }"""
     c = p.evaluate(PLACE)
-    check('Snackbar: from 768px it is centered on the content area, not the viewport, 24px from the bottom, 360px wide', c[:3] == [0, 24, 360], str(c))
+    check('Snackbar: from 768px it is centered on the content area, not the viewport, 64px from the bottom, 360px wide', c[:3] == [0, 64, 360], str(c))
     p.screenshot(path=str(SHOTS / 'shot-snackbar-live-1440.png'))
     p.get_by_label('Leave room for a 56px sticky bar', exact=True).click(); p.wait_for_timeout(50)
-    check('Snackbar: bottomOffset lifts it above a sticky bar', p.evaluate(PLACE)[1] == 80, str(p.evaluate(PLACE)))
+    check('Snackbar: a 56px sticky bar lifts it to 72px, 16px above the bar', p.evaluate(PLACE)[1] == 72, str(p.evaluate(PLACE)))
     p.get_by_label('Leave room for a 56px sticky bar', exact=True).click()
     choose(p, 'Dark'); p.wait_for_timeout(200); wait(200)
     check('Snackbar: an open message follows a theme change', to_hex(look(LIVE, p)[0]['bg']) == EXP['vcube-dark']['--vc-color-surface-raised'], str(look(LIVE, p)[0]['bg']))
@@ -105,12 +106,39 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
 
     got = {}
     for w in (320, 360, 375, 700):
-        go(p, w, 740); btn('Create draft'); p.wait_for_timeout(50); x = look(LIVE, p)[0]; pl = p.evaluate(PLACE)
+        go(p, w, 740); btn('Create draft'); settle(); x = look(LIVE, p)[0]; pl = p.evaluate(PLACE)
         got[w] = [x['w'], pl[3], pl[1], x['layout'], p.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth')]
         p.screenshot(path=str(SHOTS / f'shot-snackbar-live-{w}.png'))
-    check('Snackbar: below 768px it fills the width minus 32px (560 at most), and stacks where 328px or less is left', got == {320: [288, 16, 16, 'stacked', True], 360: [328, 16, 16, 'stacked', True], 375: [343, 16, 16, 'inline', True], 700: [560, 70, 16, 'inline', True]}, str(got))
+    check('Snackbar: below 768px it fills the width minus 32px (560 at most), and stacks where 328px or less is left', got == {320: [288, 16, 64, 'stacked', True], 360: [328, 16, 64, 'stacked', True], 375: [343, 16, 64, 'inline', True], 700: [560, 70, 64, 'inline', True]}, str(got))
     check('Snackbar: no page errors while messages come and go', not errors, str(errors[:2]))
     ctx.close()
+
+    # The slide, on real time. Positions are read at fixed points of the animation; the wait for it has a limit.
+    MOVE = """async ([s, button]) => {
+        [...document.querySelectorAll('button')].find((b) => (b.getAttribute('aria-label') || b.textContent) === button && (button !== 'Close' || b.closest('[data-vc-part=snackbar-region]'))).click();
+        let e, a; const t0 = performance.now();
+        while (!a && performance.now() - t0 < 3000) { await new Promise((r) => requestAnimationFrame(r)); e = document.querySelector(s); a = e && e.getAnimations().find((x) => x.transitionProperty === 'translate'); }
+        if (!a) return null;
+        a.pause();
+        const r = [0, 150, 299.9].map((t) => { a.currentTime = t; return Math.round(innerHeight - e.getBoundingClientRect().top); });
+        a.play(); return [r, e.dataset.state, e.inert, a.effect.getTiming().duration]; }"""
+    ANY = '[data-vc-part="snackbar-region"] [data-vc-component="snackbar"]'
+    go()
+    i = page.evaluate(MOVE, [ANY, 'Create draft']); page.wait_for_timeout(400)
+    # 66px high and 64px from the edge: its top goes from 0 to 130px above the bottom edge. Ease-out is 68% of the way at half time.
+    near = lambda got, want: bool(got) and all(abs(g - w) <= 2 for g, w in zip(got[0], want))
+    check('Snackbar: it slides up from below the viewport to 64px from the edge in 300 ms, with ease-out', near(i, [0, 89, 130]) and i[1:] == ['open', False, 300], str(i))
+    o = page.evaluate(MOVE, [ANY, 'Close']); page.wait_for_timeout(450)
+    check('Snackbar: it leaves with the same move in reverse, can no longer be used, and is then removed', near(o, [130, 89, 0]) and o[1:] == ['closing', True, 300] and page.locator(ANY).count() == 0, str(o))
+    once = page.evaluate("""async (s) => { const b = [...document.querySelectorAll('main button')].find((x) => x.textContent === 'Hide a widget'); b.click(); await new Promise((r) => setTimeout(r, 500)); const first = document.querySelector(s); b.click(); await new Promise((r) => setTimeout(r, 60));
+        const now = document.querySelector(s); return [first === now, now.getAnimations().filter((x) => x.transitionProperty === 'translate').length, now.querySelector('[data-part=message]').textContent]; }""", ANY)
+    check('Snackbar: repeats that combine change the text without sliding in again', once == [True, 0, '2 widgets hidden.'], str(once))
+    rc = browser.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce'); q = rc.new_page(); go(q)
+    q.get_by_role('button', name='Create draft', exact=True).click(); q.wait_for_selector(ANY)
+    b = q.evaluate("(s) => Math.round(innerHeight - document.querySelector(s).getBoundingClientRect().bottom)", ANY)
+    q.locator(ANY).get_by_role('button', name='Close').click(); q.wait_for_timeout(80)
+    check('Snackbar: with reduced motion it appears in place and goes at once', b == 64 and q.locator(ANY).count() == 0, str(b))
+    rc.close()
 
     over = []
     for w in (320, 375, 1440):

@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { portalScopeAttributes, SCOPE_ATTRIBUTES } from '../../theme/portalScope';
+import { cx } from '../../utils/cx';
 import { useMediaQuery } from '../LeftNavigation/useMediaQuery';
 import { Snackbar, type SnackbarTone } from './Snackbar';
 
@@ -18,14 +19,22 @@ import { Snackbar, type SnackbarTone } from './Snackbar';
  *  - Announced politely (role=status), or at once with `urgent` (role=alert). Focus never moves on its own. If focus
  *    was inside when the message went away, it returns to where it was, unless onAction moved it.
  *
- * Placement: fixed to the bottom, centered on `container` (the content area), 24 px from the edge (16 px below 768 px)
- * plus `bottomOffset` for sticky bars, and above the on-screen keyboard. Below 768 px it fills the viewport minus 32 px;
+ * Motion: slides up from below the bottom edge of the viewport (300 ms, ease-out) and leaves with the same move in
+ * reverse (ease-in), like the Side panel. A message that replaces another slides in; repeats that combine only change the
+ * text. It appears and goes at once when the user prefers reduced motion.
+ *
+ * Placement: fixed, 64 px (space/16) above the bottom edge of the viewport at every width, centered on `container` (the
+ * content area). It moves up only when `bottomOffset` (a sticky bar) or the on-screen keyboard needs more room, and then
+ * stays 16 px above it. Below 768 px it fills the viewport minus 32 px;
  * where that leaves 328 px or less, action messages use the stacked layout. It renders under document.body with the
  * scope attributes of the place the provider sits in. While a modal has made the page inert, messages are inert too.
  */
 const DURATION_MS = 6000;
 const MIN_RESUME_MS = 3000;
 const QUEUE_LIMIT_MS = 5000;
+const SLIDE_MS = 300;
+/** Kept between the message and a sticky bar or the on-screen keyboard. */
+const CLEARANCE_PX = 16;
 
 interface SnackbarMessageBase {
   message: string;
@@ -70,14 +79,20 @@ export interface SnackbarProviderProps {
   children: ReactNode;
   /** The content area to center on from 768 px up, so the message never covers the navigation rail. Default: the viewport. */
   container?: RefObject<HTMLElement | null>;
-  /** Extra space below, in px: the height of a sticky action bar or bottom navigation. */
+  /** The height in px of a sticky action bar or bottom navigation. Bars up to 48 px already fit under the message. */
   bottomOffset?: number;
 }
 
 export function SnackbarProvider({ children, container, bottomOffset = 0 }: SnackbarProviderProps) {
   // The ref is the truth, so several calls in one event handler see each other; the state only draws it.
   const store = useRef<{ current: Entry | null; waiting: { entry: Entry; at: number } | null; nextId: number }>({ current: null, waiting: null, nextId: 1 });
-  const [current, setCurrent] = useState<Entry | null>(null);
+  // What is drawn. A message that has ended stays, inert, while it slides out.
+  const [shown, setShown] = useState<{ entry: Entry; leaving: boolean } | null>(null);
+  const current = shown && !shown.leaving ? shown.entry : null;
+  const draw = useCallback(() => {
+    const entry = store.current.current;
+    setShown((p) => (entry ? { entry, leaving: false } : p && { entry: p.entry, leaving: true }));
+  }, []);
   const region = useRef<HTMLDivElement>(null);
   const marker = useRef<HTMLSpanElement>(null);
   const returnTo = useRef<Element | null>(null);
@@ -100,8 +115,8 @@ export function SnackbarProvider({ children, container, bottomOffset = 0 }: Snac
       if (performance.now() - s.waiting.at <= QUEUE_LIMIT_MS) s.current = s.waiting.entry;
       s.waiting = null;
     }
-    setCurrent(s.current);
-  }, [forgetFocusUnlessInside]);
+    draw();
+  }, [draw, forgetFocusUnlessInside]);
 
   const show = useCallback((message: SnackbarMessage) => {
     const s = store.current;
@@ -112,6 +127,7 @@ export function SnackbarProvider({ children, container, bottomOffset = 0 }: Snac
       if (message.onCommit) entry.onCommits.push(message.onCommit);
       const old = s.current;
       if (old && message.combine && old.message.combine?.key === message.combine.key) {
+        entry.id = old.id; // the same message on screen, so it does not slide in again
         entry.count = old.count + 1;
         entry.onActions.unshift(...old.onActions);
         entry.onCommits.unshift(...old.onCommits);
@@ -127,11 +143,12 @@ export function SnackbarProvider({ children, container, bottomOffset = 0 }: Snac
       s.current = entry;
       s.waiting = null;
     }
-    setCurrent(s.current);
-  }, [forgetFocusUnlessInside]);
+    draw();
+  }, [draw, forgetFocusUnlessInside]);
 
   const dismiss = useCallback(() => { store.current.waiting = null; finish('ended'); }, [finish]);
   const focus = useCallback(() => {
+    if (!store.current.current) return false;
     const target = region.current?.querySelector<HTMLElement>('[data-part="action"]') ?? region.current?.querySelector<HTMLElement>('[data-vc-component="snackbar"]');
     target?.focus();
     return !!target;
@@ -143,6 +160,15 @@ export function SnackbarProvider({ children, container, bottomOffset = 0 }: Snac
     const s = store.current;
     return () => { const c = s.current; s.current = null; s.waiting = null; c?.onCommits.forEach((f) => f()); };
   }, []);
+
+  // Take the message away once it has slid out.
+  const leaving = shown?.leaving ?? false;
+  useEffect(() => {
+    if (!leaving) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const t = window.setTimeout(() => setShown((p) => (p?.leaving ? null : p)), reduced ? 0 : SLIDE_MS);
+    return () => window.clearTimeout(t);
+  }, [leaving]);
 
   // Escape ends the message, unless something else used the key or a modal has made the page inert.
   useEffect(() => {
@@ -156,21 +182,25 @@ export function SnackbarProvider({ children, container, bottomOffset = 0 }: Snac
     return () => document.removeEventListener('keydown', onKey);
   }, [current, finish]);
 
-  // The focused button went away with its message: put focus back, unless the app has already moved it.
+  // The focused button went away with its message, or is sliding out with it: put focus back, unless the app has moved it.
   useEffect(() => {
     const back = returnTo.current;
-    if (!back || region.current?.contains(document.activeElement)) return;
+    const at = document.activeElement;
+    const inside = region.current?.contains(at) ?? false;
+    if (!back || (inside && current)) return;
     returnTo.current = null;
-    if (document.activeElement === document.body && back instanceof HTMLElement && back.isConnected) back.focus();
+    if ((inside || at === document.body) && back instanceof HTMLElement && back.isConnected) back.focus();
   }, [current]);
 
-  const scope = useScope(marker, current !== null);
+  const scope = useScope(marker, shown !== null);
   const wide = useMediaQuery('(min-width: 768px)');
-  const place = usePlacement(wide ? container : undefined, current !== null);
-  const item = current ? (
-    <TimedSnackbar key={current.id} entry={current} fill={!wide} stacked={place.width - 32 <= 328} onEnd={finish} />
+  const place = usePlacement(wide ? container : undefined, shown !== null);
+  const needed = Math.max(bottomOffset, place.keyboard);
+  const gap = `max(var(--vc-space-16), ${needed > 0 ? needed + CLEARANCE_PX : 0}px)`;
+  const item = shown ? (
+    <TimedSnackbar key={shown.entry.id} entry={shown.entry} leaving={shown.leaving} gap={gap} fill={!wide} stacked={place.width - 32 <= 328} onEnd={finish} />
   ) : null;
-  const urgent = current?.message.urgent;
+  const urgent = shown?.entry.message.urgent;
 
   return (
     <Ctx.Provider value={api}>
@@ -181,8 +211,8 @@ export function SnackbarProvider({ children, container, bottomOffset = 0 }: Snac
           <div
             ref={region}
             data-vc-part="snackbar-region"
-            className="pointer-events-none fixed bottom-4 z-50 px-4 md:bottom-6"
-            style={{ left: place.left, right: place.right, marginBottom: bottomOffset + place.keyboard }}
+            className="pointer-events-none fixed z-50 px-4"
+            style={{ left: place.left, right: place.right, bottom: gap }}
             onFocus={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) returnTo.current = e.relatedTarget; }}
             onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) returnTo.current = null; }}
           >
@@ -198,9 +228,16 @@ export function SnackbarProvider({ children, container, bottomOffset = 0 }: Snac
 }
 
 /** One message. A new message is a new instance, so its timer starts fresh. */
-function TimedSnackbar({ entry, fill, stacked, onEnd }: { entry: Entry; fill: boolean; stacked: boolean; onEnd: (how: End) => void }) {
+function TimedSnackbar({ entry, leaving, gap, fill, stacked, onEnd }: { entry: Entry; leaving: boolean; gap: string; fill: boolean; stacked: boolean; onEnd: (how: End) => void }) {
   const { message, tone, action, width } = entry.message;
   const timed = !action;
+  // The slide in: placed below the viewport first, then moved. Reading its position in between makes the browser register
+  // the starting point (CSS @starting-style did not work for this in Safari's engine).
+  const box = useRef<HTMLDivElement>(null);
+  const [entered, setEntered] = useState(false);
+  useLayoutEffect(() => { box.current?.getBoundingClientRect(); setEntered(true); }, []);
+  const up = entered && !leaving;
+
   const timer = useRef({ id: 0, startedAt: 0, left: DURATION_MS });
   const held = useRef({ hover: false, focus: false });
 
@@ -232,7 +269,11 @@ function TimedSnackbar({ entry, fill, stacked, onEnd }: { entry: Entry; fill: bo
     message,
     tone,
     width: fill ? ('fill' as const) : width,
-    className: 'pointer-events-auto focus-visible:focus-ring',
+    ref: box,
+    'data-state': leaving ? 'closing' : 'open',
+    inert: leaving,
+    className: cx('pointer-events-auto transition-transform duration-300 focus-visible:focus-ring motion-reduce:transition-none', up ? 'ease-out' : 'ease-in'),
+    style: { translate: up ? '0 0' : `0 calc(100% + ${gap})` },
     tabIndex: -1,
     onPointerEnter: () => hold('hover', true),
     onPointerLeave: () => hold('hover', false),
