@@ -1,5 +1,5 @@
 {
-  "$description": "Tier 3. Colors alias semantic tokens (one documented exception: logo-container.backing.background aliases color.white). Sizes are raw px dimensions. Covers Button, Icon Button, Text Button, Action Menu, Logo Container and the form controls in Figma, plus Badge, Tooltip, Tabs and the Notification Button / Notification Center pattern.",
+  "$description": "Tier 3. Colors alias semantic tokens (one documented exception: logo-container.backing.background aliases color.white). Sizes are raw px dimensions. Covers Button, Icon Button, Text Button, Action Menu, Logo Container and the form controls in Figma, plus Badge, Tooltip, Tabs and the Notification Button / Notification Center pattern, and Stepper / Tracker (progress).",
   "$extensions": {
     "vcube": {
       "tier": "component",
@@ -927,6 +927,114 @@
           "$type": "color",
           "$value": "{color.text.secondary}"
         }
+      }
+    }
+  },
+  "progress": {
+    "indicator": {
+      "size": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "dot-size": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "completed": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.surface.selected}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.action.primary.background}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.action.primary.background}"
+        }
+      },
+      "current": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.action.primary.background}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.text.on-action}"
+        }
+      },
+      "upcoming": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.surface.default}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.border.default}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.text.secondary}"
+        }
+      },
+      "error": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.status.danger.emphasis}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.text.on-action}"
+        }
+      },
+      "skipped": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.border.default}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.status.neutral.icon}"
+        }
+      },
+      "cancelled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.surface.subtle}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.status.neutral.icon}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.status.neutral.icon}"
+        }
+      }
+    },
+    "connector": {
+      "thickness": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "filled": {
+        "$type": "color",
+        "$value": "{color.action.primary.background}"
+      },
+      "empty": {
+        "$type": "color",
+        "$value": "{color.border.default}"
+      }
+    },
+    "segment": {
+      "height": {
+        "$type": "dimension",
+        "$value": "4px"
       }
     }
   }
