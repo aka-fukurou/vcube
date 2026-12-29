@@ -11,8 +11,11 @@
 | UP-007 | Five file states: Waiting, Uploading, Processing, Uploaded, Failed. Cancel removes the row | Approved · Phase 2, 29 Dec 2026 |
 | UP-008 | Drag wording follows the pointer; layout follows the component's width | Approved · Phase 2, 29 Dec 2026 |
 | UP-009 | Not in v1: pause and resume, cropping, custom camera buttons, full preview, Data Import mapping | Approved · Phase 2, 29 Dec 2026 |
-| UP-010 | Visual direction D, Combined: drop zone from A when empty, button from B for small spaces and touch, joined list with a summary line from C once files are added | Proposed · Phase 3 |
-| UP-011 | Once files are added, the drop zone shrinks to a one-line "Add files" area joined to the list | Proposed · Phase 3 |
-| UP-012 | Container width under 480 px switches to the narrow layout. Needs a browser test | Proposed · Phase 3 |
-| UP-013 | Failed rows use an icon and text only, with no red border or fill | Proposed · Phase 3 |
-| UP-014 | Files that can't be used are flagged as soon as they are chosen, before anything uploads | Proposed · Phase 3 |
+| UP-010 | Visual direction D, Combined: drop zone from A when empty, button from B for small spaces and touch, joined list with a summary line from C once files are added | Approved · Phase 3, 29 Dec 2026 |
+| UP-011 | Once files are added, the drop zone shrinks to a one-line "Add files" area joined to the list | Approved · Phase 3, 29 Dec 2026 |
+| UP-012 | Container width under 480 px switches to the narrow layout. Needs a browser test | Approved · Phase 3, 29 Dec 2026 |
+| UP-013 | Failed rows use an icon and text only, with no red border or fill | Approved · Phase 3, 29 Dec 2026 |
+| UP-014 | Files that can't be used are flagged as soon as they are chosen, before anything uploads | Approved · Phase 3, 29 Dec 2026 |
+| UP-015 | File uploader variants are Appearance, Selection and Layout only. Drop zone and file states live on the nested parts | Proposed · Phase 4 |
+| UP-016 | File rows go in a slot, so consumers add, remove and reorder them without detaching | Proposed · Phase 4 |
+| UP-017 | Action buttons bind `input/target/icon-button` on the instance for 44 px touch targets. The published Icon Button is not changed | Proposed · Phase 4 |

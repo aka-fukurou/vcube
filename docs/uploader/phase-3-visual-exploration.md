@@ -1,6 +1,6 @@
 # File uploader, Phase 3: visual exploration
 
-29 Dec 2026. **Proposed, waiting for the design owner's approval.** Exploration only: no component, token, style or library change, and no code change.
+29 Dec 2026. **Approved 29 Dec 2026** (direction D). Exploration only: no component, token, style or library change, and no code change.
 
 ## Figma
 
