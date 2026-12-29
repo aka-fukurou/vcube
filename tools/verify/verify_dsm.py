@@ -198,7 +198,7 @@ with sync_playwright() as p:
     links = [a.locator('span').first.inner_text() for a in nav.locator('li a').all()]
     check('sidebar links follow the documentation structure, then the Figma pages', links == ['Overview', 'Getting started', 'Component index', 'Guidelines', 'Accessibility', 'Figma sync status', 'Tokens', 'Colors', 'Typography', 'Spacing & shape', 'Density & Responsive', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Notification Button', 'Avatar Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'Action Menu', 'Logo Container', 'Card', 'Data Table', 'Avatar', 'Badge', 'Delta indicator', 'Status chip', 'Tooltip', 'Left Navigation', 'Breadcrumb', 'Tabs', 'Side panel', 'Notification Center', 'Snackbar'], str(links))
     heads = [e.text_content() for e in nav.locator('[data-nav-group]').all()]  # text_content: the label is uppercased by CSS
-    check('sidebar groups: Foundations, Buttons, Forms, Menus, Branding, Cards, Tables, Avatar, Indicators, Navigation, Side panel, Patterns', heads == ['Foundations', 'Buttons', 'Forms', 'Menus', 'Branding', 'Cards', 'Tables', 'Avatar', 'Indicators', 'Navigation', 'Side panel', 'Patterns'], str(heads))
+    check('sidebar groups: Foundations, Buttons, Forms, Menus, Branding, Cards, Tables, Avatar, Indicators, Navigation, Side panel, Notifications', heads == ['Foundations', 'Buttons', 'Forms', 'Menus', 'Branding', 'Cards', 'Tables', 'Avatar', 'Indicators', 'Navigation', 'Side panel', 'Notifications'], str(heads))
 
     # 8. Button: three types x three sizes from the same component
     page.goto(BASE + '#/buttons/button'); page.wait_for_timeout(400)

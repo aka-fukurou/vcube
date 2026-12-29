@@ -12,6 +12,10 @@ Nothing beyond foundations and one Button is approved to build. The next impleme
 
 One token value synced, Figma first and then code (the Figma value was already in place): `color/status/neutral/background`, Light `neutral/50` → `neutral/100`; Dark is unchanged (`neutral/950`). Parity: code is 452 / `0xce3da292`; Figma is 469 / `0x9206aab4` because of 17 variables that are not in code (listed on Figma sync status and in [figma-sync.md](figma-sync.md)). `npm test` 26/26 (contrast of the status pairings in all four themes), browser suite below. Needs the design owner's confirmation, like every provisional token value.
 
+### Notifications section, 29 Dec 2026
+
+Decided by the design owner: in the DSM sidebar, the Notification Center and the Snackbar are now in a **Notifications** section, which replaces Patterns. The Notification Button stays under Buttons. The page addresses (`#/patterns/notifications`, `#/patterns/snackbar`) are unchanged, so existing links work. In Figma both are on the page "Patterns / Notifications", which is also unchanged. Patterns can return when Page Template is built.
+
 ### Snackbar slide and margin, 29 Dec 2026
 
 Decided by the design owner: the Snackbar slides in from the bottom of the viewport and sits 64 px above its bottom edge.
