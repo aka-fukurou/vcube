@@ -62,7 +62,7 @@ A count and a hash cannot say what differs, so the comparison was repeated by na
 
 ## Last sync
 
-**29 Dec 2026, Progress bar**, Figma → code, baseline `{"count":477,"fnv":"0x27c8166e"}`: Component 201 (+`progress-bar/height`, `progress-bar/track/background`, `progress-bar/fill/background`). Figma reads `{"count":494,"fnv":"0x8b1b57f0"}`; without the 17 Figma-only variables below it hashes to the code value. Nodes: Progress bar `1495:3688` on `Components / Indicators`; File uploader section `1497:6684` on `Components / Forms` (see [uploader/phase-4-figma-implementation.md](uploader/phase-4-figma-implementation.md)). Not published.
+**29 Dec 2026, Progress bar**, Figma → code, baseline `{"count":477,"fnv":"0x27c8166e"}`: Component 201 (+`progress-bar/height`, `progress-bar/track/background`, `progress-bar/fill/background`). Figma reads `{"count":494,"fnv":"0x8b1b57f0"}`; without the 17 Figma-only variables below it hashes to the code value. Nodes: Progress bar `1495:3688` on `Components / Indicators`; File uploader section `1497:6684` on `Components / Forms` (see [uploader/phase-4-figma-implementation.md](uploader/phase-4-figma-implementation.md)). Published 29 Dec 2026.
 
 Previous baseline:
 
