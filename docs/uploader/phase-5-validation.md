@@ -1,6 +1,6 @@
 # File uploader, Phase 5: validation
 
-29 Dec 2026. **Waiting for the design owner's review.** Checked in Figma only. There is no code yet, so keyboard, screen reader and drag behavior are **not** verified. This is not a WCAG conformance claim.
+29 Dec 2026. **Approved 29 Dec 2026**, with UP-018 and UP-019. The 720 px cap was applied to the Wide variants afterwards, so the 768, 1024 and 1440 test frames now stop at 720. Checked in Figma only. There is no code yet, so keyboard, screen reader and drag behavior are **not** verified. This is not a WCAG conformance claim.
 
 Test frames: page `_Exploration / File uploader`, section "Phase 5 · Validation" (`1505:61508`), in file `1OLnZ429JTxcZNLf3Ch1U9`.
 
@@ -66,7 +66,7 @@ Every button is at least 24 × 24 px (WCAG 2.5.8). On touch, icon buttons and fi
 
 - Browse or Add files is a real button backed by a file input. The drop zone is not a second tab stop.
 - The list is a list; each row's action names include the file name.
-- Failed rows prefix "Failed:" for screen readers (UP-019, proposed).
+- Failed rows prefix "Failed:" for screen readers (UP-019).
 - One polite live region announces the summary. Do not announce every percentage.
 - After Remove or Cancel, focus moves to the next row's action, else the previous, else the add button.
 - After Retry, focus stays on the row.
