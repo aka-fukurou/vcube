@@ -1,6 +1,6 @@
 # File uploader, Phase 2: research and architecture
 
-29 Dec 2026. **Proposed, waiting for the design owner's approval.** No Figma or code change.
+29 Dec 2026. **Approved 29 Dec 2026.** No Figma or code change.
 
 ## How far to trust this
 
