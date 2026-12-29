@@ -31,7 +31,7 @@ Pages (17 Dec 2026): Cover, Foundations, Components / Avatar, Components / Brand
 | Primitives | `VariableCollectionId:7:45` | Value (`7:0`) | 138 (matches code; includes the unused `color/magenta/*` ramp, kept on purpose as an alternative test brand) |
 | Brand | `VariableCollectionId:7:170` | VCube (`7:1`), Custom (`7:2`) | 11 |
 | Semantic | `VariableCollectionId:7:182` | Light (`7:3`), Dark (`7:4`) | 81 |
-| Component | `VariableCollectionId:7:259` | Value (`7:5`) | 198 |
+| Component | `VariableCollectionId:7:259` | Value (`7:5`) | 201 |
 
 Text styles (14 in code): Title/Page (Bold 36/47), Title/Page Compact (Semi Bold 24/32), Heading/Section, Heading/Group, Body/Reading, Body/Compact, Label/Control, Label/Control underline, Label/Status, Label/Status strong, Data/Value, Data/Value strong, Data/Metric, Meta/Default. Effect styles: Elevation/Overlay, Elevation/Modal, Focus/Ring.
 
@@ -39,7 +39,7 @@ Every variable carries web code syntax `var(--vc-…)`. Color primitives and the
 
 ## Drift since the last sync (17 Dec 2026)
 
-The Figma file is **not** in parity with the code: Figma holds 17 variables that are not in code. Rechecked on 29 Dec 2026: Figma reads `{"count":491,"fnv":"0xcff36c27"}`; code reads `{"count":474,"fnv":"0x2eec5dfd"}` (`npm run figma:checksum`). Figma without those 17 variables hashes to the code value, so the 474 code tokens match by name and value. The comparison below was first made on 17 Dec 2026.
+The Figma file is **not** in parity with the code: Figma holds 17 variables that are not in code. Rechecked on 29 Dec 2026, before the Progress bar sync: Figma read `{"count":491,"fnv":"0xcff36c27"}`; code read `{"count":474,"fnv":"0x2eec5dfd"}` (`npm run figma:checksum`). Figma without those 17 variables hashes to the code value, so the 474 code tokens match by name and value. The comparison below was first made on 17 Dec 2026.
 
 A count and a hash cannot say what differs, so the comparison was repeated by name: every Figma variable was serialized with the snippet in [Parity check](#parity-check), each line was hashed, and the sets were compared against the lines generated from `packages/ui/tokens/*.json`. Result on 17 Dec 2026, before the sync below: 451 of 469 variables matched by name and value; 1 changed; 17 existed only in Figma; none existed only in code. After the sync: 452 match, 17 only in Figma.
 
@@ -61,6 +61,10 @@ A count and a hash cannot say what differs, so the comparison was repeated by na
 - Nothing was changed in Figma or in the token files for this check. The full audit is in [audit-2026-12-17.md](audit-2026-12-17.md).
 
 ## Last sync
+
+**29 Dec 2026, Progress bar**, Figma → code, baseline `{"count":477,"fnv":"0x27c8166e"}`: Component 201 (+`progress-bar/height`, `progress-bar/track/background`, `progress-bar/fill/background`). Figma reads `{"count":494,"fnv":"0x8b1b57f0"}`; without the 17 Figma-only variables below it hashes to the code value. Nodes: Progress bar `1495:3688` on `Components / Indicators`; File uploader section `1497:6684` on `Components / Forms` (see [uploader/phase-4-figma-implementation.md](uploader/phase-4-figma-implementation.md)). Published 29 Dec 2026.
+
+Previous baseline:
 
 **29 Dec 2026, Stepper and Tracker**, Figma → code, baseline `{"count":474,"fnv":"0x2eec5dfd"}`: Component 198 (+22 `progress/*`; all colors alias semantic tokens, sizes are raw px). Nothing else changed. Nodes on `Components / Indicators`: Stepper `1445:8421`, Stepper/Step `1444:1713`, Tracker `1445:8897`, Tracker/Milestone `1444:2196`, Tracker/Detail row `1443:1529`, Progress/Indicator `1443:1519`, Connector `1443:1524`, Segment `1443:1528`; documentation `1454:2303`.
 
