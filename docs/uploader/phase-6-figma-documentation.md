@@ -1,6 +1,6 @@
 # File uploader, Phase 6: Figma documentation
 
-29 Dec 2026. **Waiting for the design owner's approval before publishing.** Nothing is published.
+29 Dec 2026. **Approved for publishing 29 Dec 2026.** See [phase-7-publishing.md](phase-7-publishing.md).
 
 [Documentation in Figma](https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=1511-6809): frame "Documentation / Standard / File uploader" (`1511:6809`) on `Components / Forms`, inside section `1497:6684`, above the components. It follows the framework used by the Stepper documentation (Card modules on a 1440 canvas).
 
