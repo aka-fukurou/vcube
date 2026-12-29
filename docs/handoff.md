@@ -8,6 +8,17 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### Stepper and Tracker, 29 Dec 2026
+
+`Stepper` and `Tracker` are built in `@vcube/ui` from Figma `Stepper` (`1445:8421`) and `Tracker` (`1445:8897`), documentation `1454:2303`. The design is approved and published in Figma; the build has not been reviewed.
+
+- **API:** `Stepper` takes `steps` (`id`, `label`, `state`, `description`, `error`), `label`, `layout` and an optional `onStepSelect`. `Tracker` takes `milestones` (also `reason`, `timestamp`, `chip`, `details`), `label` and `layout`. Both take `text` for translation.
+- **Different from Figma on purpose:** connectors, numbers, counts and segments are derived from the states, so there is nothing to update by hand. `layout="auto"` (default) follows the component's width: below 480 px Stepper is Summary and Tracker is Vertical; above that Horizontal if there is 90 px per item and six items or fewer, else Vertical.
+- **Tokens:** 22 new `progress/*` component tokens, verified equal to Figma (474 / `0x2eec5dfd`).
+- **DSM pages:** `#/indicators/stepper` and `#/indicators/tracker`. Browser checks: `tools/verify/progress_checks.py`. A unit test covers contrast in the four themes.
+- **Not checked by a person:** screen readers, real forced colors, color-vision differences, 200% text size, real touch devices.
+- **Open:** the transfer stage names; whether a failed order can resume and a cancelled one cannot (assumed); Vertical spacing borrows `density/layout/section-gap`; there is no built-in “Last updated” line.
+
 ### Token sync, 17 Dec 2026
 
 One token value synced, Figma first and then code (the Figma value was already in place): `color/status/neutral/background`, Light `neutral/50` → `neutral/100`; Dark is unchanged (`neutral/950`). Parity: code is 452 / `0xce3da292`; Figma is 469 / `0x9206aab4` because of 17 variables that are not in code (listed on Figma sync status and in [figma-sync.md](figma-sync.md)). `npm test` 26/26 (contrast of the status pairings in all four themes), browser suite below. Needs the design owner's confirmation, like every provisional token value.

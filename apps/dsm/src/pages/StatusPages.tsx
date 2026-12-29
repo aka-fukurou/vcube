@@ -31,6 +31,8 @@ const COMPONENTS: Row[] = [
   { name: 'Delta indicator', figma: 'Components / Indicators', node: '1099:499', repo: 'packages/ui/src/components/DeltaIndicator', status: 'In code', note: 'Five pairs of change and meaning. Figma binds the arrow to dataviz/favorable and dataviz/unfavorable; code uses the color/status icon tokens they alias. No new tokens.' },
   { name: 'Snackbar', figma: 'Patterns / Notifications', node: '1100:7694', repo: 'packages/ui/src/components/Snackbar', status: 'In code', note: 'Fifteen variants, plus a provider for the documented timing, queue and placement rules. Close always comes with an action (Show close can be turned off in Figma). No motion, because Figma does not specify it. No new tokens.' },
   { name: 'Status chip', figma: 'Components / Indicators', node: '1099:520', repo: 'packages/ui/src/components/StatusChip', status: 'In code', note: 'Filled and Minimal, in five tones, with one fixed icon per tone. It reuses the color/status tokens; no new tokens. The Severity indicator in Figma is an exploration and is not in code.' },
+  { name: 'Stepper', figma: 'Components / Indicators', node: '1445:8421', repo: 'packages/ui/src/components/Stepper', status: 'In code', note: 'Horizontal, Vertical and Summary, with an Auto layout in code. Connectors, numbers and counts are derived from the step states.' },
+  { name: 'Tracker', figma: 'Components / Indicators', node: '1445:8897', repo: 'packages/ui/src/components/Tracker', status: 'In code', note: 'The same layouts, plus timestamps, a status chip and expandable details. Read-only.' },
   { name: 'Side panel', figma: 'Components / Side panel', node: '1102:125', repo: 'packages/ui/src/components/SidePanel', status: 'In code', note: 'Small, Medium and Large, with header, content and actions regions and the Title and Body blocks. It reuses existing color and spacing tokens; no new tokens. The AI recommendation item on the same Figma page is not in code.' },
   { name: 'Avatar', figma: 'Components / Avatar', node: '840:45', repo: 'packages/ui/src/components/Avatar', status: 'In code', note: 'Avatar, Group, Identity, Avatar Button and Person cell. 8 semantic color/identity tokens and the Label/Control Large text style.' },
 ];
@@ -75,7 +77,7 @@ function ComponentTable({ rows }: { rows: Row[] }) {
 export function SyncStatusPage() {
   return (
     <>
-      <PageHeader title="Figma sync status" intro={<>What exists in the <a className="rounded-small text-link underline underline-offset-2 focus-visible:focus-ring" href="https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=3-107" target="_blank" rel="noreferrer">V2 Figma file</a> and where each piece stands in code, checked on 17 Dec 2026. Figma is the authority for values and component properties. Components that exist only in Figma are on the <a className="rounded-small text-link underline underline-offset-2 focus-visible:focus-ring" href="#/components/in-figma-not-in-code">component index</a>.</>} />
+      <PageHeader title="Figma sync status" intro={<>What exists in the <a className="rounded-small text-link underline underline-offset-2 focus-visible:focus-ring" href="https://www.figma.com/design/1OLnZ429JTxcZNLf3Ch1U9/VCube-Design-System?node-id=3-107" target="_blank" rel="noreferrer">V2 Figma file</a> and where each piece stands in code, checked on 17 Dec 2026, with Stepper and Tracker added on 29 Dec 2026. Figma is the authority for values and component properties. Components that exist only in Figma are on the <a className="rounded-small text-link underline underline-offset-2 focus-visible:focus-ring" href="#/components/in-figma-not-in-code">component index</a>.</>} />
       <Section title="Components">
         <ComponentTable rows={COMPONENTS} />
       </Section>
@@ -92,8 +94,9 @@ export function SyncStatusPage() {
                 ['2 Dec 2026, Notifications', '418', '0xbd67f886'],
                 ['7 Dec 2026, Left Navigation', '444', '0xc489bc32'],
                 ['7 Dec 2026, Avatar', '452', '0x76e8e538'],
-                ['17 Dec 2026, Light neutral status background (code baseline, last sync)', '452', '0xce3da292'],
-                ['17 Dec 2026, Figma file (17 variables not in code)', '469', '0x9206aab4'],
+                ['17 Dec 2026, Light neutral status background', '452', '0xce3da292'],
+                ['29 Dec 2026, Stepper and Tracker (code baseline, last sync)', '474', '0x2eec5dfd'],
+                ['29 Dec 2026, Figma file (17 variables not in code)', '491', '0xcff36c27'],
               ].map((r) => (
                 <tr key={r[0]} className="border-t border-subtle bg-surface">
                   <th scope="row" className="px-3 py-2 text-left type-heading-group">{r[0]}</th>
@@ -113,7 +116,7 @@ export function SyncStatusPage() {
           </ul>
         </Card>
       </Section>
-      <Section title="Differences since the last sync" intro="A named, per-variable comparison of the Figma file against the token files on 17 Dec 2026. 452 of 469 variables match by name and value; the other 17 exist only in Figma. Nothing exists only in code and no value differs. Token values change in Figma first, so the code is not changed to match until the design owner approves.">
+      <Section title="Differences since the last sync" intro="A per-variable comparison of the Figma file against the token files, rechecked on 29 Dec 2026. 474 of 491 variables match by name and value; the other 17 exist only in Figma. Nothing exists only in code and no value differs. Token values change in Figma first, so the code is not changed to match until the design owner approves.">
         <div className="relative overflow-x-auto rounded-container border border-subtle">
           <table className="w-full min-w-[52rem] border-collapse text-left">
             <thead className="bg-surface-subtle"><tr>{['Variable', 'Figma', 'Code', 'Note'].map((h) => <th key={h} scope="col" className="px-3 py-2 type-heading-group">{h}</th>)}</tr></thead>
