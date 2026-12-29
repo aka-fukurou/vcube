@@ -46,6 +46,8 @@ export { SnackbarProvider, useSnackbar } from './components/Snackbar/SnackbarPro
 export type { SnackbarProviderProps, SnackbarMessage, SnackbarApi } from './components/Snackbar/SnackbarProvider';
 export { Stepper } from './components/Stepper/Stepper';
 export type { StepperProps, Step, StepState, StepperLayout, StepperText } from './components/Stepper/Stepper';
+export { Tracker } from './components/Tracker/Tracker';
+export type { TrackerProps, Milestone, MilestoneState, MilestoneDetail, TrackerLayout, TrackerText } from './components/Tracker/Tracker';
 export { StatusChip } from './components/StatusChip/StatusChip';
 export type { StatusChipProps, StatusChipTone, StatusChipAppearance } from './components/StatusChip/StatusChip';
 export { Tooltip } from './components/Tooltip/Tooltip';

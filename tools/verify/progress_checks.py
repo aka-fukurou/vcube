@@ -1,4 +1,4 @@
-"""Browser checks for Stepper: layout choice, semantics, keyboard, derived connectors,
+"""Browser checks for Stepper and Tracker: layout choice, semantics, keyboard, expandable rows, derived connectors,
 target sizes, density, four themes, overflow and emulated forced colors.
 
 Called from verify_dsm.py. Screen-reader output is NOT covered.
@@ -43,16 +43,36 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     toggle.click(); page.wait_for_timeout(100)
     check('Stepper Summary: the toggle opens the full list', summary.locator('li').count() == 5 and summary.locator('button[aria-expanded="true"]', has_text='Hide steps').count() == 1)
 
+    go('tracker')
+    demo = page.locator('[data-testid="tracker-demo"]')
+    check('Tracker: Auto is Horizontal at 1440 px', demo.get_attribute('data-layout') == 'horizontal', demo.get_attribute('data-layout'))
+    check('Tracker: read-only, no buttons in Horizontal, and no numbers', demo.locator('button').count() == 0 and demo.locator('[data-vc-part="indicator"]').all_inner_texts() == [''] * 6)
+    page.get_by_label('Layout', exact=True).last.select_option('vertical'); page.wait_for_timeout(100)
+    row = demo.locator('button[aria-expanded]')
+    check('Tracker Vertical: only the stage with details expands, and the delayed one starts open', row.count() == 1 and row.get_attribute('aria-expanded') == 'true' and demo.locator('dl').is_visible())
+    row.focus(); page.keyboard.press('Enter'); page.wait_for_timeout(100)
+    check('Tracker Vertical: Enter closes the details', row.get_attribute('aria-expanded') == 'false' and not demo.locator('dl').is_visible())
+    page.keyboard.press('Space'); page.wait_for_timeout(100)
+    check('Tracker Vertical: Space opens them again', row.get_attribute('aria-expanded') == 'true' and demo.locator('dl').is_visible())
+
+    heights = page.evaluate("""() => ['compact', 'comfortable', 'spacious'].map((v) => { document.documentElement.setAttribute('data-vc-density', v);
+      return document.querySelector('[data-testid="tracker-demo"]').getBoundingClientRect().height; })""")
+    page.evaluate("document.documentElement.removeAttribute('data-vc-density')")
+    check('Tracker: density changes the Vertical height', heights[0] < heights[1] < heights[2], str(heights))
+
+    s = page.locator('[data-testid="tracker-summary"]').inner_text()
+    check('Tracker Summary: a failed stage is named and written', 'Stage 4 of 4' not in s and 'Failed: purity below specification' in s, s)
+
     for brand, app in COMBOS:
         set_theme(page, brand, app)
-        for route in ('stepper',):
+        for route in ('tracker', 'stepper'):
             go(route)
             set_theme(page, brand, app)
             check(f'{route} {brand}-{app}: every measured contrast pair passes', '✗' not in page.locator(f'[data-testid="{route}-contrast"]').inner_text())
             page.locator(f'[data-testid="{route}-states"]').screenshot(path=str(SHOTS / f'shot-{route}-{brand}-{app}.png'))
     choose(page, 'VCube'); choose(page, 'Light')
 
-    for route, narrow in (('stepper', 'summary'),):
+    for route, narrow in (('stepper', 'summary'), ('tracker', 'vertical')):
         over, layout = [], None
         for w in (320, 375, 768, 1440):
             go(route, w, 800)
