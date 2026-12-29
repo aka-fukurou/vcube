@@ -39,6 +39,7 @@ import { SidePanelPage } from './pages/SidePanelPage';
 import { DeltaIndicatorPage } from './pages/DeltaIndicatorPage';
 import { SnackbarPage } from './pages/SnackbarPage';
 import { StatusChipPage } from './pages/StatusChipPage';
+import { StepperPage } from './pages/StepperPage';
 
 const PAGES: Record<string, () => JSX.Element> = {
   overview: Overview,
@@ -73,6 +74,7 @@ const PAGES: Record<string, () => JSX.Element> = {
   'indicators/badge': BadgePage,
   'indicators/delta-indicator': DeltaIndicatorPage,
   'indicators/status-chip': StatusChipPage,
+  'indicators/stepper': StepperPage,
   'indicators/tooltip': TooltipPage,
   'navigation/left-navigation': LeftNavigationPage,
   'navigation/tabs': TabsPage,
