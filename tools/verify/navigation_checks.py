@@ -31,7 +31,7 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
         const items = [...r.querySelectorAll('[data-vc-component=left-nav-rail-item]')];
         const cur = r.querySelector('a[aria-current]');
         return { pages: n.dataset.pages, rail: box(r)[0], panel: box(p)[0], hidden: p.hidden,
-          item: box(items[0]), tab: box(items[0].querySelector('a')), curTab: box(cur), curLabel: cur.textContent, curAria: cur.getAttribute('aria-current'),
+          item: box(items[0]), tab: box(items[0].querySelector('a')), curTab: box(cur), curLeft: Math.round(cur.getBoundingClientRect().left - r.getBoundingClientRect().left), curCx: Math.round((() => { const g = document.createRange(); g.selectNodeContents(cur.children[1]); const b = g.getBoundingClientRect(); return b.left + b.width / 2 - r.getBoundingClientRect().left; })()), curLabel: cur.textContent, curAria: cur.getAttribute('aria-current'),
           railName: r.getAttribute('aria-label'), panelName: p.getAttribute('aria-label'),
           pageCur: [...p.querySelectorAll('a[aria-current]')].map((a) => [a.textContent, a.getAttribute('aria-current')]),
           names: items.map((i) => i.querySelector('a').getAttribute('aria-label') || i.querySelector('a').textContent),
@@ -39,7 +39,8 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
           last: items[items.length - 1].getBoundingClientRect().bottom, first: items[0].getBoundingClientRect().top, railTop: r.getBoundingClientRect().top, railBottom: r.getBoundingClientRect().bottom }; }""",
         {'nav': nav, 'rail': rail, 'panel': panel})
     check('Left Navigation 1440: rail 96 px + Pages panel 224 px, shown by default (Pages = Shown)', s['pages'] == 'shown' and s['rail'] == 96 and s['panel'] == 224 and not s['hidden'], str(s))
-    check('Left Navigation: Rail Item 96 × 64, tab 88 × 64; the current tab is 92 wide and reaches the rail edge', s['item'] == [96, 64] and s['tab'] == [88, 64] and s['curTab'] == [92, 64], str([s['item'], s['tab'], s['curTab']]))
+    check('Left Navigation: Rail Item 96 × 64, tab 88 × 64; the current tab spans the full 96 px and starts at the rail edge', s['item'] == [96, 64] and s['tab'] == [88, 64] and s['curTab'] == [96, 64] and s['curLeft'] == 0, str([s['item'], s['tab'], s['curTab']]))
+    check('Left Navigation: the selected label is centred in its white tab, on the same axis as the unselected labels (rail centre 48 px)', s['curCx'] == 48, str(s['curCx']))
     check('Left Navigation: landmarks "Main" and "External Exchange pages"; no tab, tablist or menu roles', s['railName'] == 'Main' and s['panelName'] == 'External Exchange pages' and s['roles'] == 0, str(s))
     check('Left Navigation: current page aria-current="page"; its destination in the rail aria-current="true"', s['pageCur'] == [['Orders', 'page']] and s['curLabel'] == 'External' and s['curAria'] == 'true', str([s['pageCur'], s['curAria']]))
     check('Left Navigation: shortened rail labels keep the full name (Internal → "Internal Exchange"); Settings pinned to the bottom, 40 px up',
