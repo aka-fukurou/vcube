@@ -38,6 +38,7 @@ import { BreadcrumbPage } from './pages/BreadcrumbPage';
 import { SidePanelPage } from './pages/SidePanelPage';
 import { DeltaIndicatorPage } from './pages/DeltaIndicatorPage';
 import { SnackbarPage } from './pages/SnackbarPage';
+import { ProgressBarPage } from './pages/ProgressBarPage';
 import { StatusChipPage } from './pages/StatusChipPage';
 import { StepperPage } from './pages/StepperPage';
 import { TrackerPage } from './pages/TrackerPage';
@@ -74,6 +75,7 @@ const PAGES: Record<string, () => JSX.Element> = {
   'side-panel/side-panel': SidePanelPage,
   'indicators/badge': BadgePage,
   'indicators/delta-indicator': DeltaIndicatorPage,
+  'indicators/progress-bar': ProgressBarPage,
   'indicators/status-chip': StatusChipPage,
   'indicators/stepper': StepperPage,
   'indicators/tooltip': TooltipPage,

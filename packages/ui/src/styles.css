@@ -37,6 +37,15 @@
   }
 }
 
+/* Progress bar, unknown duration: a 30% segment crosses the track. Its own width is 30%, so 334% of it clears the end. */
+@utility animate-progress-indeterminate {
+  animation: vc-progress-indeterminate 1.5s ease-in-out infinite;
+}
+@keyframes vc-progress-indeterminate {
+  from { translate: -100% 0; }
+  to { translate: 334% 0; }
+}
+
 @layer base {
   html {
     font-family: var(--vc-font-family-sans);
