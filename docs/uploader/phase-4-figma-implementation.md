@@ -1,6 +1,6 @@
 # File uploader, Phase 4: Figma implementation
 
-29 Dec 2026. **Waiting for the design owner's review.** Components exist in the V2 Figma file. Nothing is published, and there is no React component yet.
+29 Dec 2026. **Approved 29 Dec 2026.** Fixes made during validation are in [phase-5-validation.md](phase-5-validation.md). Components exist in the V2 Figma file. Nothing is published, and there is no React component yet.
 
 ## Figma
 

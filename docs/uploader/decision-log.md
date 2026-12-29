@@ -16,6 +16,8 @@
 | UP-012 | Container width under 480 px switches to the narrow layout. Needs a browser test | Approved · Phase 3, 29 Dec 2026 |
 | UP-013 | Failed rows use an icon and text only, with no red border or fill | Approved · Phase 3, 29 Dec 2026 |
 | UP-014 | Files that can't be used are flagged as soon as they are chosen, before anything uploads | Approved · Phase 3, 29 Dec 2026 |
-| UP-015 | File uploader variants are Appearance, Selection and Layout only. Drop zone and file states live on the nested parts | Proposed · Phase 4 |
-| UP-016 | File rows go in a slot, so consumers add, remove and reorder them without detaching | Proposed · Phase 4 |
-| UP-017 | Action buttons bind `input/target/icon-button` on the instance for 44 px touch targets. The published Icon Button is not changed | Proposed · Phase 4 |
+| UP-015 | File uploader variants are Appearance, Selection and Layout only. Drop zone and file states live on the nested parts | Approved · Phase 4, 29 Dec 2026 |
+| UP-016 | File rows go in a slot, so consumers add, remove and reorder them without detaching | Approved · Phase 4, 29 Dec 2026 |
+| UP-017 | Action buttons bind `input/target/icon-button` on the instance for 44 px touch targets. The published Icon Button is not changed | Approved · Phase 4, 29 Dec 2026 |
+| UP-018 | Cap the uploader at about 720 px wide. At 1440 px the row actions sit too far from the file name | Proposed · Phase 5 |
+| UP-019 | Failed rows show icon and message. Code adds "Failed:" for screen readers only, in place of a visible status word | Proposed · Phase 5 |
