@@ -19,6 +19,7 @@ PIXELS = [
     ['forms/radio', 'Radio dot', '[data-vc-component="radio"] .paint-current'],
     ['forms/checkbox', 'Checkbox mark', '[data-vc-component="checkbox"] .paint-current'],
     ['forms/select', 'Select chevron', '[data-vc-component="select"] .paint-current'],
+    ['indicators/stepper', 'Stepper check icon', '[data-vc-component="stepper"] [data-state="completed"] .paint-current'],
     ['indicators/status-chip', 'Status chip icon', '[data-vc-component="status-chip"] .paint-current'],
 ]
 

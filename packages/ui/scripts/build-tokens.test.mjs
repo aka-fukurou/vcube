@@ -105,7 +105,7 @@ test('component tokens: colors alias semantic tokens, sizes are raw px or densit
   }
   assert.deepEqual(aliasOfPrimitive, ['logo-container.backing.background']);
   assert.deepEqual([...COMPONENT_PRIMITIVE_ALIASES], ['logo-container.backing.background']);
-  assert.equal(t.component.size, 176);
+  assert.equal(t.component.size, 198);
 });
 
 test('a component color that aliases a primitive outside the exception list is rejected', () => {
@@ -492,6 +492,31 @@ test('Snackbar pairings meet WCAG contrast in all four combinations', () => {
     for (const c of COMBOS) {
       const r = ratio(resolve(t, fg, c).value, resolve(t, 'color.surface.raised', c).value);
       if (r < min) failures.push(`${c.brand}-${c.appearance}: ${fg} = ${r.toFixed(2)} < ${min}`);
+    }
+  }
+  assert.deepEqual(failures, []);
+});
+
+test('Stepper and Tracker pairings meet WCAG contrast in all four combinations', () => {
+  const surface = 'color.surface.default', hover = 'color.surface.subtle';
+  const pairs = [
+    ...['color.text.primary', 'color.text.secondary', 'color.status.danger.emphasis'].flatMap((fg) => [[fg, surface, 4.5], [fg, hover, 4.5]]),
+    ['progress.indicator.current.text', 'progress.indicator.current.background', 4.5],
+    ['progress.indicator.upcoming.text', 'progress.indicator.upcoming.background', 4.5],
+    ['progress.indicator.completed.icon', 'progress.indicator.completed.background', 3],
+    ['progress.indicator.error.icon', 'progress.indicator.error.background', 3],
+    ['progress.indicator.skipped.icon', 'progress.indicator.upcoming.background', 3],
+    ['progress.indicator.cancelled.icon', 'progress.indicator.cancelled.background', 3],
+    ...['progress.indicator.upcoming.border', 'progress.indicator.skipped.border', 'progress.connector.filled', 'progress.connector.empty', 'color.focus.ring'].flatMap((fg) => [[fg, surface, 3], [fg, hover, 3]]),
+  ];
+  const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const failures = [];
+  for (const combo of COMBOS) {
+    for (const [fg, bg, min] of pairs) {
+      const [a, b] = [fg, bg].map((p) => lum(resolve(t, p, combo).value)).sort((x, y) => y - x);
+      const ratio = (a + 0.05) / (b + 0.05);
+      if (ratio < min) failures.push(`${combo.brand}-${combo.appearance}: ${fg} on ${bg} = ${ratio.toFixed(2)}`);
     }
   }
   assert.deepEqual(failures, []);
