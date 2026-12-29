@@ -97,7 +97,7 @@ export function SnackbarPage() {
   return (
     <SnackbarProvider container={area} bottomOffset={sticky ? 56 : 0}>
       <div ref={area}>
-        <PageHeader title="Snackbar" intro={<>A brief message that confirms something the user just did and can offer one action, such as Undo. It does not block the page. Mirrors the component set <FigmaLink node="1100:7694">Patterns / Notifications → Snackbar</FigmaLink> and its documentation <FigmaLink node="1150:45">Standard / Snackbar</FigmaLink>.</>} />
+        <PageHeader title="Snackbar" intro={<>A brief message that confirms something the user just did and can offer one action, such as Undo. It does not block the page. Mirrors the component set <FigmaLink node="1100:7694">Patterns / Notifications → Snackbar</FigmaLink> and its documentation <FigmaLink node="1418:52140">Standard / Snackbar</FigmaLink>.</>} />
 
         <Section title="Playground" intro="The component on its own. The buttons in it do nothing here; the next section shows it working.">
           <Playground />
@@ -226,7 +226,6 @@ snackbar.dismiss(); // when the user leaves the page`}</Code>
 
         <Section title="Open design questions">
           <Notes items={[
-            <>The 64 px margin and the slide were decided by the design owner on 29 Dec 2026. The Figma documentation still says 16 to 24 px and that motion is not specified, and needs updating.</>,
             <>Which keyboard shortcut moves focus to the message?</>,
           ]} />
         </Section>
