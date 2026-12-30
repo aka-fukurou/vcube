@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import closeIcon from '../../assets/close.svg';
 import { portalScopeAttributes } from '../../theme/portalScope';
@@ -15,6 +15,8 @@ import { useMediaQuery } from './useMediaQuery';
  * (color/text/primary at 40 %). The rest of the page is inert and does not scroll; Tab stays inside.
  * Escape, the Close button, the scrim and following a link close it; focus returns to the Menu Button.
  * The current destination starts expanded. If the viewport grows to 768 px or more, the drawer closes.
+ * Motion, like the Side panel: slides in from the left (300ms, ease-out) over a fading scrim and leaves the same
+ * way (ease-in). With reduced motion it appears and goes at once.
  */
 
 export interface NavigationDrawerProps {
@@ -32,6 +34,7 @@ export interface NavigationDrawerProps {
 }
 
 const MOBILE_QUERY = '(max-width: 47.99rem)';
+const SLIDE_MS = 300;
 const FOCUSABLE = 'a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
 export function NavigationDrawer(props: NavigationDrawerProps) {
@@ -43,16 +46,38 @@ export function NavigationDrawer(props: NavigationDrawerProps) {
   const panel = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set(currentDestinationId ? [currentDestinationId] : []));
   const visible = open && mobile;
+  const [mounted, setMounted] = useState(visible);
+  const [entered, setEntered] = useState(false);
+
+  // Each opening starts with the current destination expanded, before the drawer is first drawn.
+  if (visible && !mounted) {
+    setMounted(true);
+    setExpanded(new Set(currentDestinationId ? [currentDestinationId] : []));
+  }
+
+  // Stay mounted while the drawer slides out.
+  useEffect(() => {
+    if (visible || !mounted) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const t = setTimeout(() => setMounted(false), reduced ? 0 : SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [visible, mounted]);
+
+  // The slide in: place the drawer off the edge, read its position, then move it (as the Side panel does).
+  useLayoutEffect(() => {
+    if (visible && mounted) panel.current?.getBoundingClientRect();
+    setEntered(visible && mounted);
+  }, [visible, mounted]);
 
   const close = (returnFocus = true) => {
     onClose();
     if (returnFocus) requestAnimationFrame(() => returnFocusRef?.current?.focus());
   };
 
-  // Each time it opens, start with the current destination expanded.
+  // A new current destination while open expands it.
   useEffect(() => {
     if (open) setExpanded(new Set(currentDestinationId ? [currentDestinationId] : []));
-  }, [open, currentDestinationId]);
+  }, [currentDestinationId]);
 
   // Growing past the mobile range closes the drawer (the docked rail takes over).
   useEffect(() => {
@@ -69,7 +94,7 @@ export function NavigationDrawer(props: NavigationDrawerProps) {
     document.body.style.overflow = 'hidden';
     const raf = requestAnimationFrame(() => {
       const target = panel.current?.querySelector<HTMLElement>('[aria-current="page"]') ?? panel.current?.querySelector<HTMLElement>('[data-vc-component="left-nav-drawer-row"]');
-      target?.focus();
+      target?.focus({ preventScroll: true });
     });
     return () => {
       cancelAnimationFrame(raf);
@@ -117,9 +142,11 @@ export function NavigationDrawer(props: NavigationDrawerProps) {
     const isOpen = expanded.has(d.id);
     const listId = `${id}-${d.id}-pages`;
     return (
-      <li key={d.id} className="flex flex-col gap-1">
+      <li key={d.id}>
         <DrawerRow icon={d.icon} label={d.label} current={isCurrent} currentLabel={text.currentSection} expanded={isOpen} aria-controls={listId} onClick={() => toggle(d.id)} />
-        <ul id={listId} hidden={!isOpen} aria-label={text.pages(d.label)} className="m-0 flex list-none flex-col gap-1 p-0">
+        <div className="vc-ln-disclose" data-open={isOpen} inert={!isOpen}>
+          <div className="min-h-0 overflow-hidden">
+          <ul id={listId} aria-label={text.pages(d.label)} className="m-0 flex list-none flex-col gap-1 p-0 pt-1">
           {d.pages.map((p) => (
             <PageItem
               key={p.id}
@@ -131,7 +158,9 @@ export function NavigationDrawer(props: NavigationDrawerProps) {
               onClick={(e) => { onNavigate?.(e, { destinationId: d.id, pageId: p.id, href: p.href }); close(false); }}
             />
           ))}
-        </ul>
+          </ul>
+          </div>
+        </div>
       </li>
     );
   };
@@ -142,10 +171,14 @@ export function NavigationDrawer(props: NavigationDrawerProps) {
   return (
     <>
       <span ref={marker} hidden />
-      {visible
+      {mounted && mobile
         ? createPortal(
-            <div data-vc-portal="navigation-drawer" {...portalScopeAttributes(marker.current)}>
-              <div aria-hidden className="fixed inset-0 z-40 bg-[var(--vc-color-text-primary)] opacity-40" onClick={() => close()} />
+            <div data-vc-portal="navigation-drawer" inert={!visible} {...portalScopeAttributes(marker.current)}>
+              <div
+                aria-hidden
+                className={`fixed inset-0 z-40 bg-[var(--vc-color-text-primary)] transition-opacity duration-300 motion-reduce:transition-none ${entered ? 'opacity-40 ease-out' : 'opacity-0 ease-in'}`}
+                onClick={() => close()}
+              />
               <div
                 ref={panel}
                 id={id}
@@ -153,8 +186,9 @@ export function NavigationDrawer(props: NavigationDrawerProps) {
                 aria-modal="true"
                 aria-label={text.drawer}
                 data-vc-component="left-nav-drawer"
+                data-state={visible ? 'open' : 'closing'}
                 onKeyDown={onKeyDown}
-                className="fixed inset-y-0 left-0 z-50 flex w-80 max-w-full flex-col gap-1 overflow-y-auto rounded-r-large bg-surface px-2 pt-2 pb-3 shadow-modal"
+                className={`fixed inset-y-0 left-0 z-50 flex w-80 max-w-full flex-col gap-1 overflow-y-auto rounded-r-large bg-surface px-2 pt-2 pb-3 shadow-modal transition-transform duration-300 motion-reduce:transition-none ${entered ? 'translate-x-0 ease-out' : '-translate-x-full ease-in'}`}
               >
                 <div className="flex h-25 shrink-0 items-center gap-2">
                   <div className="flex min-w-0 flex-1 items-center">{logo}</div>

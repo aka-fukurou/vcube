@@ -1,0 +1,48 @@
+/*
+ * Left Navigation motion ("Responsive", approved 30 Dec 2026). Values are component-local until motion tokens
+ * are approved. Only the named properties move, so interrupted transitions reverse from where they are.
+ */
+[data-vc-component='left-navigation'] {
+  --ln-panel-in: 220ms;
+  --ln-panel-out: 180ms;
+  --ln-content-in: 120ms;
+  --ln-content-out: 80ms;
+  --ln-content-delay: 40ms;
+  --ln-tab: 160ms;
+  --ln-exit: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The Pages panel: one movement for its width, its gap and the workspace edge. */
+.vc-ln-clip { visibility: hidden; transition: width var(--ln-panel-out) var(--ln-exit), visibility 0s linear var(--ln-panel-out); }
+.vc-ln-clip[data-open='true'] { visibility: visible; transition: width var(--ln-panel-in) var(--ease-out), visibility 0s; }
+.vc-ln-content { opacity: 0; transition: opacity var(--ln-content-out) linear; }
+.vc-ln-clip[data-open='true'] .vc-ln-content { opacity: 1; transition: opacity var(--ln-content-in) var(--ease-out) var(--ln-content-delay); }
+
+/* The rail makes room for "Show pages" in step with the panel. */
+.vc-ln-row { transition: height var(--ln-panel-out) var(--ln-exit); }
+.vc-ln-toggle { visibility: hidden; opacity: 0; transition: opacity var(--ln-content-out) linear, visibility 0s linear var(--ln-content-out); }
+.vc-ln-toggle[data-open='true'] { visibility: visible; opacity: 1; transition: opacity var(--ln-content-in) var(--ease-out) var(--ln-content-delay), visibility 0s; }
+
+/* Another destination's pages fade in. */
+.vc-ln-appear { animation: vc-ln-appear var(--ln-content-in) var(--ease-out) backwards; }
+@keyframes vc-ln-appear { from { opacity: 0; } }
+
+/* The shared selection tab. While it is placed, the current item stops painting its own fill and joins. */
+.vc-ln-tab { visibility: hidden; }
+.vc-ln-tab[data-ln-animate] { transition: transform var(--ln-tab) var(--ease-out); }
+[data-ln-tab] [data-vc-component='left-nav-rail-item'][data-current] > a,
+[data-ln-tab] [data-vc-component='left-nav-page-item'][data-current] > a { background-color: transparent; }
+[data-ln-tab] [data-vc-component='left-nav-rail-item'] > span { display: none; }
+
+/* A window crossing 1024 px changes the layout; that is not something the person did, so nothing moves. */
+[data-vc-component='left-navigation'][data-ln-still] * { transition: none !important; }
+
+/* Page groups in the mobile drawer. */
+.vc-ln-disclose { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 180ms cubic-bezier(0.4, 0, 0.2, 1), opacity 80ms linear, visibility 0s linear 180ms; }
+.vc-ln-disclose[data-open='true'] { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows 180ms cubic-bezier(0.4, 0, 0.2, 1), opacity 120ms var(--ease-out), visibility 0s; }
+
+/* Reduced motion: nothing slides or resizes over time. Color changes stay. */
+@media (prefers-reduced-motion: reduce) {
+  [data-vc-component='left-navigation'] { --ln-panel-in: 0ms; --ln-panel-out: 0ms; --ln-content-in: 0ms; --ln-content-out: 0ms; --ln-content-delay: 0ms; --ln-tab: 0ms; }
+  .vc-ln-disclose, .vc-ln-disclose[data-open='true'] { transition: none; }
+}

@@ -47,7 +47,7 @@ export const RailItem = forwardRef<HTMLAnchorElement, RailItemProps>(function Ra
         aria-label={name && name !== label ? name : undefined}
         className={cx(
           'flex h-16 cursor-pointer flex-col items-center justify-center gap-1 no-underline select-none',
-          'transition-colors duration-100 focus-visible:focus-ring-inset focus-visible:outline-left-nav-rail-item',
+          'transition-colors duration-100 active:duration-0 focus-visible:focus-ring-inset focus-visible:outline-left-nav-rail-item',
           isCurrent
             ? 'w-24 rounded-l-large bg-left-nav-rail-item-current'
             : 'w-22 rounded-container hover:bg-left-nav-rail-item-hover active:bg-left-nav-rail-item-pressed',
@@ -55,10 +55,10 @@ export const RailItem = forwardRef<HTMLAnchorElement, RailItemProps>(function Ra
         )}
         {...rest}
       >
-        <span aria-hidden className={cx('inline-flex size-6 items-center justify-center', isCurrent ? 'icon-left-nav-rail-item-current' : 'icon-left-nav-rail-item')}>
+        <span aria-hidden className={cx('inline-flex size-6 items-center justify-center transition-colors duration-100', isCurrent ? 'icon-left-nav-rail-item-current' : 'icon-left-nav-rail-item')}>
           {icon}
         </span>
-        <span className={cx('max-w-full truncate px-1', isCurrent ? 'type-label-status-strong text-left-nav-rail-item-current' : 'type-label-status text-left-nav-rail-item')}>
+        <span className={cx('max-w-full truncate px-1 transition-colors duration-100', isCurrent ? 'type-label-status-strong text-left-nav-rail-item-current' : 'type-label-status text-left-nav-rail-item')}>
           {label}
         </span>
       </a>
@@ -73,7 +73,7 @@ export const RailItem = forwardRef<HTMLAnchorElement, RailItemProps>(function Ra
 });
 
 /** The rail background, cut with a 12 px quarter circle over the current-tab color. Decorative. */
-function InverseCorner({ edge }: { edge: 'top' | 'bottom' }) {
+export function InverseCorner({ edge }: { edge: 'top' | 'bottom' }) {
   return (
     <span
       aria-hidden
@@ -111,7 +111,7 @@ export const PageItem = forwardRef<HTMLAnchorElement, PageItemProps>(function Pa
         aria-current={current ? 'page' : undefined}
         className={cx(
           'flex min-h-[max(var(--vc-density-menu-item-min-height),var(--vc-input-target-min-size))] w-full cursor-pointer items-center gap-2 rounded-control px-3',
-          'py-[var(--vc-density-menu-item-padding-y)] no-underline transition-colors duration-100',
+          'py-[var(--vc-density-menu-item-padding-y)] no-underline transition-colors duration-100 active:duration-0',
           'focus-visible:focus-ring-inset focus-visible:outline-left-nav-panel-item',
           current
             ? 'type-heading-group text-left-nav-panel-item-current bg-left-nav-panel-item-current'
@@ -140,7 +140,7 @@ export const PageItem = forwardRef<HTMLAnchorElement, PageItemProps>(function Pa
 const drawerRow = (current: boolean) =>
   cx(
     'flex min-h-[max(var(--vc-size-48),var(--vc-input-target-min-size))] w-full cursor-pointer items-center gap-2 rounded-control px-3 text-left',
-    'no-underline transition-colors duration-100 focus-visible:focus-ring-inset focus-visible:outline-left-nav-panel-item',
+    'no-underline transition-colors duration-100 active:duration-0 focus-visible:focus-ring-inset focus-visible:outline-left-nav-panel-item',
     current
       ? 'type-heading-group text-left-nav-panel-item-current bg-left-nav-panel-item-current'
       : 'type-label-control text-left-nav-panel-item hover:bg-left-nav-panel-item-hover active:bg-left-nav-panel-item-pressed',
@@ -189,7 +189,7 @@ export const DrawerRow = forwardRef<HTMLAnchorElement | HTMLButtonElement, Drawe
         {label}
         {showCurrent ? <span className="sr-only">{currentLabel}</span> : null}
       </span>
-      <span aria-hidden className={cx('inline-flex size-6 shrink-0 items-center justify-center transition-transform duration-100 icon-left-nav-rail-item', expanded && 'rotate-90')}>
+      <span aria-hidden className={cx('inline-flex size-6 shrink-0 items-center justify-center transition-transform duration-180 motion-reduce:transition-none icon-left-nav-rail-item', expanded && 'rotate-90')}>
         <Glyph src={chevronRight} width={8} height={12} size={24} />
       </span>
     </button>
@@ -220,7 +220,7 @@ export const MenuButton = forwardRef<HTMLButtonElement, MenuButtonProps>(functio
       data-vc-component="left-nav-menu-button"
       className={cx(
         'inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-container icon-left-nav-rail-item',
-        'transition-colors duration-100 hover:bg-left-nav-rail-item-hover active:bg-left-nav-rail-item-pressed',
+        'transition-colors duration-100 active:duration-0 hover:bg-left-nav-rail-item-hover active:bg-left-nav-rail-item-pressed',
         'focus-visible:focus-ring-inset focus-visible:outline-left-nav-rail-item',
         className,
       )}
