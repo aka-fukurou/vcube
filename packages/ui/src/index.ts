@@ -42,6 +42,8 @@ export { DeltaIndicator } from './components/DeltaIndicator/DeltaIndicator';
 export type { DeltaIndicatorProps, DeltaChange, DeltaMeaning } from './components/DeltaIndicator/DeltaIndicator';
 export { FileItem } from './components/FileItem/FileItem';
 export type { FileItemProps, FileItemState, FileItemKind, FileItemLayout, FileItemText } from './components/FileItem/FileItem';
+export { FileUploader } from './components/FileUploader/FileUploader';
+export type { FileUploaderProps, FileUploaderFile, FileUploaderSelection, FileUploaderText } from './components/FileUploader/FileUploader';
 export { ProgressBar } from './components/ProgressBar/ProgressBar';
 export type { ProgressBarProps } from './components/ProgressBar/ProgressBar';
 export { Snackbar } from './components/Snackbar/Snackbar';
