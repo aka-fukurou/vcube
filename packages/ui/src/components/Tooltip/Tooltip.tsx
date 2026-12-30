@@ -143,7 +143,7 @@ export function Tooltip({ content, children, announce = 'none', delay = 500, dis
               onPointerEnter={() => { hovering.current.tip = true; clear(); }}
               onPointerLeave={() => { hovering.current.tip = false; maybeHide(); }}
               style={{ position: 'fixed', left: pos?.left ?? 0, top: pos?.top ?? 0, visibility: pos ? 'visible' : 'hidden' }}
-              className="z-50 max-w-60 rounded-small bg-tooltip px-2 py-1 type-body-compact text-tooltip forced-colors:border forced-colors:border-[CanvasText]"
+              className="z-50 max-w-60 [overflow-wrap:anywhere] rounded-small bg-tooltip px-2 py-1 type-body-compact text-tooltip forced-colors:border forced-colors:border-[CanvasText]"
             >
               {content}
             </div>,
