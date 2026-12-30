@@ -39,6 +39,6 @@ File `8kRuNpGe0edHYc5r4LuRVF`, new page `VCube uploader verification` (`10270:79
 
 ## Outstanding
 
-- `ProgressBar` is built in React (29 Dec 2026, not reviewed). Remaining React components (`FileUploader`, `FileItem`) and the browser and screen reader tests in [phase-5-validation.md](phase-5-validation.md).
+- `ProgressBar` and `FileItem` are built in React (29 and 30 Dec 2026, not reviewed). The remaining React component (`FileUploader`) and the browser and screen reader tests in [phase-5-validation.md](phase-5-validation.md).
 - Product answers: file types and limits, storage, deletion, virus scanning, server progress.
 - Review what changed in Left Navigation and Page Template.
