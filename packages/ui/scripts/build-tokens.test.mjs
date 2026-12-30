@@ -105,7 +105,7 @@ test('component tokens: colors alias semantic tokens, sizes are raw px or densit
   }
   assert.deepEqual(aliasOfPrimitive, ['logo-container.backing.background']);
   assert.deepEqual([...COMPONENT_PRIMITIVE_ALIASES], ['logo-container.backing.background']);
-  assert.equal(t.component.size, 198);
+  assert.equal(t.component.size, 201);
 });
 
 test('a component color that aliases a primitive outside the exception list is rejected', () => {

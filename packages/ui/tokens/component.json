@@ -1037,5 +1037,23 @@
         "$value": "4px"
       }
     }
+  },
+  "progress-bar": {
+    "height": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "track": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.surface.subtle}"
+      }
+    },
+    "fill": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.action.primary.background}"
+      }
+    }
   }
 }

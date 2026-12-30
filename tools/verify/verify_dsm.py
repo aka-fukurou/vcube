@@ -196,7 +196,7 @@ with sync_playwright() as p:
     page.set_viewport_size({'width': 1440, 'height': 900}); page.goto(BASE + '#/overview'); page.wait_for_timeout(300)
     nav = page.get_by_role('navigation', name='Manual')
     links = [a.locator('span').first.inner_text() for a in nav.locator('li a').all()]
-    check('sidebar links follow the documentation structure, then the Figma pages', links == ['Overview', 'Getting started', 'Component index', 'Guidelines', 'Accessibility', 'Figma sync status', 'Tokens', 'Colors', 'Typography', 'Spacing & shape', 'Density & Responsive', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Notification Button', 'Avatar Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'Action Menu', 'Logo Container', 'Card', 'Data Table', 'Avatar', 'Badge', 'Delta indicator', 'Status chip', 'Stepper', 'Tooltip', 'Tracker', 'Left Navigation', 'Breadcrumb', 'Tabs', 'Side panel', 'Notification Center', 'Snackbar'], str(links))
+    check('sidebar links follow the documentation structure, then the Figma pages', links == ['Overview', 'Getting started', 'Component index', 'Guidelines', 'Accessibility', 'Figma sync status', 'Tokens', 'Colors', 'Typography', 'Spacing & shape', 'Density & Responsive', 'Themes', 'Button', 'Icon Button', 'Text Button', 'Notification Button', 'Avatar Button', 'Text Field', 'Select', 'Multi-select', 'Checkbox', 'Radio', 'File item', 'Action Menu', 'Logo Container', 'Card', 'Data Table', 'Avatar', 'Badge', 'Delta indicator', 'Progress bar', 'Status chip', 'Stepper', 'Tooltip', 'Tracker', 'Left Navigation', 'Breadcrumb', 'Tabs', 'Side panel', 'Notification Center', 'Snackbar'], str(links))
     heads = [e.text_content() for e in nav.locator('[data-nav-group]').all()]  # text_content: the label is uppercased by CSS
     check('sidebar groups: Foundations, Buttons, Forms, Menus, Branding, Cards, Tables, Avatar, Indicators, Navigation, Side panel, Notifications', heads == ['Foundations', 'Buttons', 'Forms', 'Menus', 'Branding', 'Cards', 'Tables', 'Avatar', 'Indicators', 'Navigation', 'Side panel', 'Notifications'], str(heads))
 
@@ -373,6 +373,10 @@ with sync_playwright() as p:
     status_chip_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
     import progress_checks
     progress_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
+    import progress_bar_checks
+    progress_bar_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
+    import file_item_checks
+    file_item_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
     import side_panel_checks
     side_panel_checks.run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser)
     import docs_checks
