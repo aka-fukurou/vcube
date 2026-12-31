@@ -12,6 +12,11 @@
   --ln-exit: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* The joins of the current rail tab: a 12 px square clipped to the sliver outside a quarter circle. A clip, not a mask,
+   so it stays a plain background that forced-colors mode can override. */
+.vc-ln-join-top { clip-path: path('M12 0V12H0A12 12 0 0 0 12 0Z'); }
+.vc-ln-join-bottom { clip-path: path('M12 12V0H0A12 12 0 0 1 12 12Z'); }
+
 /* The Pages panel: one movement for its width, its gap and the workspace edge. */
 .vc-ln-clip { visibility: hidden; transition: width var(--ln-panel-out) var(--ln-exit), visibility 0s linear var(--ln-panel-out); }
 .vc-ln-clip[data-open='true'] { visibility: visible; transition: width var(--ln-panel-in) var(--ease-out), visibility 0s; }

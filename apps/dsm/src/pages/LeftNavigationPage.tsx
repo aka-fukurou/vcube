@@ -76,7 +76,7 @@ export function LeftNavigationPage() {
             <MenuButton ref={menu} expanded={drawer} aria-controls="dsm-left-nav-drawer" onClick={() => setDrawer(true)} className="md:hidden" data-testid="ln-menu" />
             <span className="type-heading-group">VantageCube</span>
           </div>
-          <div className="flex h-160 min-h-0 bg-canvas">
+          <div className="flex h-160 min-h-0 bg-canvas py-2">
             <LeftNavigation
               destinations={DESTINATIONS}
               currentDestinationId={dest}
@@ -93,7 +93,7 @@ export function LeftNavigationPage() {
                 setPage(t.pageId ?? d?.pages?.[0]?.id);
               }}
             />
-            <section className="my-2 mr-2 flex min-w-0 flex-1 flex-col gap-3 overflow-auto rounded-large bg-surface p-4 max-md:ml-2" aria-label="Demo workspace" data-testid="ln-workspace">
+            <section className="mr-2 flex min-w-0 flex-1 flex-col gap-3 overflow-auto rounded-large bg-surface p-4 max-md:ml-2" aria-label="Demo workspace" data-testid="ln-workspace">
               <p className="type-meta-default text-link">{current.label}{currentPage ? `  ›  ${currentPage.label}` : ''}</p>
               <p className="type-title-page-compact" data-testid="ln-location">{currentPage?.label ?? current.label}</p>
               <p className="type-body-compact text-secondary">Workspace content. The navigation never covers it on tablet or desktop.</p>
@@ -133,6 +133,7 @@ export function LeftNavigationPage() {
         <Notes items={[
           'Desktop (1024 px and up): rail + Pages panel, shown by default. Tablet (768 to 1023 px): the same docked layout with the panel hidden by default; it never overlays the workspace.',
           'Hide pages and Show pages are disclosure buttons (aria-expanded, aria-controls). Focus moves to the button that replaces the one you pressed.',
+          'Give the navigation and the workspace the same top and bottom inset, so the Pages panel and the content card line up (the Page Template uses 16 px; this demo 8 px).',
           'A destination without pages (Dashboard, Analytics, Settings) has no panel (Figma “Pages = None”).',
           'Mobile (below 768 px): the Menu Button opens a modal drawer, 320 px wide. Destinations with pages are disclosure rows; the current one starts expanded. Escape, Close, the scrim or a link close it, and focus returns to the Menu Button.',
           'The rail keeps 40 px above its first item and below its last, so the current tab’s 12 px join with the workspace is never clipped (the same 40 px is in the Figma Left Navigation/Rail, space/10). With the panel hidden on tablet, the Show pages row sits 8 px from the top and the items start at 52 px, in code and in Figma.',
