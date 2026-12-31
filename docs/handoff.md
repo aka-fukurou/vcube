@@ -8,6 +8,14 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### Left Navigation motion, 31 Dec 2026
+
+The design owner approved option A ("Responsive") and Phases 1 to 4 of the motion refinement. The Pages panel, selection tab, mobile drawer and its page groups now move; reduced motion removes all movement. No API, token or visual-design change.
+
+- **Specification, QA results and the motion token proposal (not applied):** `docs/navigation/motion.md`. The Left Navigation page has a Motion section and a slow-motion option.
+- **Figma:** prototype interactions added to the Left Navigation sets; the library is not published.
+- **Open:** large tables drop frames while the panel resizes; screen readers, Firefox, Apple Safari and real touch devices are not tested; motion tokens wait for a decision.
+
 ### Stepper and Tracker, 29 Dec 2026
 
 `Stepper` and `Tracker` are built in `@vcube/ui` from Figma `Stepper` (`1445:8421`) and `Tracker` (`1445:8897`), documentation `1454:2303`. The design is approved and published in Figma; the build has not been reviewed.
@@ -183,7 +191,7 @@ Seven-phase project (discovery → IA → visual exploration → component engin
   - Powered by uses the light wordmark in Dark mode; Powered by is shown at 70 %
 - **Verified:** `npm test` 23/23 (contrast for every left-nav pairing in all four themes, Label/Status strong); browser suite 30 new checks: geometry, landmarks and `aria-current`, label weights, token fills and contrast tables in four themes, inset focus ring, Tab order, Hide/Show pages disclosure and focus, Pages = None, the 767/768/1023/1024 breakpoints, docked tablet panel, drawer modality (inert page, scroll lock, focus on the current page, Tab containment, Escape and focus return, link closes, resize closes), no overflow from 320 to 1440 px.
 - **Not verified:** screen-reader output (VoiceOver, NVDA), forced-colors mode, Safari/Firefox, real touch devices.
-- **Rail width, 8 Dec 2026:** the rail is **96 px** (was 80; Rail Item 96 × 64, tab 88, current tab 92; Shown composite 332). Chosen by Tony after the audit in [docs/navigation/rail-width-audit.md](navigation/rail-width-audit.md). Figma updated and approved (Phase 3); code and DSM synced (Phase 4, waiting for final approval). Figma library not published yet.
+- **Rail width, 8 Dec 2026:** the rail is **96 px** (was 80; Rail Item 96 × 64, tab 88, current tab 92; Shown composite 332). Chosen by Tony after the audit in [docs/navigation/rail-width-audit.md](navigation/rail-width-audit.md). Figma updated and approved (Phase 3); code and DSM synced (Phase 4, waiting for final approval). From 29 Dec 2026 the selected tab spans the full 96 px so its label is centred. Figma library not published yet.
 - **Known limits:** the current rail tab is 1.08:1 against the rail (accepted at Gate 4: weight, icon color and the join carry the state); the unused `left-nav/*/item/indicator` tokens stay (Gate 6 left open, default no action); the library is not published.
 
 ### Notification Button and Notification Center, 2 Dec 2026

@@ -5,3 +5,8 @@
 /* Anchored jumps and focus rings clear the sticky 4rem header on desktop. */
 html { scroll-padding-top: 1rem; }
 @media (min-width: 64rem) { html { scroll-padding-top: 6rem; } }
+
+/* Left Navigation page: the Playground's slow motion. Never overrides reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-ln-slow] [data-vc-component='left-navigation'] { --ln-panel-in: 880ms; --ln-panel-out: 720ms; --ln-content-in: 480ms; --ln-content-out: 320ms; --ln-content-delay: 160ms; --ln-tab: 640ms; }
+}
