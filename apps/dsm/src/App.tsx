@@ -39,6 +39,7 @@ import { SidePanelPage } from './pages/SidePanelPage';
 import { DeltaIndicatorPage } from './pages/DeltaIndicatorPage';
 import { SnackbarPage } from './pages/SnackbarPage';
 import { ProgressBarPage } from './pages/ProgressBarPage';
+import { FileUploaderPage } from './pages/FileUploaderPage';
 import { FileItemPage } from './pages/FileItemPage';
 import { StatusChipPage } from './pages/StatusChipPage';
 import { StepperPage } from './pages/StepperPage';
@@ -60,6 +61,7 @@ const PAGES: Record<string, () => JSX.Element> = {
   'buttons/button': ButtonPage,
   'buttons/icon-button': IconButtonPage,
   'buttons/text-button': TextButtonPage,
+  'forms/file-uploader': FileUploaderPage,
   'forms/file-item': FileItemPage,
   'forms/text-field': TextFieldPage,
   'forms/select': SelectPage,
