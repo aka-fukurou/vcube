@@ -152,6 +152,11 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     go()
 
     # ------------------------------------------------------------------ Motion
+    page.goto(BASE + '#/' + ROUTE, wait_until='commit'); page.reload(wait_until='commit')
+    page.wait_for_selector(demo + '.vc-ln-clip', state='attached')
+    started = page.evaluate("""async () => { const seen = []; for (let i = 0; i < 6; i++) { seen.push(...document.getAnimations()
+        .filter((a) => a.effect.target.closest('[data-testid=ln-demo]')).map((a) => a.transitionProperty || a.animationName)); await new Promise(requestAnimationFrame); } return seen; }""")
+    check('Motion: no transition or animation runs on the first frames after load', started == [], str(started))
     probe = """() => { const r = document.querySelector('[data-testid=ln-demo] [data-vc-component=left-navigation] > nav');
         const c = r.nextElementSibling, tab = r.querySelector('.vc-ln-tab'), cur = r.querySelector('li[data-current]');
         const top = (e) => Math.round(e.getBoundingClientRect().top - r.getBoundingClientRect().top);

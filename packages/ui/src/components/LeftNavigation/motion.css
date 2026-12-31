@@ -33,6 +33,7 @@
 [data-ln-tab] [data-vc-component='left-nav-rail-item'][data-current] > a,
 [data-ln-tab] [data-vc-component='left-nav-page-item'][data-current] > a { background-color: transparent; }
 [data-ln-tab] [data-vc-component='left-nav-rail-item'] > span { display: none; }
+[data-ln-first] a { transition: none !important; }
 
 /* A window crossing 1024 px changes the layout; that is not something the person did, so nothing moves. */
 [data-vc-component='left-navigation'][data-ln-still] * { transition: none !important; }

@@ -34,3 +34,38 @@ Added to `Components / Navigation`: click on a rail destination changes the Rail
 | No drawer or reduced-motion prototype | Both implemented |
 
 The library has not been published.
+
+## QA, 31 Dec 2026 (Phase 4)
+
+Measured in headless Chromium:
+
+- 840 state checks, no failures: 4 themes × 3 densities × 1440 and 900 px (repeated and interrupted toggling,
+  rapid and distant switching, selecting while expanding, keyboard).
+- Resizing mid-movement across both breakpoints, a 300 px tall rail, 320 px width, and the drawer interrupted
+  by Escape, reopening and resizing: all end in a correct state.
+- Fixed: a 100 ms background fade ran on load.
+
+Toggling the Pages panel, median of six, before → after motion. Timings are from a software-rendered
+container and are for comparison only.
+
+| Table rows in workspace | CPU | Worst frame | Frames over 25 ms | Layout time |
+|---|---|---|---|---|
+| 0 | 4× slower | 17 → 17 ms | 0 → 0 | 1.5 → 9.6 ms |
+| 100 | 4× slower | 33 → 33 ms | 1 → 2 | 9 → 99 ms |
+| 500 | 1× | 17 → 17 ms | 0 → 0 | 9 → 120 ms |
+| 500 | 4× slower | 75 → 83 ms | 1 → 4 | 41 → 192 ms |
+| 2000 | 1× | 50 → 83 ms | 1 → 5 | 34 → 215 ms |
+
+The panel animates width, so the workspace lays out on each frame. Large unpaginated tables drop frames.
+
+WebKitGTK 2.52 (Safari's engine, on Linux): panel, rail tab, drawer and page groups move and end correctly.
+Seen in screenshots and paused frames (Chromium): no clipping or flicker.
+
+Existing behaviour, the same before motion, not changed here:
+
+- Focus goes to the page body if the app changes route while a Pages panel link has focus.
+- Focus goes to the page body if the window grows past 768 px with the drawer open.
+- The DSM page scrolls sideways at 200% root text size.
+- Forced colors: the current rail item is marked by label weight, not a fill.
+
+Not tested: Firefox, Safari on Apple devices, screen readers, real touch devices, a high-refresh display.

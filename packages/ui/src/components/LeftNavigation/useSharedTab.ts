@@ -25,7 +25,13 @@ export function useSharedTab(box: RefObject<HTMLElement | null>, parts: RefObjec
     last.current = next;
     running.current.forEach((a) => a.cancel());
     running.current = [];
+    // The first placement hands the fill from the item to the shared shape. It looks the same, so nothing fades.
+    if (next && !from) root.setAttribute('data-ln-first', '');
     root.toggleAttribute('data-ln-tab', !!next);
+    if (next && !from) {
+      void getComputedStyle(next.item.firstElementChild ?? next.item).backgroundColor; // apply it before transitions return
+      root.removeAttribute('data-ln-first');
+    }
     const moved = !!next && !!from && next.item !== from.item;
     const far = moved && Math.abs(next!.y - from!.y) > FAR;
     parts.forEach(({ current: el }) => {
