@@ -72,15 +72,16 @@ export const RailItem = forwardRef<HTMLAnchorElement, RailItemProps>(function Ra
   );
 });
 
-/** The rail background, cut with a 12 px quarter circle over the current-tab color. Decorative. */
+/**
+ * The 12 px curve where the current tab joins the panel. Only the sliver outside the quarter circle is painted
+ * (as in Figma), so it never covers a neighbouring item's hover fill. Decorative.
+ */
 export function InverseCorner({ edge }: { edge: 'top' | 'bottom' }) {
   return (
     <span
       aria-hidden
-      className={cx('pointer-events-none absolute right-0 z-10 size-3 bg-left-nav-rail-item-current', edge === 'top' ? '-top-3' : '-bottom-3')}
-    >
-      <span className={cx('block size-full bg-left-nav-rail', edge === 'top' ? 'rounded-br-[var(--vc-radius-12)]' : 'rounded-tr-[var(--vc-radius-12)]')} />
-    </span>
+      className={cx('pointer-events-none absolute right-0 z-10 size-3 bg-left-nav-rail-item-current', edge === 'top' ? 'vc-ln-join-top -top-3' : 'vc-ln-join-bottom -bottom-3')}
+    />
   );
 }
 

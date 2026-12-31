@@ -151,6 +151,24 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
     check('Drawer: growing the viewport to 1024 px closes it (the docked rail takes over)', dr.count() == 0 and page.locator(nav).evaluate("(n) => getComputedStyle(n).display") != 'none')
     go()
 
+    # ------------------------------------------------------------------ Joins and alignment
+    go()
+    box = lambda q: page.locator(q).bounding_box()
+    p, w = box(panel), box('[data-testid=ln-workspace]')
+    check('Left Navigation: the Pages panel and the workspace card share their top and bottom edges',
+          abs(p['y'] - w['y']) < 0.5 and abs(p['y'] + p['height'] - w['y'] - w['height']) < 0.5, str([p, w]))
+    page.get_by_test_id('ln-demo').scroll_into_view_if_needed()
+    for edge, name in (('below', 'Analytics'), ('above', 'Internal')):
+        a = page.locator(rail + ' a', has_text=name)
+        a.hover(); page.wait_for_timeout(250)
+        b = a.bounding_box()
+        # A patch of the hover fill where the join overlaps it must look like a patch of plain hover fill.
+        patch = lambda x, y: page.screenshot(clip={'x': x, 'y': y, 'width': 3, 'height': 4})
+        overlapped = patch(b['x'] + b['width'] - 9, b['y'] + 3 if edge == 'below' else b['y'] + b['height'] - 7)
+        plain = patch(b['x'] + 4, b['y'] + 30)
+        check(f'Left Navigation: hovering the item {edge} the current tab shows its whole fill; the join covers none of it', overlapped == plain)
+    page.mouse.move(0, 0)
+
     # ------------------------------------------------------------------ Motion
     page.goto(BASE + '#/' + ROUTE, wait_until='commit'); page.reload(wait_until='commit')
     page.wait_for_selector(demo + '.vc-ln-clip', state='attached')
