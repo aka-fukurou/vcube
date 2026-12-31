@@ -69,3 +69,31 @@ Existing behaviour, the same before motion, not changed here:
 - Forced colors: the current rail item is marked by label weight, not a fill.
 
 Not tested: Firefox, Safari on Apple devices, screen readers, real touch devices, a high-refresh display.
+
+## Principles
+
+Smooth, predictable and quiet. Motion reinforces where something went and what changed; it never delays
+navigation, never bounces and is never the only signal.
+
+## Motion tokens: a proposal, not applied
+
+Nothing below exists in Figma or in the token files. Adding any of it needs approval, and values go into Figma first.
+
+| Proposed token | Value | Would serve |
+|---|---|---|
+| `motion/duration/instant` | 0 ms | pressed |
+| `motion/duration/fast` | 100 ms | color transitions across components (already the common value) |
+| `motion/duration/normal` | 160 ms | selection movement |
+| `motion/duration/moderate` | 220 ms | panel opening |
+| `motion/duration/slow` | 300 ms | Side panel, Snackbar, navigation drawer |
+| `motion/easing/enter` | `cubic-bezier(0, 0, 0.58, 1)` | the library `ease-out` |
+| `motion/easing/exit` | `cubic-bezier(0.42, 0, 1, 1)` | the library `ease-in` |
+| `motion/easing/standard` | `cubic-bezier(0.4, 0, 0.2, 1)` | closing and resizing |
+
+- `emphasized` is left out: nothing uses it.
+- This component also uses 80, 120 and 180 ms. Adopting the five steps would mean rounding them (80 and 120 to
+  100; 180 to 160 or 220), which changes the approved feel, so it is a separate decision.
+- Reduced motion would stay a rule in CSS, not a token mode.
+
+**Recommendation:** add the tokens when a second component needs a new value, starting with `fast`, `slow`, `enter`
+and `exit`, which are already shared.

@@ -187,6 +187,13 @@ def run(page, BASE, EXP, COMBOS, check, set_theme, to_hex, SHOTS, browser=None):
         page.locator(rail + ' a', has_text=name).click(); page.wait_for_timeout(50)
     end = at(500)
     check('Motion: rapid switching leaves one tab on the current item', end['tab'] == end['cur'] and end['panel'] == 236 and end['running'] == 0, str(end))
+    go()
+    ms = lambda: page.locator(nav).evaluate("(n) => getComputedStyle(n).getPropertyValue('--ln-tab').trim()")
+    rows = page.locator('[data-testid=ln-motion] tbody tr').count()
+    before = ms(); page.get_by_label('Motion speed').select_option(label='Slow (¼)'); slow = ms()
+    page.emulate_media(reduced_motion='reduce'); still = ms(); page.emulate_media(reduced_motion='no-preference')
+    check('Motion: the page documents each movement; Slow (¼) slows the demo and never overrides reduced motion',
+          rows == 9 and before in ('160ms', '.16s') and slow in ('640ms', '.64s') and still in ('0ms', '0s'), str([rows, before, slow, still]))
     go(1100); page.set_viewport_size({'width': 1000, 'height': 900}); r1 = at(60)
     check('Motion: crossing 1024 px hides the panel without animating', r1['panel'] == 0, str(r1))
     page.emulate_media(reduced_motion='reduce'); go()

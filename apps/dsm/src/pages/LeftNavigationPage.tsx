@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { DrawerRow, LeftNavigation, LogoContainer, MenuButton, PageItem, PoweredBy, RailItem, type LeftNavDestination } from '@vcube/ui';
-import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, OptionSelect, TokenTable } from '../components';
+import { Card, Code, ContrastTable, FigmaLink, MaskIcon, Notes, PageHeader, Section, OptionSelect, TokenTable, SpecTable } from '../components';
 import { VantageCubeLogo } from '../lib/artwork';
 import dashboardIcon from '../assets/dashboard.svg';
 import swapIcon from '../assets/swap-horiz.svg';
@@ -42,6 +42,7 @@ export function LeftNavigationPage() {
   const [dest, setDest] = useState('external');
   const [page, setPage] = useState<string | undefined>('external-orders');
   const [drawer, setDrawer] = useState(false);
+  const [speed, setSpeed] = useState<'normal' | 'slow'>('normal');
   const menu = useRef<HTMLButtonElement>(null);
   const current = DESTINATIONS.find((d) => d.id === dest)!;
   const currentPage = current.pages?.find((p) => p.id === page);
@@ -63,8 +64,14 @@ export function LeftNavigationPage() {
             options={DESTINATIONS.map((d) => ({ value: d.id, label: d.shortLabel ?? d.label }))}
             onChange={(v) => { setDest(v); setPage(DESTINATIONS.find((d) => d.id === v)?.pages?.[0]?.id); }}
           />
+          <OptionSelect
+            label="Motion speed"
+            value={speed}
+            options={[{ value: 'normal', label: 'Normal' }, { value: 'slow', label: 'Slow (¼)' }]}
+            onChange={setSpeed}
+          />
         </Card>
-        <Card className="flex flex-col overflow-hidden bg-canvas p-0" data-testid="ln-demo">
+        <Card className="flex flex-col overflow-hidden bg-canvas p-0" data-testid="ln-demo" data-ln-slow={speed === 'slow' || undefined}>
           <div className="flex h-14 shrink-0 items-center gap-2 border-b border-subtle bg-surface px-3">
             <MenuButton ref={menu} expanded={drawer} aria-controls="dsm-left-nav-drawer" onClick={() => setDrawer(true)} className="md:hidden" data-testid="ln-menu" />
             <span className="type-heading-group">VantageCube</span>
@@ -130,6 +137,33 @@ export function LeftNavigationPage() {
           'Mobile (below 768 px): the Menu Button opens a modal drawer, 320 px wide. Destinations with pages are disclosure rows; the current one starts expanded. Escape, Close, the scrim or a link close it, and focus returns to the Menu Button.',
           'The rail keeps 40 px above its first item and below its last, so the current tab’s 12 px join with the workspace is never clipped (the same 40 px is in the Figma Left Navigation/Rail, space/10). With the panel hidden on tablet, the Show pages row sits 8 px from the top and the items start at 52 px, in code and in Figma.',
           'Settings is pinned to the bottom of the rail and the drawer. Powered by sits at the foot of the panel and the drawer, and uses the light wordmark in Dark mode.',
+        ]} />
+      </Section>
+      <Section title="Motion" intro="Motion shows where something went and what is now selected. It is short, never delays navigation and never carries meaning by itself. Try it in the Playground; Slow (¼) slows the panel, its contents and the selection tab.">
+        <SpecTable
+          testId="ln-motion"
+          head={['What moves', 'Duration', 'Curve']}
+          rows={[
+            ['Pages panel width, its gap and the workspace edge', '220 ms open, 180 ms close', 'ease-out open, cubic-bezier(0.4, 0, 0.2, 1) close'],
+            ['Panel contents', '120 ms in after 40 ms, 80 ms out', 'ease-out in, linear out'],
+            ['Room for Show pages in the rail (12 px)', 'With the panel', 'As the panel'],
+            ['Selection tab and current page tint', '160 ms', 'ease-out'],
+            ['A selection more than two rail items away', '160 ms: the last 24 px, fading in', 'ease-out'],
+            ['Hover, label and icon color', '100 ms', 'Color only'],
+            ['Pressed', 'At once', 'None'],
+            ['Drawer page groups and chevron', '180 ms', 'cubic-bezier(0.4, 0, 0.2, 1)'],
+            ['Drawer and scrim', '300 ms, as the Side panel', 'ease-out in, ease-in out'],
+          ]}
+        />
+        <Notes items={[
+          'Choreography: opening, the panel widens first and its contents follow. Closing, the contents fade before the width closes, so text never wraps or clips into view.',
+          'Selection indicator: one shape slides to the new item, so two items never look selected. aria-current, the route and focus change on the click; only the shape follows.',
+          'Hover and pressed: fills change color, and nothing scales or moves. Hover is a soft fill, selection is the joined tab, focus is the outline.',
+          'Interrupted motion turns round from where it is. Clicks are never queued.',
+          'Nothing moves when the page loads or when the window crosses 1024 px.',
+          'Reduced motion (prefers-reduced-motion): the panel, tab, drawer and groups change at once. Color transitions stay.',
+          'Implementation: CSS transitions, no animation library. The durations belong to the component; there are no motion tokens yet. Figma prototypes dissolve the selection and have no drawer or reduced-motion version (docs/navigation/motion.md).',
+          'Performance: the panel resizes the workspace on each frame. Paginate or virtualize long tables beside it; hundreds of rows drop frames.',
         ]} />
       </Section>
       <Section title="Contrast" intro="Measured for the active theme. The current rail tab on the rail is 1.08:1 by design: the tab is identified by its weight, its icon color and its join with the panel, not by the fill (accepted at Gate 4).">

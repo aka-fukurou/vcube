@@ -8,6 +8,14 @@ Status as of **30 Nov 2026**, written for whoever picks up implementation in Cla
 
 Nothing beyond foundations and one Button is approved to build. The next implementation step starts only after Tony signs off on the review items below.
 
+### Left Navigation motion, 31 Dec 2026
+
+The design owner approved option A ("Responsive") and Phases 1 to 4 of the motion refinement. The Pages panel, selection tab, mobile drawer and its page groups now move; reduced motion removes all movement. No API, token or visual-design change.
+
+- **Specification, QA results and the motion token proposal (not applied):** `docs/navigation/motion.md`. The Left Navigation page has a Motion section and a slow-motion option.
+- **Figma:** prototype interactions added to the Left Navigation sets; the library is not published.
+- **Open:** large tables drop frames while the panel resizes; screen readers, Firefox, Apple Safari and real touch devices are not tested; motion tokens wait for a decision.
+
 ### Stepper and Tracker, 29 Dec 2026
 
 `Stepper` and `Tracker` are built in `@vcube/ui` from Figma `Stepper` (`1445:8421`) and `Tracker` (`1445:8897`), documentation `1454:2303`. The design is approved and published in Figma; the build has not been reviewed.
